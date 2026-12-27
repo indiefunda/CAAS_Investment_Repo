@@ -16,7 +16,7 @@
 | --- | ---: | --- |
 | **TTM / FY2025 P/E** | **2.27x / 3.04x** | $1.90 TTM H1 2026 EPS (44.1% earnings yield); $1.42 FY2025 audited EPS |
 | **Price / Book (H1 2026)** | **0.29x** | $443.8M Parent Stockholders' Equity ($14.71/share) |
-| **Price / OCF (FY25 → H1 26 Ann.)** | **1.16x → 1.36x** | $111.6M FY2025 OCF; $74.4M FY2025 FCF (**57.2% FCF yield**) |
+| **Price / OCF (FY25 → TTM)** | **1.16x → 1.18x** | $111.6M FY25 OCF; $110.4M TTM OCF (never annualize H1×2: H1 is 44% / H2 is 56%); Q3 FCF "robust"; **57.2% FY25 FCF yield** |
 | **Consolidated Unpledged Net Cash** | **$139.7M ($4.63/sh)** | Excludes 100% of $57.2M pledged cash; implies **−$9.6M Consolidated EV** |
 | **Parent Unpledged Net Cash (ex-NCI)** | **$124.7M ($4.13/sh)** | **95.8% of $4.31 share price** (Parent EV = $5.3M) |
 | **Model Starting Excess Parent Cash** | **$90.7M ($3.01/sh)** | Also holds back $34.0M factory buffer & values $61.5M LT Inv. at **$0** |
