@@ -1,6 +1,6 @@
 /* ==========================================================================
    CAAS (NASDAQ: CAAS) — Interactive Research Controller
-   Progress bar, Chart.js exhibits, 30-card contract/risk explorer, WAI-ARIA
+   Progress bar, Chart.js exhibits, 32-card contract/risk explorer, WAI-ARIA
    global competitor tabs, live 2031 valuation sandbox & glossary tooltips.
    ========================================================================== */
 
@@ -8,7 +8,7 @@ let payoffChartInstance = null;
 const peerChartInstances = { hk: [], japan: [], korea: [], germany: [] };
 
 /* ==========================================================================
-   1. 2031 CASH-FLOW VALUATION SOLVER (Exact 1:1 mirror of model_caas_2031.py)
+   1. 2031 CASH-FLOW VALUATION SOLVER (Exact 1:1 mirror of review/model_caas_2031.py)
    ========================================================================== */
 function irrFromCfs(cfs) {
   let lo = -0.95;
@@ -63,19 +63,24 @@ function runModel(params) {
     const maintReinv = rev * m.maintNetCapexPct;
     const parentReinv = (growthReinv + maintReinv) * (1.0 - nci);
 
-    const interestAfterTax = Math.max(0.0, cash) * m.cashYield * (1.0 - etr);
-    const parentFcf = parentNopat + interestAfterTax - parentReinv;
+    // Earn 1.5% pre-tax on surplus cash; pay 4.0% pre-tax borrowing cost on cash deficits
+    const interestAfterTax = (cash >= 0.0 ? cash * m.cashYield : cash * m.debtCost) * (1.0 - etr);
+    const parentNi = parentNopat + interestAfterTax;
+    const parentFcf = parentNi - parentReinv;
 
     const grossDiv = Math.max(0.0, parentFcf) * divP;
     const netDivToSh = grossDiv * (1.0 - m.whtRate);
 
+    const prevShares = shares;
     const bbSpend = Math.min(bbMYr, Math.max(0.0, cash + parentFcf - grossDiv));
-    const impliedPxYr = price0 + Math.max(0.0, (parentNopat * exitMult + cash * cashCredit) / shares - price0) * (yr / 5.0);
+    const impliedPxYr = price0 + Math.max(0.0, (parentNopat * exitMult + Math.max(0.0, cash) * cashCredit) / shares - price0) * (yr / 5.0);
     const repurchasePx = Math.max(price0, 0.5 * (price0 + impliedPxYr));
     const sharesRetired = repurchasePx > 0 ? bbSpend / repurchasePx : 0.0;
-    shares = Math.max(15.0, shares * (1.0 + dilPctYr / 100.0) - sharesRetired);
+    shares = Math.max(15.0, prevShares * (1.0 + dilPctYr / 100.0) - sharesRetired);
 
-    const divPs = netDivToSh / shares;
+    // Mid-year average share count prevents full-year buybacks from inflating same-year per-share dividends
+    const avgShares = 0.5 * (prevShares + shares);
+    const divPs = netDivToSh / avgShares;
     divsPerSh.push(divPs);
 
     cash = cash + parentFcf - grossDiv - bbSpend;
@@ -86,6 +91,7 @@ function runModel(params) {
       ebitPct: ebitM * 100.0,
       ebit,
       parentNopat,
+      parentNi,
       parentReinv,
       parentFcf,
       cash,
@@ -111,6 +117,7 @@ function runModel(params) {
     rev2031: end.rev,
     ebit2031: end.ebit,
     parentNopat2031: end.parentNopat,
+    parentNi2031: end.parentNi,
     endingCash: end.cash,
     endingShares: end.shares,
     ev2031,
@@ -385,7 +392,7 @@ function initCoreCharts() {
     });
   }
 
-  // Industry Exhibit 4: Global Steering Peer Profitability vs. Growth
+  // Industry Exhibit 4: Global Steering Peer Profitability vs. Growth (Apples-to-Apples EBIT Only)
   const mgCtx = document.getElementById("industryMarginGrowthChart");
   if (mgCtx) {
     const mg = d.industryData.globalMarginGrowth;
@@ -424,7 +431,7 @@ function initCoreCharts() {
     });
   }
 
-  // Part 02 Chart: Bottom-Up 2025 -> 2031 Base Revenue Bridge
+  // Part 02 Chart: Bottom-Up 2025 -> 2031 Base Revenue Bridge (Exact Zero-Teleport Waterfall)
   const pbCtx = document.getElementById("pipelineBridgeChart");
   if (pbCtx) {
     const pb = d.pipelineBridge;
@@ -539,7 +546,7 @@ function initPeerTabCharts(tabName) {
         data: {
           labels: p.hkCompare.labels,
           datasets: [
-            { label: "Latest YoY Rev Growth (%)", data: p.hkCompare.revGrowthPct, backgroundColor: "#2563EB", borderRadius: 4 },
+            { label: "YoY Rev Growth (%)", data: p.hkCompare.revGrowthPct, backgroundColor: "#2563EB", borderRadius: 4 },
             { label: "Operating Margin (%)", data: p.hkCompare.ebitMarginPct, backgroundColor: "#059669", borderRadius: 4 },
             { label: "Net Margin (%)", data: p.hkCompare.netMarginPct, backgroundColor: "#93C5FD", borderRadius: 4 }
           ]
@@ -547,7 +554,16 @@ function initPeerTabCharts(tabName) {
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: legendBottom, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%` } } },
+          plugins: {
+            legend: legendBottom,
+            tooltip: {
+              callbacks: {
+                label: ctx => ctx.parsed.y === null || ctx.parsed.y === undefined
+                  ? `${ctx.dataset.label}: N/D (Net margin reported)`
+                  : `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
+              }
+            }
+          },
           scales: {
             x: { grid: { display: false } },
             y: { beginAtZero: true, max: 25, grid: { color: "#E2E8F0" }, ticks: { callback: v => `${v}%` } }
@@ -604,7 +620,10 @@ function initPeerTabCharts(tabName) {
             legend: { display: false },
             tooltip: {
               callbacks: {
-                label: ctx => `${ctx.parsed.y.toFixed(2)}% EBIT margin (Ann. segment sales ~$${p.japanSegments.salesUsdB[ctx.dataIndex].toFixed(2)}B)`
+                label: ctx => {
+                  const tag = ctx.dataIndex === 0 ? "FY26E seasonally adj." : "Ann. segment sales";
+                  return `${ctx.parsed.y.toFixed(2)}% EBIT margin (${tag} ~$${p.japanSegments.salesUsdB[ctx.dataIndex].toFixed(2)}B)`;
+                }
               }
             }
           },
@@ -621,10 +640,10 @@ function initPeerTabCharts(tabName) {
       peerChartInstances.korea.push(new Chart(kCtx, {
         type: "line",
         data: {
-          labels: p.koreaTrend.labels,
+          labels: p.koreaTrend.labels.map(s => s.split("\n")),
           datasets: [
             {
-              label: "CAAS GAAP EBIT Margin (%)",
+              label: "CAAS GAAP EBIT Margin (%) — TTM H1 26 latest (H1: 10.5%)",
               data: p.koreaTrend.caasEbit,
               borderColor: "#059669",
               backgroundColor: "#059669",
@@ -633,7 +652,7 @@ function initPeerTabCharts(tabName) {
               tension: 0.2
             },
             {
-              label: "HL Mando (204320.KS) Operating Margin (%)",
+              label: "HL Mando (204320.KS) Operating Margin (%) — Q3 26 latest",
               data: p.koreaTrend.mandoEbit,
               borderColor: "#DC2626",
               backgroundColor: "#DC2626",
@@ -688,7 +707,7 @@ function initPeerTabCharts(tabName) {
 }
 
 /* ==========================================================================
-   5. INTERACTIVE 30-CARD AGREEMENTS, TECH & RISKS EXPLORER
+   5. INTERACTIVE 32-CARD AGREEMENTS, TECH & RISKS EXPLORER
    ========================================================================== */
 function initExplorer() {
   const listEl = document.getElementById("explorerList");
@@ -733,7 +752,7 @@ function initExplorer() {
     }
 
     if (items.length === 0) {
-      listEl.innerHTML = `<div class="reg-item"><p class="reg-impact">No matching items. Try clearing filters or searching another term (e.g., R-EPS, Mexico, ASIL-D, KYB, tariff).</p></div>`;
+      listEl.innerHTML = `<div class="reg-item"><p class="reg-impact">No matching items. Try clearing filters or searching another term (e.g., R-EPS, Mexico, ASIL-D, KYB, tariff, warranty).</p></div>`;
       return;
     }
 
@@ -742,6 +761,9 @@ function initExplorer() {
       const srcLink = it.sourceUrl
         ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); text-decoration:underline; font-weight:600;">${esc(it.sourceLabel || it.sourceType)}</a>`
         : esc(it.sourceLabel || it.sourceType);
+      const srcLink2 = it.sourceUrl2
+        ? ` &middot; <a href="${esc(it.sourceUrl2)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); text-decoration:underline; font-weight:600;">${esc(it.sourceLabel2 || "Related Release")}</a>`
+        : "";
 
       return `<article class="reg-item">
         <div class="reg-item-top">
@@ -756,7 +778,7 @@ function initExplorer() {
         <p class="reg-impact" style="margin-top:0.42rem; color:var(--ink-primary);"><strong>CAAS Impact:</strong> ${esc(it.caasDetail)}</p>
         <div class="reg-players">
           ${chips}
-          <span class="player-chip" style="background:#EFF6FF; border-color:#BFDBFE;">Source: ${srcLink}</span>
+          <span class="player-chip" style="background:#EFF6FF; border-color:#BFDBFE;">Source: ${srcLink}${srcLink2}</span>
         </div>
       </article>`;
     }).join("");
@@ -843,16 +865,25 @@ function initPayoffChart(currentBlendMoic) {
   const pBull = runModel(d.scenarios.bull);
   const catMoic = m.catRecoveryUsd / m.priceUsd;
   const expMoic4 = 0.10 * catMoic + 0.25 * pBear.moic + 0.45 * pBase.moic + 0.20 * pBull.moic;
+  const isCustom = currentBlendMoic !== undefined;
 
   const vals = [
     Math.round(catMoic * 10000),
     Math.round(pBear.moic * 10000),
-    Math.round((currentBlendMoic !== undefined ? currentBlendMoic : expMoic4) * 10000),
+    Math.round((isCustom ? currentBlendMoic : expMoic4) * 10000),
     Math.round(pBase.moic * 10000),
     Math.round(pBull.moic * 10000)
   ];
+  const labels = [
+    ["Catastrophe", "(Yr 3, 10%)"],
+    ["Bear", "(Yr 5, 25%)"],
+    isCustom ? ["Custom + Tail", "(2-Scenario)"] : ["Expected Return", "(4-Scenario)"],
+    ["Base", "(Yr 5, 45%)"],
+    ["Bull", "(Yr 5, 20%)"]
+  ];
 
   if (payoffChartInstance) {
+    payoffChartInstance.data.labels = labels;
     payoffChartInstance.data.datasets[0].data = vals;
     payoffChartInstance.update("none");
     return;
@@ -861,13 +892,7 @@ function initPayoffChart(currentBlendMoic) {
   payoffChartInstance = new Chart(pCtx, {
     type: "bar",
     data: {
-      labels: [
-        ["Catastrophe", "(Yr 3, 10%)"],
-        ["Bear", "(Yr 5, 25%)"],
-        ["Expected Return", "(4-Scenario)"],
-        ["Base", "(Yr 5, 45%)"],
-        ["Bull", "(Yr 5, 20%)"]
-      ],
+      labels,
       datasets: [{
         label: `Cumulative USD Proceeds on $10,000 Invested at $${m.priceUsd.toFixed(2)}`,
         data: vals,
@@ -986,7 +1011,9 @@ function initSandbox() {
 
     if (!isPreset) {
       presetBtns.forEach(b => b.classList.remove("selected"));
-      if (presetNote) presetNote.textContent = `Custom assumptions (NCI ${baseRef.nci}%, ${baseRef.divPayout}% FCF dividend, $${baseRef.buybackMYr.toFixed(1)}M/yr buyback)`;
+      if (presetNote) {
+        presetNote.textContent = `Custom sliders (using ${baseRef.name} capital policy: ${baseRef.nci}% NCI, ${baseRef.divPayout}% FCF div, $${baseRef.buybackMYr.toFixed(1)}M/yr buyback)`;
+      }
       initPayoffChart(exp.moic);
     } else {
       initPayoffChart(undefined);
