@@ -9,7 +9,7 @@ const peerChartInstances = { hk: [], japan: [], korea: [], germany: [] };
 
 /* ==========================================================================
    1. 2031 CASH-FLOW VALUATION SOLVER (Exact 1:1 mirror of review/model_caas_2031.py)
-   Horizon: Jan 1, 2027 – Dec 31, 2031 | $0 modeled buybacks | Fixed 14% NCI
+   Horizon: Jan 1, 2027 – Dec 31, 2031 | $0 buybacks | 0% divs | Uniform 14% NCI
    ========================================================================== */
 function irrFromCfs(cfs) {
   let lo = -0.95;
@@ -32,6 +32,7 @@ function runModel(params) {
   const revY0 = params.revY0 !== undefined ? params.revY0 : m.revY0;
   const ebitY0Pct = params.ebitY0Pct !== undefined ? params.ebitY0Pct : m.ebitY0Pct;
   const excessCash0 = params.excessCash0 !== undefined ? params.excessCash0 : m.excessCash0;
+  const ltInvNav = params.ltInvNav !== undefined ? params.ltInvNav : m.ltInvIntrinsicNav;
   const salesToCap = params.salesToCap !== undefined ? params.salesToCap : m.salesToCap;
   const nciPct = params.nci !== undefined ? params.nci : m.nciPct;
   const dilPctYr = params.dilPctYr !== undefined ? params.dilPctYr : 0.0;
@@ -98,7 +99,8 @@ function runModel(params) {
   const end = yearly[yearly.length - 1];
   const ev2031 = end.parentNopat * exitMult;
   const creditedCash = end.cash >= 0 ? end.cash * cashCredit : end.cash;
-  const eqVal2031 = Math.max(0.0, ev2031 + creditedCash);
+  const creditedLtInv = ltInvNav * cashCredit;
+  const eqVal2031 = Math.max(0.0, ev2031 + creditedCash + creditedLtInv);
   const price2031 = eqVal2031 / end.shares;
 
   const cumDivs = divsPerSh.reduce((a, b) => a + b, 0);
@@ -117,6 +119,7 @@ function runModel(params) {
     endingShares: end.shares,
     ev2031,
     creditedCash,
+    creditedLtInv,
     price2031,
     cumDivs,
     moic,
@@ -426,7 +429,7 @@ function initCoreCharts() {
     });
   }
 
-  // Part 02 Chart: Two-Stage Revenue Bridge (FY25 -> FY26E $900M Start -> 2031 Base $1,416.8M)
+  // Part 02 Chart: Illustrative Two-Stage Revenue Bridge (FY25 -> FY26E $900M Start -> 2031 Base $1,384.8M, ex-Malaysia)
   const pbCtx = document.getElementById("pipelineBridgeChart");
   if (pbCtx) {
     const pb = d.pipelineBridge;
@@ -618,7 +621,7 @@ function initPeerTabCharts(tabName) {
             tooltip: {
               callbacks: {
                 label: ctx => {
-                  const tag = ctx.dataIndex === 0 ? "FY26E seasonally adj." : "Ann. segment sales";
+                  const tag = ctx.dataIndex === 0 ? "TTM H1 26 actual" : "Ann. segment sales";
                   return `${ctx.parsed.y.toFixed(2)}% EBIT margin (${tag} ~$${p.japanSegments.salesUsdB[ctx.dataIndex].toFixed(2)}B)`;
                 }
               }
@@ -872,7 +875,7 @@ function initPayoffChart(currentBlendMoic) {
     Math.round(pBull.moic * 10000)
   ];
   const labels = [
-    ["Catastrophe", "(Yr 3, 10%)"],
+    ["Severe Tail", "(Yr 3, 10%)"],
     ["Bear", "(Yr 5, 25%)"],
     isCustom ? ["Custom + Tail", "(2-Scenario)"] : ["Expected Return", "(4-Scenario)"],
     ["Base", "(Yr 5, 45%)"],
@@ -946,12 +949,30 @@ function initSandbox() {
   const outMoic      = document.getElementById("outMoic");
   const outNopat     = document.getElementById("outNopat");
   const outCash      = document.getElementById("outCash");
+  const outLtInv     = document.getElementById("outLtInv");
   const outExpLabel  = document.getElementById("outExpLabel");
   const outExpIrr    = document.getElementById("outExpIrr");
   const presetNote   = document.getElementById("sandboxPresetNote");
 
   const presetBtns = Array.from(document.querySelectorAll(".scen-card[data-preset]"));
   const resetBtn = document.getElementById("resetSandbox");
+
+  function findMatchingPreset(vals) {
+    if (Math.abs(vals.catProb - 10) > 1e-6) return null;
+    for (const [key, p] of Object.entries(presets)) {
+      if (
+        Math.abs(vals.revCagr - p.revCagr) < 1e-6 &&
+        Math.abs(vals.ebit2031 - p.ebit2031) < 1e-6 &&
+        Math.abs(vals.etr - p.etr) < 1e-6 &&
+        Math.abs(vals.cashCredit - p.cashCredit) < 1e-6 &&
+        Math.abs(vals.exitMult - p.exitMult) < 1e-6 &&
+        Math.abs(vals.divPayout - p.divPayout) < 1e-6
+      ) {
+        return key;
+      }
+    }
+    return null;
+  }
 
   function applyPreset(key) {
     const p = presets[key];
@@ -963,14 +984,11 @@ function initSandbox() {
     slMult.value = p.exitMult;
     slDiv.value  = p.divPayout;
     slCat.value  = 10;
-
-    presetBtns.forEach(b => b.classList.toggle("selected", b.dataset.preset === key));
-    if (presetNote) presetNote.textContent = p.label;
-    update(true);
+    update();
   }
 
-  function update(isPreset) {
-    // 100% deterministic from visible sliders only (zero hidden preset state; $0 buybacks; 14% NCI fixed)
+  function update() {
+    // 100% path-independent and deterministic purely from the 7 visible sliders
     const revCagr = parseFloat(slCagr.value);
     const ebit2031 = parseFloat(slEbit.value);
     const etr = parseFloat(slTax.value);
@@ -997,25 +1015,30 @@ function initSandbox() {
     outMoic.textContent  = `${out.moic.toFixed(2)}x ($${Math.round(out.moic * 10000).toLocaleString()})`;
     outNopat.textContent = `$${out.parentNopat2031.toFixed(1)}M`;
     outCash.textContent  = `$${Math.round(out.endingCash).toLocaleString()}M`;
+    if (outLtInv) {
+      outLtInv.textContent = `+$${out.creditedLtInv.toFixed(1)}M ($${(out.creditedLtInv / window.CAAS_DATA.meta.sharesM).toFixed(2)}/sh)`;
+    }
     if (outExpLabel) {
       outExpLabel.textContent = `Selected Scenario + ${Math.round(catProb)}% Tail Blend`;
     }
     outExpIrr.textContent = `${exp.irrPct >= 0 ? "+" : ""}${exp.irrPct.toFixed(1)}% (${exp.moic.toFixed(2)}x)`;
     outExpIrr.style.color = exp.irrPct >= 0 ? "var(--accent-green)" : "var(--accent-red)";
 
-    if (!isPreset) {
-      presetBtns.forEach(b => b.classList.remove("selected"));
+    const matchedKey = findMatchingPreset({ revCagr, ebit2031, etr, cashCredit, exitMult, divPayout, catProb });
+    presetBtns.forEach(b => b.classList.toggle("selected", b.dataset.preset === matchedKey));
+    if (matchedKey) {
+      if (presetNote) presetNote.textContent = presets[matchedKey].label;
+      initPayoffChart(undefined);
+    } else {
       if (presetNote) {
-        presetNote.textContent = "Custom assumptions (Jan 1 2027 $900M start · 14% NCI · $0 buybacks · 0% dilution)";
+        presetNote.textContent = "Custom assumptions (Jan 1 2027 $900M start · 14% NCI · $0 buybacks · 0% dilution · Malaysia $0)";
       }
       initPayoffChart(exp.moic);
-    } else {
-      initPayoffChart(undefined);
     }
   }
 
   [slCagr, slEbit, slTax, slCash, slMult, slDiv, slCat].forEach(sl => {
-    sl.addEventListener("input", () => update(false));
+    sl.addEventListener("input", () => update());
   });
 
   presetBtns.forEach(btn => {

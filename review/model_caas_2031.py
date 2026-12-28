@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 """
-CAAS (NASDAQ: CAAS) — 2031 4-Scenario Mathematical Valuation Model (Rev 3)
+CAAS (NASDAQ: CAAS) — 2031 4-Scenario Mathematical Valuation Model (Rev 4)
 Horizon: Jan 1, 2027 – Dec 31, 2031 (5 Years), starting from FY2026E $900.0M revenue base.
-Policy: $0 modeled buybacks (any actual repurchase under the $5M / <=$5.50 cap is unmodeled upside),
-0% baseline dilution (matching zero FY24–FY25 grants), fixed 14.0% NCI (matching 14.1% TTM actual).
+Policy:
+  - $0 modeled buybacks (any actual execution under $5M / <=$5.50 cap is unmodeled upside)
+  - 0% modeled regular dividends (per Form 20-F Item 8 policy; retains cash for global scale/M&A)
+  - 0% baseline dilution (matching zero FY24–FY25 grants; +1.5%/yr stress-tested)
+  - Uniform 14.0% NCI across BOTH earnings and opening net cash (matching 14.1% TTM actual)
+  - Conservative normalized +$20.0M H2 2026E Parent FCF cash roll-forward (June 30 -> Jan 1, 2027)
+  - Conservative discounted Long-Term Investments recovery ($38.23M intrinsic NAV = 65% of $58.82M
+    net book after $2.70M unfunded LP commitments, credited at market's cashCredit: 35% / 70% / 85%)
+  - Malaysia KYB-UMW SP25 (Perodua & Proton MoU) excluded ($0) as pure unmodeled upside
+  - Severe Tail (10%, Yr 3 / 2029): $2.00/sh forced OTC delisting / lowball squeeze-out floor
 """
 import json
 import sys
@@ -15,28 +23,42 @@ PRICE_USD = 4.31
 SHARES_M = 30.170702  # 30,170,702 basic & diluted (zero dilutive options; flat at $0 buybacks)
 MKT_CAP_M = PRICE_USD * SHARES_M  # $130.036M
 
-# Liquidity Bridge (June 30, 2026 6-K Est., USD Millions):
-CONSOL_UNPLEDGED_CASH_H1_26 = 226.80  # $98.41M cash + $128.39M ST inv/LT deposits (excludes $57.16M pledged cash)
+# Liquidity Bridge (June 30, 2026 6-K -> Estimated Jan 1, 2027 Opening Cash, USD Millions):
+CONSOL_UNPLEDGED_CASH_H1_26 = 226.80  # $98.41M cash + $128.39M ST inv/LT deposits (excludes $57.16M pledged)
 TOTAL_BANK_DEBT_H1_26 = 87.13         # $74.99M ST + ~$12.13M LT bank loans
-CONSOL_UNPLEDGED_NET_CASH = CONSOL_UNPLEDGED_CASH_H1_26 - TOTAL_BANK_DEBT_H1_26  # 139.67
-NCI_EQUITY_SHARE = 53.302 / 497.093   # 10.723%
-PARENT_UNPLEDGED_NET_CASH = round(CONSOL_UNPLEDGED_NET_CASH * (1.0 - NCI_EQUITY_SHARE), 2)  # 124.69
+CONSOL_UNPLEDGED_NET_CASH = round(CONSOL_UNPLEDGED_CASH_H1_26 - TOTAL_BANK_DEBT_H1_26, 2)  # 139.67
+NCI_PCT = 14.0                        # Uniform 14.0% NCI on BOTH earnings and opening cash (14.1% TTM actual)
+PARENT_NET_CASH_H1_26 = round(CONSOL_UNPLEDGED_NET_CASH * (1.0 - NCI_PCT / 100.0), 2)  # 120.12
+
+# Conservative normalized H2 2026E Parent FCF roll-forward (July 1 -> Dec 31, 2026):
+# H2 26E sales ~$487.5M x 9.5% EBIT -> ~$31.5M Parent NOPAT minus ~$11.5M net CapEx/NWC above D&A
+# (61% of CFO's $50M FY26 CapEx guide—incl. $15.8M Mexico shell—already paid in H1). Roughly half of
+# H2 2025's $40.8M consolidated FCF ($35.1M ex-NCI), stripping out H2 2025's payables timing swing.
+H2_2026E_PARENT_FCF = 20.00
+PARENT_NET_CASH_JAN27 = round(PARENT_NET_CASH_H1_26 + H2_2026E_PARENT_FCF, 2)  # 140.12
 
 REV_Y0 = 900.0        # Estimated FY2026E starting base as of Jan 1, 2027 (H1 $412.5M / 44.84% = $919.9M; Q3 EPS +40.1%)
 OPERATING_CASH_BUFFER = round(0.04 * REV_Y0, 2)  # 36.00 (4.0% of $900M FY26E sales)
-EXCESS_CASH_0 = round(PARENT_UNPLEDGED_NET_CASH - OPERATING_CASH_BUFFER, 2)  # 88.69
+EXCESS_CASH_0 = round(PARENT_NET_CASH_JAN27 - OPERATING_CASH_BUFFER, 2)  # 104.12
 
-EBIT_Y0_PCT = 9.0     # Normalized FY26E EBIT margin (TTM H1 26 = 9.02%; 150 bps below H1 26's 10.50%)
-NCI_PCT = 14.0        # Fixed across scenarios (matches TTM actual 14.1%; eliminates hidden sandbox knobs)
+# Long-Term Investments ($61.52M H1 2026 book: $38.9M PRC LP funds + $19.1M Sentient AB + $3.5M other):
+# Less $2.70M unfunded LP commitments = $58.82M net book. 65% intrinsic recovery = $38.23M non-interest NAV,
+# then scaled uniformly by market's cashCredit slider (35% Bear=$13.4M [22% book], 70% Base=$26.8M [44%],
+# 85% Bull=$32.5M [53%]) so illiquid stakes NEVER get a higher market multiple than liquid bank cash.
+LT_INV_BOOK_H1_26 = 61.52
+LT_INV_UNFUNDED_LP = 2.70
+LT_INV_INTRINSIC_NAV = round((LT_INV_BOOK_H1_26 - LT_INV_UNFUNDED_LP) * 0.65, 2)  # 38.23
+
+EBIT_Y0_PCT = 10.0    # Estimated FY26E blended EBIT (H1 actual 10.5% clean [zero tariff refunds] + conservative 9.5% H2)
 
 # Fixed industrial parameters
 SALES_TO_CAP = 2.8           # Stricter than audited FY25 2.86x Sales / Operating Invested Capital
 MAINT_NET_CAPEX_PCT = 0.004  # Extra 0.4% of rev net CapEx above D&A for automation/tooling
-CASH_YIELD = 0.015           # 1.5% pre-tax yield on surplus cash (matches audited FY25 1.43%)
+CASH_YIELD = 0.012           # 1.2% pre-tax PRC deposit yield (between 0.83% total pool & 1.43% unrestricted cash)
 DEBT_COST = 0.040            # 4.0% pre-tax borrowing cost if cash turns negative in stress states
-WHT_RATE = 0.10              # 10% PRC dividend withholding tax
-CAT_YEAR = 3                 # Year 3 (2029) tail event: forced U.S. delisting / embargo / punitive squeeze-out
-CAT_RECOVERY_USD = 1.00      # $1.00/sh ($30.2M equity, ~0.07x book): distressed OTC / lowball Cayman take-private floor
+WHT_RATE = 0.10              # 10% PRC dividend withholding tax (applied if optional div slider > 0%)
+CAT_YEAR = 3                 # Year 3 (2029) severe tail event: forced OTC delisting / lowball squeeze-out
+CAT_RECOVERY_USD = 2.00      # $2.00/sh ($60.3M equity, ~0.14x book): -53.6% total / -22.6%/yr over 3 yrs
 
 
 # =====================================================================
@@ -58,12 +80,13 @@ def run_scenario(
     rev_cagr_pct,       # 5-year revenue CAGR (2027-2031)
     ebit_2031_pct,      # 2031 consolidated EBIT margin (%)
     etr_pct,            # Consolidated effective tax rate (%)
-    cash_credit_pct,    # % credit market gives to 2031 ending excess parent net cash
+    cash_credit_pct,    # % market credit on 2031 non-operating assets (ending cash + LT investments NAV)
     exit_mult,          # 2031 EV / Parent-Attributable NOPAT
-    div_payout_pct,     # % of Parent FCF paid as cash dividends (gross before 10% WHT)
+    div_payout_pct,     # % of Parent FCF paid as cash dividends (gross before 10% WHT; default 0% per 20-F)
     nci_pct=NCI_PCT,
     rev_y0=REV_Y0,
     excess_cash_0=EXCESS_CASH_0,
+    lt_inv_nav=LT_INV_INTRINSIC_NAV,
     sales_to_cap=SALES_TO_CAP,
     dil_pct_yr=0.0,     # Baseline 0.0% (no FY24-25 grants); stressed at +1.5%/yr in stress checks
     ebit_y0_pct=EBIT_Y0_PCT,
@@ -131,7 +154,8 @@ def run_scenario(
     end = yearly[-1]
     ev_2031 = end["parent_nopat"] * exit_mult
     credited_cash = end["cash"] * (cash_credit_pct / 100.0) if end["cash"] >= 0 else end["cash"]
-    eq_val_2031 = max(0.0, ev_2031 + credited_cash)
+    credited_lt_inv = lt_inv_nav * (cash_credit_pct / 100.0)
+    eq_val_2031 = max(0.0, ev_2031 + credited_cash + credited_lt_inv)
     price_2031 = eq_val_2031 / end["shares"]
 
     cum_divs = sum(divs_per_sh)
@@ -154,6 +178,7 @@ def run_scenario(
         "ending_shares": end["shares"],
         "ev_2031": ev_2031,
         "credited_cash": credited_cash,
+        "credited_lt_inv": credited_lt_inv,
         "price_2031": price_2031,
         "cum_divs": cum_divs,
         "divs_per_sh": divs_per_sh,
@@ -167,34 +192,34 @@ def run_scenario(
 
 
 # =====================================================================
-# 3. 4 SCENARIOS (100% weight; $0 buybacks, 0% regular dividends per 20-F policy, 0% dilution, 14% NCI)
+# 3. 4 SCENARIOS (100% weight; $0 buybacks, 0% divs per 20-F, 0% dil, 14% NCI, Malaysia = $0 upside)
 # =====================================================================
 WEIGHTS = {"cat": 0.10, "bear": 0.25, "base": 0.45, "bull": 0.20}
 
 PRESETS = {
     "bear": dict(
-        rev_cagr_pct=2.0,     # $900M -> $993.7M (tariffs + price war + delayed global ramps)
-        ebit_2031_pct=5.5,    # Below FY24 trough (6.2%) as D&A rises & price-downs bite
+        rev_cagr_pct=2.0,     # $900M -> $993.7M (tariffs + China price war + delayed global ramps)
+        ebit_2031_pct=6.0,    # Below FY25 (7.0%) as OEM price-downs & new-plant D&A compress margins
         etr_pct=23.0,         # OBBBA / HNTE renewal drag
-        cash_credit_pct=35.0, # Persistent China micro-cap trapped-cash discount
+        cash_credit_pct=35.0, # Persistent China micro-cap discount (35% on cash; 22% effective on LT inv book)
         exit_mult=2.5,        # Valuation trap (no peer re-rating)
-        div_payout_pct=0.0,   # Per 20-F Dividend Policy: retains earnings for scale & expansion
+        div_payout_pct=0.0,   # Per Form 20-F Item 8: retains earnings for scale & expansion
     ),
     "base": dict(
-        rev_cagr_pct=9.5,     # $900M -> $1,416.8M (53.5% of Group's $2.65B ex-VAT 2030 target)
-        ebit_2031_pct=9.0,    # Matches TTM (9.02%); 150 bps below H1 26 (10.5%) to buffer rising D&A
+        rev_cagr_pct=9.0,     # $900M -> $1,384.8M (Malaysia SP25 excluded as $0 pure upside)
+        ebit_2031_pct=10.5,   # Holds H1 26's clean 10.5% EBIT (mix/automation/MX offset D&A & price-downs)
         etr_pct=21.0,         # Buffers OBBBA & Brazil mix (FY25 18.9% / H1 26 21.3%)
-        cash_credit_pct=70.0, # 10% PRC WHT + 20% governance/micro-cap discount
-        exit_mult=7.0,        # Below KYB's 8.0x FY25 NOPAT Henglong KYB mark; ~50% below Nexteer/Shibao HK
-        div_payout_pct=0.0,   # Per 20-F Dividend Policy: retains 100% of earnings for global plants & M&A
+        cash_credit_pct=70.0, # 10% PRC WHT + 20% discount (70% on cash; 44% effective on LT inv book)
+        exit_mult=7.0,        # Implies 9.3x 2031 GAAP P/E (well below Nexteer 13.2x & Shibao 12.0x P/E)
+        div_payout_pct=0.0,   # Per Form 20-F Item 8: retains 100% of earnings for global plants & M&A
     ),
     "bull": dict(
-        rev_cagr_pct=15.0,    # $900M -> $1,810.2M (68.3% of Group's $2.65B ex-VAT 2030 target)
-        ebit_2031_pct=11.0,   # +50 bps over H1 26 (10.5%) on R-EPS / RWS / iRCB mix
+        rev_cagr_pct=14.5,    # $900M -> $1,771.2M (Malaysia SP25 still pure unmodeled upside)
+        ebit_2031_pct=12.5,   # +200 bps over H1 26 on full 1M R-EPS, RWS, commercial iRCB & automation
         etr_pct=19.0,         # Matches FY25 (18.9%) via 15% HNTE + 100% PRC R&D super-deduction
-        cash_credit_pct=85.0, # 10% WHT + 5% friction after scale & balance-sheet validation
-        exit_mult=10.0,       # Still below Nexteer (13.2x), Shibao HK (12.0x), Bethel (15.7x) & KYB FY24 mark (12.4x)
-        div_payout_pct=0.0,   # Per 20-F Dividend Policy: retains earnings (any special div / M&A is upside)
+        cash_credit_pct=85.0, # 10% WHT + 5% friction (85% on cash; 53% effective on LT inv book)
+        exit_mult=10.0,       # Implies 11.8x 2031 GAAP P/E (still below Nexteer 13.2x & Bethel 15.7x)
+        div_payout_pct=0.0,   # Per Form 20-F Item 8: retains earnings (any special div / M&A is upside)
     ),
 }
 
@@ -304,26 +329,26 @@ if __name__ == "__main__":
 
     res = out_all["res"]
     cat_res = out_all["cat"]
-    print("=" * 84)
-    print("CAAS (NASDAQ: CAAS) — 2031 VALUATION (JAN 1 2027 START, $900M Y0, $0 BUYBACKS)")
-    print("=" * 84)
+    print("=" * 90)
+    print("CAAS (NASDAQ: CAAS) — 2031 VALUATION (REV 4: JAN 1 2027, $900M Y0, $0 BUYBACKS / 0% DIVS)")
+    print("=" * 90)
     print(f"Price: ${PRICE_USD:.2f} | Shares: {SHARES_M:.2f}M (flat) | Mkt Cap: ${MKT_CAP_M:.2f}M | Y0 Rev: ${REV_Y0:.1f}M")
-    print(f"Excess Parent Net Cash: ${EXCESS_CASH_0:.2f}M (${EXCESS_CASH_0/SHARES_M:.2f}/sh) | Model EV: ${MKT_CAP_M - EXCESS_CASH_0:.2f}M | NCI: {NCI_PCT:.1f}% fixed")
-    print("-" * 84)
-    print(f"{'Scenario':<12} {'Prob':>5} {'2031 Rev':>9} {'EBIT%':>6} {'P-NOPAT':>8} {'EndCash':>8} {'Price':>7} {'Divs':>6} {'MOIC':>6} {'IRR':>7} {'$10k':>8} {'EPS(NI)':>8} {'P/E':>5}")
-    print("-" * 84)
-    print(f"{'Catastrophe':<12} {WEIGHTS['cat']*100:4.0f}% {'—':>9} {'—':>6} {'—':>8} {'—':>8} ${cat_res['price_2031']:6.2f} ${cat_res['cum_divs']:5.2f} {cat_res['moic']:5.2f}x {cat_res['irr_pct']:+6.1f}% ${round(cat_res['moic']*10000):7,d} {'—':>8} {'—':>5}")
+    print(f"Jan 1 2027 Excess Net Cash: ${EXCESS_CASH_0:.2f}M (${EXCESS_CASH_0/SHARES_M:.2f}/sh) | LT Inv NAV: ${LT_INV_INTRINSIC_NAV:.2f}M | Uniform NCI: {NCI_PCT:.1f}%")
+    print("-" * 90)
+    print(f"{'Scenario':<12} {'Prob':>5} {'2031 Rev':>9} {'EBIT%':>6} {'P-NOPAT':>8} {'EndCash':>8} {'LT-Cred':>7} {'Price':>7} {'MOIC':>6} {'IRR':>7} {'$10k':>8} {'EPS':>6} {'P/E':>5}")
+    print("-" * 90)
+    print(f"{'Severe Tail':<12} {WEIGHTS['cat']*100:4.0f}% {'—':>9} {'—':>6} {'—':>8} {'—':>8} {'—':>7} ${cat_res['price_2031']:6.2f} {cat_res['moic']:5.2f}x {cat_res['irr_pct']:+6.1f}% ${round(cat_res['moic']*10000):7,d} {'—':>6} {'—':>5}")
     for name in ["bear", "base", "bull"]:
         r = res[name]
-        print(f"{name.title():<12} {WEIGHTS[name]*100:4.0f}% ${r['rev_2031']:7.1f}M {r['ebit_pct_2031']:5.1f}% ${r['parent_nopat_2031']:6.1f}M ${r['ending_cash']:6.1f}M ${r['price_2031']:6.2f} ${r['cum_divs']:5.2f} {r['moic']:5.2f}x {r['irr_pct']:+6.1f}% ${round(r['moic']*10000):7,d} ${r['eps_ni_2031']:6.2f} {r['pe_ni_2031']:4.1f}x")
-    print("-" * 84)
+        print(f"{name.title():<12} {WEIGHTS[name]*100:4.0f}% ${r['rev_2031']:7.1f}M {r['ebit_pct_2031']:5.1f}% ${r['parent_nopat_2031']:6.1f}M ${r['ending_cash']:6.1f}M ${r['credited_lt_inv']:5.1f}M ${r['price_2031']:6.2f} {r['moic']:5.2f}x {r['irr_pct']:+6.1f}% ${round(r['moic']*10000):7,d} ${r['eps_ni_2031']:5.2f} {r['pe_ni_2031']:4.1f}x")
+    print("-" * 90)
     print(f"4-Scenario Wtd CF IRR: {out_all['wtd_cf_irr']:+.1f}%/yr | Exp MOIC: {out_all['exp_moic']:.2f}x (${round(out_all['exp_moic']*10000):,d}) | 5Y Equiv: {out_all['ann_exp_moic']:+.1f}%/yr | Avg Scen IRR: {out_all['avg_scen_irr']:+.1f}%")
-    print(f"Asymmetry Ratio: {out_all['asym_ratio']:.2f}x | Raw Bull/Cat: {out_all['raw_bull_cat']:.1f}x | Base+10% Tail Blend: {out_all['base_tail_blend_irr']:+.1f}% ({out_all['base_tail_blend_moic']:.2f}x)")
+    print(f"Asymmetry Ratio: {out_all['asym_ratio']:.2f}x | Raw Bull/Tail: {out_all['raw_bull_cat']:.1f}x | Base+10% Tail Blend: {out_all['base_tail_blend_irr']:+.1f}% ({out_all['base_tail_blend_moic']:.2f}x)")
     print()
 
     MULTS = [1.0, 2.5, 7.0, 10.0]
     print("4x3 EXIT MULTIPLE SENSITIVITY MATRIX (Constant 30.17M Shares — Pure Multiple Sensitivity)")
-    print("-" * 84)
+    print("-" * 90)
     print(f"{'Scenario':<14}" + "".join(f"{f'{m:.1f}x':>17}" for m in MULTS))
     for name in ["bear", "base", "bull"]:
         row_str = f"{name.title():<14}"
@@ -338,22 +363,21 @@ if __name__ == "__main__":
     for label, overrides in [
         ("0.0x EV/NOPAT (Zero Business Value)", {"exit_mult": 0.0}),
         ("0.5x EV/NOPAT", {"exit_mult": 0.5}),
-        ("Zero Starting Cash ($0 excessCash0)", {"excess_cash_0": 0.0}),
-        ("40% Cash Credit (Heavy Trapped Cash)", {"cash_credit_pct": 40.0}),
+        ("Zero Starting Cash & $0 LT Inv", {"excess_cash_0": 0.0, "lt_inv_nav": 0.0}),
+        ("Zero Long-Term Investments Only", {"lt_inv_nav": 0.0}),
+        ("40% Market Credit (Trapped Cash)", {"cash_credit_pct": 40.0}),
         ("Heavier CapEx (salesToCap = 1.8x)", {"sales_to_cap": 1.8}),
         ("+1.5%/yr Dilution Stress", {"dil_pct_yr": 1.5}),
     ]:
         p = dict(PRESETS["base"])
         p.update(overrides)
         o = run_scenario(**p)
-        print(f"  {label:<38}: Price ${o['price_2031']:.2f} + ${o['cum_divs']:.2f} divs | {o['moic']:.2f}x | {o['irr_pct']:+.1f}% IRR")
+        print(f"  {label:<38}: Price ${o['price_2031']:.2f} | {o['moic']:.2f}x | {o['irr_pct']:+.1f}% IRR")
     print(f"  {'Base -10% (Bear +10%)':<38}: Wtd CF IRR {out_all['base_prob_minus10_irr_pct']:+.1f}%/yr")
     print(f"  {'Base +10% (Bear -10%)':<38}: Wtd CF IRR {out_all['base_prob_plus10_irr_pct']:+.1f}%/yr")
 
     b_base = res["base"]
-    price_only_irr = ((b_base["price_2031"] / PRICE_USD) ** 0.2 - 1.0) * 100.0
-    print(f"\nBase IRR Split: Total {b_base['irr_pct']:+.1f}% = Price {price_only_irr:+.1f}% + Divs {b_base['irr_pct'] - price_only_irr:+.1f}%")
     print("\nBASE CASE YEAR-BY-YEAR (2027-2031):")
     for y in b_base["yearly"]:
-        print(f"  {y['year']}: Rev ${y['rev']:6.1f}M | P-NOPAT ${y['parent_nopat']:5.1f}M | P-NI ${y['parent_ni']:5.1f}M | Reinv ${y['parent_reinv']:4.1f}M | P-FCF ${y['parent_fcf']:5.1f}M | Div ${y['gross_div']:4.1f}M | Cash ${y['cash']:5.1f}M | Sh {y['shares']:.2f}M")
+        print(f"  {y['year']}: Rev ${y['rev']:6.1f}M | P-NOPAT ${y['parent_nopat']:5.1f}M | P-NI ${y['parent_ni']:5.1f}M | Reinv ${y['parent_reinv']:4.1f}M | P-FCF ${y['parent_fcf']:5.1f}M | Cash ${y['cash']:5.1f}M | Sh {y['shares']:.2f}M")
     print(f"Base Totals: 5Y Reinv = ${b_base['tot_reinv']:.1f}M | 5Y Parent FCF = ${b_base['tot_fcf']:.1f}M | Shares = {b_base['ending_shares']:.2f}M")
