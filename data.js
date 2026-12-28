@@ -157,7 +157,7 @@ window.CAAS_DATA = {
       impact: "pos", impactLabel: "+$40M/yr Confirmed",
       title: "First South American C-EPS Contract (>300,000 Units/Yr, Early 2028 SOP)",
       summary: "Awarded first large-scale South American C-EPS platform (>300,000 units/yr; early 2028 SOP), building on >30% local share in Brazil ($68.7M FY25 sales, 20.5% segment gross margin).",
-      caasDetail: "CFO confirmed ~$40M/yr incremental revenue (~$133 ASP), 100% incremental post-2026. Note per 20-F Note 26: Brazil Henglong currently operates as an import/trading sub ($195k FY25 CapEx), so 2028 C-EPS will use China kits or require assembly CapEx.",
+      caasDetail: "CFO confirmed ~$40M/yr incremental revenue (~$133 ASP), 100% incremental post-2026. Note per 20-F Note 26: Brazil Henglong currently operates as an import & distribution subsidiary ($195k FY25 CapEx), selling China-built steering kits locally unless assembly lines are added.",
       tags: ["Brazil / South America", "C-EPS", ">300k Units/Yr", "Early 2028 SOP"]
     },
     {
@@ -376,8 +376,8 @@ window.CAAS_DATA = {
       impact: "mix", impactLabel: "0 Shares in FY25",
       title: "Capital Return Reality: $0.80 Special Div ($24.1M) Paid in 2024, Zero FY25 Buybacks",
       summary: "Paid a $0.80/share ($24.15M) special dividend in 2024, proving cross-border cash distribution works—but repurchased only 15,000 shares ($68k) in FY24 and zero shares in FY25 under its prior $5M authorization.",
-      caasDetail: "Zero-trust modeling: Our 2031 valuation assumes $0 buybacks across ALL scenarios (Bear, Base, Bull). Any real execution under the new Nov 2026 $5M (≤$5.50) plan is pure unmodeled upside.",
-      tags: ["$0.80 Div 2024", "0 Shares in FY25", "$0 Modeled BB"]
+      caasDetail: "Zero-trust modeling: Per 20-F Item 8, CAAS intends to retain all earnings for global expansion rather than pay regular dividends—and bought zero shares in FY25. Our model assumes $0 buybacks and 0% regular dividends across all scenarios; any buyback or special dividend is pure upside.",
+      tags: ["$0.80 Div 2024", "0 Shares in FY25", "$0 Buybacks / 0% Divs"]
     },
     {
       id: "FIN-07", layer: "financials", layerName: "Financials & Capital", date: "Nov 12, 2025",
@@ -493,12 +493,12 @@ window.CAAS_DATA = {
     }
   ],
 
-  /* 2031 Scenario Presets — ZERO hidden knobs (all 7 sliders visible; $0 buybacks; 14% NCI fixed) */
+  /* 2031 Scenario Presets — ZERO hidden knobs (all 7 sliders visible; $0 buybacks; 0% regular divs per 20-F; 14% NCI fixed) */
   scenarios: {
     bear: {
       name: "Bear",
       prob: 0.25,
-      label: "Bear (25% weight) — Valuation trap (2.5x), margin squeeze (5.5% EBIT), 0% div & 35% cash credit",
+      label: "Bear (25% weight) — Valuation trap (2.5x), margin squeeze (5.5% EBIT), 0% divs & 35% cash credit",
       revCagr: 2.0,
       ebit2031: 5.5,
       etr: 23.0,
@@ -509,28 +509,28 @@ window.CAAS_DATA = {
     base: {
       name: "Base",
       prob: 0.45,
-      label: "Base (45% weight) — Jan 1 2027 $900M -> $1.42B (9.5% CAGR); 9.0% EBIT; 7.0x exit; $0 buybacks",
+      label: "Base (45% weight) — Jan 1 2027 $900M -> $1.42B (9.5% CAGR); 9.0% EBIT; 7.0x exit; $0 buybacks & 0% divs (20-F policy)",
       revCagr: 9.5,
       ebit2031: 9.0,
       etr: 21.0,
       cashCredit: 70,
       exitMult: 7.0,
-      divPayout: 10
+      divPayout: 0
     },
     bull: {
       name: "Bull",
       prob: 0.20,
-      label: "Bull (20% weight) — Full R-EPS 1M + RWS/ASEAN/MX ($1.81B), 11.0% EBIT & 10.0x exit",
+      label: "Bull (20% weight) — Full R-EPS 1M + RWS/ASEAN/MX ($1.81B), 11.0% EBIT & 10.0x exit (0% divs; cash fuels scale/M&A)",
       revCagr: 15.0,
       ebit2031: 11.0,
       etr: 19.0,
       cashCredit: 85,
       exitMult: 10.0,
-      divPayout: 20
+      divPayout: 0
     }
   },
 
-  /* 46-Term Plain-English Glossary (100% Wired in index.html) */
+  /* 48-Term Plain-English Glossary (100% Wired in index.html) */
   glossary: {
     eps: {
       title: "EPS — Electric Power Steering",
@@ -636,6 +636,14 @@ window.CAAS_DATA = {
       title: "OCF — Operating Cash Flow",
       body: "Actual cash collected from operations ($111.6M FY25; $110.4M TTM). Structurally H2-weighted (~44% H1 / ~56% H2)."
     },
+    dso: {
+      title: "DSO — Days Sales Outstanding",
+      body: "Average number of days it takes to collect cash from customers after a sale (Accounts & Notes Receivable ÷ Annual Sales × 365). CAAS hit 172 days at YE25 (158 days H1 26) largely because Chinese automakers pay via 3–6 month bank acceptance bills rather than immediate wire transfers—creating working-capital & OEM insolvency risk if stretched further."
+    },
+    dpo: {
+      title: "DPO — Days Payable Outstanding",
+      body: "Average number of days a company takes to pay its own parts suppliers (Accounts & Notes Payable ÷ Annual COGS × 365). CAAS reached 206 days at YE25—matching China's auto supply-chain bank-bill norm and offsetting its long customer collection cycle."
+    },
     ev: {
       title: "EV — Enterprise Value",
       body: "Market Cap minus Excess Net Cash. Consolidated unpledged net cash ($139.7M) implies −$9.6M EV; after NCI and a $36.0M operating buffer, model EV is $41.3M (0.55x TTM EBIT)."
@@ -670,7 +678,7 @@ window.CAAS_DATA = {
     },
     wht: {
       title: "PRC Dividend WHT (10%)",
-      body: "China's 10% withholding tax on mainland profits repatriated to foreign holding companies (modeled conservatively at 10% on all cash dividends)."
+      body: "China's 10% withholding tax on mainland profits repatriated to foreign holding companies (applied if you slide the sandbox's optional dividend payout above 0%)."
     },
     etr: {
       title: "ETR — Effective Tax Rate",
@@ -690,11 +698,11 @@ window.CAAS_DATA = {
     },
     moic: {
       title: "MOIC — Multiple on Invested Capital",
-      body: "Cumulative USD proceeds (2031 share price + net dividends) ÷ $4.31 entry price. Base: ($26.21 + $0.58) ÷ $4.31 = 6.22x."
+      body: "Cumulative USD proceeds (2031 share price + any net dividends) ÷ $4.31 entry price. Base (0% divs per 20-F): $26.67 ÷ $4.31 = 6.19x."
     },
     irr: {
       title: "IRR — Internal Rate of Return",
-      body: "Annualized compound return accounting for exact timing of annual net dividends and 2031 exit price."
+      body: "Annualized compound return accounting for exact timing of any cash dividends and the 2031 terminal exit price."
     },
     cagr: {
       title: "CAGR — Compound Annual Growth Rate",
@@ -713,8 +721,8 @@ window.CAAS_DATA = {
       body: "Zero options granted in FY24–FY25 and final 7,500 expired early 2026 (0% baseline dilution; 2.2M pool extended to 2035 is stress-tested at +1.5%/yr)."
     },
     base_irr_split: {
-      title: "Base IRR Return Decomposition (+44.9%/yr)",
-      body: "Of Base's +44.9%/yr IRR (with $0 buybacks), +43.5%/yr comes from 2031 share-price appreciation ($4.31 → $26.21) and +1.4%/yr from cumulative net dividends ($0.58/sh after 10% WHT)."
+      title: "Base IRR Return Breakdown (+44.0%/yr)",
+      body: "Per Form 20-F Item 8, CAAS retains 100% of earnings for global scale & expansion rather than paying regular dividends—so 100% of Base's +44.0%/yr IRR comes from share-price compounding ($4.31 → $26.67, $0 buybacks). Any special dividend or buyback is pure upside."
     }
   }
 };

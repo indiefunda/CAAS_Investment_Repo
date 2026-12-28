@@ -167,7 +167,7 @@ def run_scenario(
 
 
 # =====================================================================
-# 3. 4 SCENARIOS (Probabilities sum to 100%; $0 buybacks, 0% dilution, 14% NCI)
+# 3. 4 SCENARIOS (100% weight; $0 buybacks, 0% regular dividends per 20-F policy, 0% dilution, 14% NCI)
 # =====================================================================
 WEIGHTS = {"cat": 0.10, "bear": 0.25, "base": 0.45, "bull": 0.20}
 
@@ -178,7 +178,7 @@ PRESETS = {
         etr_pct=23.0,         # OBBBA / HNTE renewal drag
         cash_credit_pct=35.0, # Persistent China micro-cap trapped-cash discount
         exit_mult=2.5,        # Valuation trap (no peer re-rating)
-        div_payout_pct=0.0,   # Zero regular dividends
+        div_payout_pct=0.0,   # Per 20-F Dividend Policy: retains earnings for scale & expansion
     ),
     "base": dict(
         rev_cagr_pct=9.5,     # $900M -> $1,416.8M (53.5% of Group's $2.65B ex-VAT 2030 target)
@@ -186,15 +186,15 @@ PRESETS = {
         etr_pct=21.0,         # Buffers OBBBA & Brazil mix (FY25 18.9% / H1 26 21.3%)
         cash_credit_pct=70.0, # 10% PRC WHT + 20% governance/micro-cap discount
         exit_mult=7.0,        # Below KYB's 8.0x FY25 NOPAT Henglong KYB mark; ~50% below Nexteer/Shibao HK
-        div_payout_pct=10.0,  # Modest 10% Parent FCF payout (net of 10% WHT)
+        div_payout_pct=0.0,   # Per 20-F Dividend Policy: retains 100% of earnings for global plants & M&A
     ),
     "bull": dict(
         rev_cagr_pct=15.0,    # $900M -> $1,810.2M (68.3% of Group's $2.65B ex-VAT 2030 target)
         ebit_2031_pct=11.0,   # +50 bps over H1 26 (10.5%) on R-EPS / RWS / iRCB mix
         etr_pct=19.0,         # Matches FY25 (18.9%) via 15% HNTE + 100% PRC R&D super-deduction
-        cash_credit_pct=85.0, # 10% WHT + 5% friction after consistent cash returns
+        cash_credit_pct=85.0, # 10% WHT + 5% friction after scale & balance-sheet validation
         exit_mult=10.0,       # Still below Nexteer (13.2x), Shibao HK (12.0x), Bethel (15.7x) & KYB FY24 mark (12.4x)
-        div_payout_pct=20.0,  # Recurring dividend initiation once global CapEx matures
+        div_payout_pct=0.0,   # Per 20-F Dividend Policy: retains earnings (any special div / M&A is upside)
     ),
 }
 

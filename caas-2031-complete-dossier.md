@@ -19,8 +19,8 @@
 | **Price / OCF (FY25 → TTM)** | **1.16x → 1.18x** | $110.4M TTM OCF; **54.8% FY25 ($71.3M) / 42.3% TTM ($55.0M) FCF yield** |
 | **Unpledged Net Cash** | **$139.7M ($4.63/sh)** | Excludes $57.2M pledged cash; **$124.7M Parent ($4.13/sh)**; **$88.7M Model Excess** |
 | **H1 2026 / TTM Operating** | **+20.1% / 10.5% EBIT** | 9.0% TTM EBIT; Q3 2026 EPS units **+40.1% YoY** (567,314 units) |
-| **Base 2031 Target ($0 BB)** | **$26.21 (+$0.58 divs)** | **6.22x MOIC** · **+44.9%/yr IRR** (7.0x EV/Parent NOPAT; 8.9x GAAP P/E) |
-| **4-Scenario Expected Return** | **+42.3%/yr (5.70x)** | Weighted across 10% Cat / 25% Bear / 45% Base / 20% Bull ($56,981 / $10k) |
+| **Base 2031 Target (No Buybacks / 0% Divs)** | **$26.67** | **6.19x MOIC** · **+44.0%/yr IRR** (7.0x EV/Parent NOPAT; 9.0x GAAP P/E) |
+| **4-Scenario Expected Return** | **+41.7%/yr (5.68x)** | Weighted across 10% Cat / 25% Bear / 45% Base / 20% Bull ($56,835 / $10k) |
 
 ---
 
@@ -73,7 +73,7 @@
 | 7. 2027–2031 OEM Price-Downs (−2%/yr) & Slip Cut | Explicit Haircut | — | Risk Buffer | −$59.8M | **−$110.2M** |
 | **Projected 2031 Standalone CAAS Revenue** | **Dec 31, 2031** | **~8.5–10M sets** | **>65% EPS** | **$1,810.2M (15.0%)** | **$1,416.8M (9.5%)** |
 
-*Exact check:* Stage 1 `765.7 + 134.3 = 900.0`; Stage 2 Base `900.0 + 627.0 − 110.2 = 1,416.8` (53.5% of Hubei Henglong Group's $2.65B ex-VAT 2030 goal); Stage 2 Bull `900.0 + 970.0 − 59.8 = 1,810.2` (68.3%). Global TAM is $37.6B (2026) → $49.1B (2035), giving CAAS ~2.4% share today.
+*Exact check:* Stage 1 `765.7 + 134.3 = 900.0`; Stage 2 Base `900.0 + 627.0 − 110.2 = 1,416.8` (53.5% of Hubei Henglong Group's $2.65B ex-VAT 2030 goal); Stage 2 Bull `900.0 + 970.0 − 59.8 = 1,810.2` (68.3%). Brazil Henglong currently operates as an import & distribution subsidiary ($68.7M FY25 sales). Global TAM is $37.6B (2026) → $49.1B (2035), giving CAAS ~2.4% share today.
 
 ---
 
@@ -82,7 +82,7 @@
 1. **Trade & Concentration:** April 2026 20-F listed 62.5% U.S. tariffs (2.5% MFN + 25% Sec 301 + 25% Sec 232 + 10% temporary Sec 122 post-SCOTUS IEEPA). Sec 122 lapsed July 24, 2026 (150-day limit) and USTR added 10%–12.5% Sec 301 duties on non-232 goods; Sec 232 auto parts remain at **52.5% core China duties**. BIS 15 CFR Part 791 restricts PRC L3+ ADS software starting MY2027 (steering hardware exempt). Saltillo ($15.8M shell) targets USMCA localization but needs ~$20M–$40M extra CapEx and 75% RVC. Stellantis (21.6%) + BYD (16.2%) = 36.5% of AR.
 2. **Cayman FPI & Audit Scope:** Opted out of **Nasdaq Rules 5605(b), 5620, and 5635** (shareholder vote exemptions; 2.2M option pool extended to 2035). Switched PwC → Grant Thornton (−47% fees; zero PwC disputes per Item 16F), but as a non-accelerated filer (~$46M float), Grant Thornton is **exempt from SOX 404(b) ICFR audits**.
 3. **Related Parties & Cash Traps:** FY25 saw **62.3% of PP&E CapEx ($23.2M)** paid to Chairman-linked entities, $42.9M RP sales/materials, RP AR +58% in H1 26 ($24.8M), Sentient AB bought from Chairman's WiseDawn, $38.9M in 5 LP funds, and $2.05M in Jinyu Hotel. RMB 585.2M (~$88M) PRC statutory capital is restricted, $316.9M PRC earnings are indefinitely reinvested ($31.7M unrecorded WHT), and FY25 buybacks were 0 shares.
-4. **Working Capital, Warranty & Liquidity:** FY25 warranty reserves jumped **+39.4% ($35.3M → $49.3M**; provisions 3.07% of sales, lifting OCF +$13.9M); DSO hit **172 days** YE25 (158 days H1 26; DPO 206 days), AR write-offs rose 11x ($4.59M), inventory write-downs hit $11.0M, $117.1M PP&E/land are bank-mortgaged, and ADTV is ~12k shares/day (~$55k).
+4. **Working Capital, Warranty & Liquidity:** FY25 warranty reserves jumped **+39.4% ($35.3M → $49.3M**; provisions 3.07% of sales, lifting OCF +$13.9M); Days Sales Outstanding (DSO) hit **172 days** YE25 (158 days H1 26; Days Payable Outstanding / DPO 206 days), AR write-offs rose 11x ($4.59M), inventory write-downs hit $11.0M, $117.1M PP&E/land are bank-mortgaged, and ADTV is ~12k shares/day (~$55k).
 
 ### Unpledged Net Cash Bridge (Zero Double-Counting)
 
@@ -114,9 +114,9 @@
 
 ---
 
-## Part 05 — 2031 Valuation Model (`$0` Modeled Buybacks, `0%` Baseline Dilution)
+## Part 05 — 2031 Valuation Model (`$0` Buybacks, `0%` Regular Dividends per 20-F Policy, `0%` Dilution)
 
-**Horizon:** Jan 1, 2027 – Dec 31, 2031 (`$900.0M` FY26E start; `$88.69M` excess cash; **flat `30.17M` shares**; fixed `14.0%` NCI matching `14.1%` TTM; `2.8x` sales-to-capital stricter than audited `2.86x` + `0.4%` rev automation; `+1.5%` cash yield / `−4.0%` deficit cost; `10%` WHT on dividends; exact 1:1 mirror of `review/model_caas_2031.py` & `app.js`).
+**Horizon:** Jan 1, 2027 – Dec 31, 2031 (`$900.0M` FY26E start; `$88.69M` excess cash; **flat `30.17M` shares**; fixed `14.0%` NCI matching `14.1%` TTM; `2.8x` sales-to-capital stricter than audited `2.86x` + `0.4%` rev automation; `+1.5%` cash yield / `−4.0%` deficit cost; **0% regular dividends** honoring Form 20-F Item 8's explicit policy of retaining all earnings to fund global expansion and strategic acquisitions; exact 1:1 mirror of `review/model_caas_2031.py` & `app.js`).
 
 ### 5.1 Four-Scenario Return Summary (Entry: $4.31/Share)
 
@@ -124,34 +124,34 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Catastrophe (Yr 3)** | 10% | — | — | — | — | — | OTC / Squeeze | **$1.00** | $0.00 | 0.23x | **−38.6%** | $2,320 |
 | **Bear (Trap)** | 25% | 2.0% | $993.7M | 5.5% | $36.2M | $270.6M | 2.5x | **$6.14** | $0.00 | 1.42x | **+7.3%** | $14,241 |
-| **Base** | **45%** | **9.5%** | **$1,416.8M** | **9.0%** | **$86.6M** | **$263.3M** | **7.0x** | **$26.21** | **$0.58** | **6.22x** | **+44.9%** | **$62,152** |
-| **Bull** | 20% | 15.0% | $1,810.2M | 11.0% | $138.7M | $253.6M | 10.0x | **$53.12** | $1.23 | 12.61x | **+67.4%** | $126,099 |
-| **4-Scenario Summary** | **100%** | — | — | — | — | — | — | — | — | **5.70x** | **+42.3%** | **$56,981** |
+| **Base** | **45%** | **9.5%** | **$1,416.8M** | **9.0%** | **$86.6M** | **$283.1M** | **7.0x** | **$26.67** | **$0.00** | **6.19x** | **+44.0%** | **$61,876** |
+| **Bull** | 20% | 15.0% | $1,810.2M | 11.0% | $138.7M | $295.6M | 10.0x | **$54.30** | $0.00 | 12.60x | **+66.0%** | $125,992 |
+| **4-Scenario Summary** | **100%** | — | — | — | — | — | — | — | — | **5.68x** | **+41.7%** | **$56,835** |
 
-- **4-Scenario Weighted CF IRR:** **+42.3%/yr** (5Y equiv. of 5.70x: **+41.6%/yr**; avg. scenario IRR: **+31.6%**; Base + 10% Tail 2-scenario blend: **+42.0% / 5.62x**).
-- **Implied 2031 GAAP P/E (incl. after-tax cash interest):** Bear **4.8x** ($1.29 EPS) | Base **8.9x** ($2.96 EPS) | Bull **11.4x** ($4.68 EPS).
-- **Raw Bull / Catastrophe:** **15.1x** (Prob-wtd gain/loss asymmetry: **62.17x**).
+- **4-Scenario Weighted CF IRR:** **+41.7%/yr** (5Y equiv. of 5.68x: **+41.6%/yr**; avg. scenario IRR: **+31.0%**; Base + 10% Tail 2-scenario blend: **+41.2% / 5.59x**).
+- **Implied 2031 GAAP P/E (incl. after-tax cash interest):** Bear **4.8x** ($1.29 EPS) | Base **9.0x** ($2.96 EPS) | Bull **11.6x** ($4.69 EPS).
+- **Raw Bull / Catastrophe:** **15.1x** (Prob-wtd gain/loss asymmetry: **61.98x**).
 
 ### 5.2 4×3 Pure Exit-Multiple Matrix (Constant 30.17M Shares — Price / 5Y IRR)
 
 | Scenario (2031 P-NOPAT) | No Re-Rate (1.0x) | Bear Trap (2.5x) | Base (7.0x) | Bull (10.0x) |
 | --- | ---: | ---: | ---: | ---: |
 | **Bear ($36.2M)** — 35% cash | $4.34 (+0.1%) | $6.14 (+7.3%) | $11.54 (+21.8%) | $15.13 (+28.6%) |
-| **Base ($86.6M)** — 70% cash | $8.98 (+17.8%) | $13.29 (+27.0%) | **$26.21 (+44.9%)** | $34.82 (+53.2%) |
-| **Bull ($138.7M)** — 85% cash | $11.74 (+25.8%) | $18.64 (+37.0%) | $39.33 (+57.9%) | $53.12 (+67.4%) |
+| **Base ($86.6M)** — 70% cash | $9.44 (+17.0%) | $13.75 (+26.1%) | **$26.67 (+44.0%)** | $35.28 (+52.3%) |
+| **Bull ($138.7M)** — 85% cash | $12.92 (+24.6%) | $19.82 (+35.7%) | $40.51 (+56.5%) | $54.30 (+66.0%) |
 
 ### 5.3 Base Stress Checks
-- **0.0x EV/NOPAT (Zero Business Value):** **$6.11 + $0.58 divs = 1.55x (+9.5%/yr IRR)**
-- **0.5x EV/NOPAT:** **$7.54 + $0.58 divs = 1.88x (+14.0%/yr IRR)**
-- **Zero Starting Cash (`$0 excessCash0`):** **$24.04 + $0.56 divs = 5.71x (+42.4%/yr IRR)**
-- **40% Cash Credit:** **$23.59 + $0.58 divs = 5.61x (+41.9%/yr IRR)**
-- **Heavier CapEx (`1.8x` Sales/Cap):** **$24.33 + $0.31 divs = 5.72x (+42.1%/yr IRR)**
-- **+1.5%/yr Dilution Stress:** **$24.33 + $0.56 divs = 5.77x (+42.7%/yr IRR)**
-- **Base Weight ±10% Shift (vs. Bear):** **+39.8% / +44.7% Wtd CF IRR**
+- **0.0x EV/NOPAT (Zero Business Value):** **$6.57 = 1.52x (+8.8%/yr IRR)**
+- **0.5x EV/NOPAT:** **$8.00 = 1.86x (+13.2%/yr IRR)**
+- **Zero Starting Cash (`$0 excessCash0`):** **$24.49 = 5.68x (+41.5%/yr IRR)**
+- **40% Cash Credit:** **$23.85 = 5.53x (+40.8%/yr IRR)**
+- **Heavier CapEx (`1.8x` Sales/Cap):** **$24.58 = 5.70x (+41.6%/yr IRR)**
+- **+1.5%/yr Dilution Stress:** **$24.76 = 5.74x (+41.9%/yr IRR)**
+- **Base Weight ±10% Shift (vs. Bear):** **+39.2% / +44.0% Wtd CF IRR**
 
 ---
 
 ## Part 06 — 2027–2030 Watchlist
 
 - **3 Thesis-Breakers:** (1) Two consecutive half-years <16.5% GP or <5.5% EBIT, or warranty claims exceeding the $49.3M reserve; (2) Multi-year slippage on 2027 EU R-EPS, early-2028 Brazil C-EPS, or Saltillo USMCA 75% RVC; (3) Ballooning RP AR (>$24.8M), abusive Cayman Nasdaq 5635 issuances, or a qualified Grant Thornton opinion.
-- **5 Catalysts (2027–2028):** (1) FY2026 Form 20-F (Apr 2027: ~$900M+ sales beat & 5 HNTE renewals); (2) Any real buyback execution under $5.50 (pure upside vs. $0 modeled); (3) European R-EPS / AP04 ramp (2027 SOP); (4) Saltillo USMCA commissioning; (5) Brazil C-EPS SOP (early 2028) & post-GB 17675-2025 China SbW awards.
+- **5 Catalysts (2027–2028):** (1) FY2026 Form 20-F (Apr 2027: ~$900M+ sales beat & 5 HNTE renewals); (2) Any real buyback execution under $5.50 or opportunistic M&A / special dividend (pure upside vs. $0 modeled); (3) European R-EPS / AP04 ramp (2027 SOP); (4) Saltillo USMCA commissioning; (5) Brazil C-EPS SOP (early 2028) & post-GB 17675-2025 China SbW awards.

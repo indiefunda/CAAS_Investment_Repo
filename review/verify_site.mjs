@@ -9,7 +9,7 @@
  *  3. Validates two-stage revenue bridge arithmetic (Stage 1: FY25->FY26E $900M; Stage 2: $900M->2031 Base)
  *  4. Verifies constant 30.17M share count across all 12 cells of the 4x3 exit-multiple matrix
  *  5. Verifies sandbox path-independence (zero hidden preset knobs) & 20,000-iteration fuzz test
- *  6. Enforces peer chart fairness, 32-card Explorer integrity, 46/46 glossary binding, and zero leftovers
+ *  6. Enforces peer chart fairness, 32-card Explorer integrity, 48/48 glossary binding, and zero jargon/leftovers
  */
 
 import fs from "node:fs";
@@ -77,7 +77,7 @@ const blendedExpectedReturn = sandbox.blendedExpectedReturn;
 
 // 2. Parse valuation-summary-json in index.html
 let summaryJson = null;
-check("valuation-summary-json parses cleanly and declares Jan 1 2027 horizon, $900M Y0, and $0 buybacks", () => {
+check("valuation-summary-json parses cleanly and declares Jan 1 2027 horizon, $900M Y0, $0 buybacks, and 0% regular divs", () => {
   const m = html.match(/<!--\s*valuation-summary-json\s+(\{[\s\S]*?\})\s*-->/);
   assert.ok(m, "Missing valuation-summary-json comment in index.html");
   summaryJson = JSON.parse(m[1]);
@@ -87,6 +87,7 @@ check("valuation-summary-json parses cleanly and declares Jan 1 2027 horizon, $9
   assert.equal(summaryJson.horizon_end, "2031-12-31");
   assert.equal(summaryJson.y0_revenue_usd_m, 900.0);
   assert.equal(summaryJson.modeled_buybacks_usd_m, 0.0);
+  assert.equal(summaryJson.modeled_div_payout_pct, 0.0);
   assert.equal(summaryJson.baseline_dilution_pct, 0.0);
   assert.equal(summaryJson.fixed_nci_pct, 14.0);
   assert.equal(
@@ -139,6 +140,9 @@ check("JS solver matches valuation-summary-json across all 4 scenarios and weigh
   assert.equal(+avgScenIrr.toFixed(1), summaryJson.avg_scenario_irr_pct);
   assert.equal(+annExpMoic.toFixed(1), summaryJson.ann_expected_moic_pct);
   assert.equal(+asymRatio.toFixed(2), summaryJson.asymmetry_ratio);
+  assert.equal(bear.cumDivs, 0);
+  assert.equal(base.cumDivs, 0);
+  assert.equal(bull.cumDivs, 0);
 });
 
 // 4. Independent Python cross-execution check (review/model_caas_2031.py --json)
@@ -253,7 +257,7 @@ check("Peer charts enforce apples-to-apples periods, zero naive H1x2, and zero n
 // 10. Headline Synchronization Across HTML, Dossier, README
 check("Headline metrics synchronized across index.html, dossier.md, and README.md", () => {
   const tokens = [
-    "$26.21", "$6.14", "$53.12", "$1.00", "+44.9%", "+42.3%", "5.70x", "6.22x",
+    "$26.67", "$6.14", "$54.30", "$1.00", "+44.0%", "+41.7%", "5.68x", "6.19x",
     "$139.7M", "$124.7M", "$88.7M", "$156.5M", "$93.9M", "$900.0M", "$1,416.8M", "$1,810.2M", "10.5%"
   ];
   for (const tok of tokens) {
@@ -264,11 +268,12 @@ check("Headline metrics synchronized across index.html, dossier.md, and README.m
 });
 
 // 11. Deterministic Path-Independence & 20,000-Iteration Fuzz Test
-check("Sandbox has zero hidden knobs (deterministic) and passes 20,000 random slider combinations", () => {
-  // Every preset exposes ONLY visible slider fields (revCagr, ebit2031, etr, cashCredit, exitMult, divPayout)
+check("Sandbox has zero hidden knobs (0% preset divs per 20-F) and passes 20,000 random slider combinations", () => {
+  // Every preset exposes ONLY visible slider fields (revCagr, ebit2031, etr, cashCredit, exitMult, divPayout=0)
   for (const [key, sc] of Object.entries(DATA.scenarios)) {
     assert.equal(sc.buybackMYr, undefined, `Hidden buybackMYr found on preset ${key}`);
     assert.equal(sc.nci, undefined, `Hidden nci found on preset ${key}`);
+    assert.equal(sc.divPayout, 0, `Preset ${key} divPayout must be 0 per Form 20-F Item 8 policy`);
   }
   let seed = 20261228;
   const rand = () => {
@@ -293,8 +298,8 @@ check("Sandbox has zero hidden knobs (deterministic) and passes 20,000 random sl
   }
 });
 
-// 12. Validate Explorer (32 cards), Glossary (46/46), Canvases (13/13), Anchors & Zero Leftovers
-check("32 Explorer cards, 46/46 glossary keys, 13 canvases, valid links, and zero template leftovers across all files", () => {
+// 12. Validate Explorer (32 cards), Glossary (48/48 incl. DSO & DPO), Canvases (13/13), Anchors & Zero Jargon/Leftovers
+check("32 Explorer cards, 48/48 glossary keys (incl. DSO/DPO), 13 canvases, valid links, and zero jargon/template leftovers", () => {
   assert.equal(DATA.explorerItems.length, 32, "Expected 32 explorer cards");
   const ids = new Set();
   for (const item of DATA.explorerItems) {
@@ -308,7 +313,8 @@ check("32 Explorer cards, 46/46 glossary keys, 13 canvases, valid links, and zer
   const usedSet = new Set(gMatches);
   for (const term of gMatches) assert.ok(DATA.glossary[term], `Unknown glossary term: ${term}`);
   const definedKeys = Object.keys(DATA.glossary);
-  assert.equal(definedKeys.length, 46, "Expected 46 glossary keys");
+  assert.equal(definedKeys.length, 48, "Expected 48 glossary keys");
+  assert.ok(usedSet.has("dso") && usedSet.has("dpo"), "DSO and DPO must be wired as glossary tooltips in index.html");
   for (const key of definedKeys) assert.ok(usedSet.has(key), `Unused glossary key: ${key}`);
 
   const canvases = [...html.matchAll(/<canvas[^>]+id="([^"]+)"/g)].map(x => x[1]);
@@ -334,6 +340,7 @@ check("32 Explorer cards, 46/46 glossary keys, 13 canvases, valid links, and zer
     "README.md": readmeMd
   })) {
     assert.ok(!/YB_DATA|Yuanbao|wdh-/.test(content), `Stale template leftover in ${fname}`);
+    assert.ok(!/trading sub|\$0 BB|Modeled BB/i.test(content), `Cryptic jargon found in ${fname}`);
   }
 });
 
