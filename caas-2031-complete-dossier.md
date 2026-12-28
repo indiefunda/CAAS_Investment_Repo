@@ -170,8 +170,8 @@ Management has not announced an official start-of-production date for Derramader
 | **Bull ($154.2M)** — 85% credit | $16.88 (+31.4%) | $24.55 (+41.6%) | $47.56 (+61.6%) | $62.89 (+70.9%) |
 
 ### 5.3 Base Stress Checks
-- **0.0x EV/NOPAT (Zero Business Value):** **$9.14 = 2.12x (+16.2%/yr IRR)** at 70% credit / **$4.57 = 1.06x (+1.2%/yr IRR)** at 35% trap credit
-- **0.5x EV/NOPAT (70% credit):** **$10.78 = 2.50x (+20.1%/yr IRR)** | **1.0x EV/NOPAT (35% trap credit):** **$7.84 = 1.82x (+12.7%/yr IRR)**
+- **0.0x EV/NOPAT (Zero Business Value):** **$9.14 = 2.12x (+16.2%/yr IRR)**
+- **0.5x EV/NOPAT:** **$10.78 = 2.50x (+20.1%/yr IRR)**
 - **Zero Starting Cash & `$0` Long-Term Investments:** **$28.64 = 6.65x (+46.1%/yr IRR)**
 - **Zero Long-Term Investments Only:** **$31.17 = 7.23x (+48.5%/yr IRR)**
 - **40% Market Credit (Cash + Long-Term Investments):** **$28.14 = 6.53x (+45.5%/yr IRR)**
@@ -180,7 +180,7 @@ Management has not announced an official start-of-production date for Derramader
 - **Base Weight ±10% Shift (vs. Bear):** **+44.1% / +49.1% Weighted CF IRR**
 
 ### 5.4 How Value Unlocks & Four Ways You Actually Lose Money
-- **How Value Unlocks:** Even without a re-rating and with a steep 35% trapped-cash credit, Base reaches **$7.84 (+12.7%/yr)** at 1.0x EV/NOPAT (**$4.57** at 0.0x; **$12.42** at 70% credit). Rather than paying taxable dividends (10% WHT), management targets complementary braking and suspension M&A (Aug 2026 Q&A) to bundle with steering—leaving special dividends (like 2024's `$0.80`) or institutional scale (>$300M cap) as upside catalysts.
+- **How Value Unlocks:** Even without a re-rating, Base reaches **$12.42 (+23.6%/yr)** at 1.0x EV/NOPAT (**$9.14** at 0.0x). Based on their Aug 2026 Q&A comments, management leans toward complementary braking and suspension acquisitions rather than regular dividends—leaving special dividends (like 2024's `$0.80`) or institutional scale (>$300M cap) as upside catalysts.
 - **Four Ways You Actually Lose Money:** (1) **Losing Stellantis (21.6% of sales)** if Saltillo misses USMCA 75% RVC qualification or key platforms switch; (2) **China price war back to FY18 margins** (gross margin reverting to 14%–15% as factory D&A rises toward FY18's −0.6% EBIT trough); (3) **Related-party cash leakage** via 57.3% Chairman control and Nasdaq 5635 opt-outs into illiquid LP funds or insider deals; (4) **Forced OTC delisting or lowball buyout** below book forcing minority holders into Cayman Section 238 appraisal (modeled at `$2.00` / −54%).
 
 ---
