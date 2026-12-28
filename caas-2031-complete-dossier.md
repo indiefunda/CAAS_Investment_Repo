@@ -179,8 +179,8 @@ Management has not announced an official start-of-production date for Derramader
 - **+1.5%/yr Dilution Stress:** **$29.76 = 6.90x (+47.2%/yr IRR)**
 - **Base Weight ±10% Shift (vs. Bear):** **+44.1% / +49.1% Weighted CF IRR**
 
-### 5.4 How Value Unlocks & Four Ways You Actually Lose Money
-- **How Value Unlocks:** Even without a re-rating, Base reaches **$12.42 (+23.6%/yr)** at 1.0x EV/NOPAT (**$9.14** at 0.0x). Based on their Aug 2026 Q&A comments, management leans toward complementary braking and suspension acquisitions rather than regular dividends—leaving special dividends (like 2024's `$0.80`) or institutional scale (>$300M cap) as upside catalysts.
+### 5.4 Capital Allocation & Four Ways You Actually Lose Money
+- **Acquisitions Over Dividends:** Based on their Aug 2026 Q&A comments, management leans toward complementary braking and suspension acquisitions rather than regular dividends.
 - **Four Ways You Actually Lose Money:** (1) **Losing Stellantis (21.6% of sales)** if Saltillo misses USMCA 75% RVC qualification or key platforms switch; (2) **China price war back to FY18 margins** (gross margin reverting to 14%–15% as factory D&A rises toward FY18's −0.6% EBIT trough); (3) **Related-party cash leakage** via 57.3% Chairman control and Nasdaq 5635 opt-outs into illiquid LP funds or insider deals; (4) **Forced OTC delisting or lowball buyout** below book forcing minority holders into Cayman Section 238 appraisal (modeled at `$2.00` / −54%).
 
 ---
