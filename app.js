@@ -720,6 +720,9 @@ function initExplorer() {
   let activeLayer = "all";
   let activeImpact = "all";
   let query = "";
+  let showAll = false;
+  const toggleBtn = document.getElementById("explorerToggleBtn");
+  const toggleWrap = document.getElementById("explorerToggleWrap");
 
   const badgeClass = imp => {
     if (imp === "pos") return "badge-pos";
@@ -747,16 +750,30 @@ function initExplorer() {
       return true;
     });
 
+    const isFiltered = activeLayer !== "all" || activeImpact !== "all" || Boolean(query);
+    const shouldCollapse = !isFiltered && !showAll && items.length > 6;
+    const visibleItems = shouldCollapse ? items.slice(0, 6) : items;
+
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.CAAS_DATA.explorerItems.length} verified records`;
+      countEl.textContent = shouldCollapse
+        ? `Showing top 6 of ${items.length} verified records (expand or filter below)`
+        : `Showing ${items.length} of ${window.CAAS_DATA.explorerItems.length} verified records`;
+    }
+    if (toggleWrap && toggleBtn) {
+      if (!isFiltered && items.length > 6) {
+        toggleWrap.hidden = false;
+        toggleBtn.textContent = showAll ? "Collapse to Top 6 Records" : `Show All ${items.length} Verified Records`;
+      } else {
+        toggleWrap.hidden = true;
+      }
     }
 
-    if (items.length === 0) {
+    if (visibleItems.length === 0) {
       listEl.innerHTML = `<div class="reg-item"><p class="reg-impact">No matching items. Try clearing filters or searching another term (e.g., R-EPS, Mexico, ASIL-D, KYB, tariff, warranty).</p></div>`;
       return;
     }
 
-    listEl.innerHTML = items.map(it => {
+    listEl.innerHTML = visibleItems.map(it => {
       const chips = (it.tags || []).map(t => `<span class="player-chip">${esc(t)}</span>`).join("");
       const srcLink = it.sourceUrl
         ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); text-decoration:underline; font-weight:600;">${esc(it.sourceLabel || it.sourceType)}</a>`
@@ -807,6 +824,22 @@ function initExplorer() {
     searchEl.addEventListener("input", e => {
       query = (e.target.value || "").trim().toLowerCase();
       render();
+    });
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      showAll = !showAll;
+      render();
+    });
+  }
+
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("beforeprint", () => {
+      if (!showAll) {
+        showAll = true;
+        render();
+      }
     });
   }
 
@@ -957,7 +990,7 @@ function initSandbox() {
   const outExpIrr    = document.getElementById("outExpIrr");
   const presetNote   = document.getElementById("sandboxPresetNote");
 
-  const presetBtns = Array.from(document.querySelectorAll(".scen-card[data-preset]"));
+  const presetBtns = Array.from(document.querySelectorAll("[data-preset]"));
   const resetBtn = document.getElementById("resetSandbox");
 
   function findMatchingPreset(vals) {
@@ -1329,4 +1362,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCompetitorTabs();
   initSandbox();
   initGlossary();
+  document.querySelectorAll(".btn-print").forEach(btn => {
+    btn.addEventListener("click", () => window.print());
+  });
 });

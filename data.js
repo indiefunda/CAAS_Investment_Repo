@@ -68,9 +68,9 @@ window.CAAS_DATA = {
       domesticSharePct:[37.0, 75.8, 75.7]
     },
     globalMarginGrowth: {
-      labels: ["CAAS (TTM)*", "KYB AC (9M)", "Nexteer (TTM)", "HL Mando (FY25/TTM)", "NSK Steering (H1)", "JTEKT Auto (FY25)", "ZF Group (FY25)"],
-      ebitMarginPct: [9.0,  6.8,  4.7, 3.8, 3.5, 3.0, -3.5],
-      revGrowthPct:  [20.0, 12.0, 3.9, 1.9, 0.0, 1.5, -8.0]
+      labels: ["CAAS (TTM)*", "KYB Auto (9-Mo)", "Nexteer (TTM)", "ZF Group (FY25 Adj.)", "HL Mando (FY25/TTM)", "NSK Steering (H1)", "JTEKT Auto (FY25)"],
+      ebitMarginPct: [9.0,  6.8,  4.7,  4.5, 3.8, 3.5, 3.0],
+      revGrowthPct:  [20.0, 12.0, 3.9, -6.3, 1.9, 0.0, 1.5]
     }
   },
 
@@ -104,13 +104,13 @@ window.CAAS_DATA = {
     hkCompare: {
       labels: ["CAAS (NASDAQ, TTM)", "Nexteer (1316.HK, TTM)", "Zhejiang Shibao (1057.HK)*"],
       revGrowthPct:  [20.0, 3.9,  13.7],
-      ebitMarginPct: [9.0,  4.7,  null], // Shibao reports Net Margin (5.8% 9M / 4.7% TTM), not comparable EBIT
-      netMarginPct:  [6.9,  3.7,  5.8],
+      ebitMarginPct: [9.0,  4.7,  null], // Shibao reports Net Margin (5.4% 9-month / 4.4% Q3), not comparable EBIT
+      netMarginPct:  [6.9,  3.7,  5.4],
       peRatio:       [2.27, 13.2, 12.0],
       pbRatio:       [0.29, 0.74, 0.95]
     },
     japanSegments: {
-      labels: ["CAAS\n(TTM H1 26)*", "KYB AC Auto\n(9M FY26)", "NSK Steering\n(H1 FY26)", "NSK Auto\n(H1 FY26)", "JTEKT Auto\n(FY25)"],
+      labels: ["CAAS\n(TTM H1 26)*", "KYB Auto\n(9-Mo FY26)", "NSK Steering\n(H1 FY26)", "NSK Auto\n(H1 FY26)", "JTEKT Auto\n(FY25)"],
       marginPct: [9.0, 6.77, 3.46, 4.54, 2.96],
       salesUsdB: [0.835, 2.08, 1.10, 2.48, 8.82]
     },
@@ -136,7 +136,7 @@ window.CAAS_DATA = {
       impact: "pos", impactLabel: ">$100M/yr Landmark",
       title: "First European Global OEM R-EPS Order (>$100M/yr) & 1M-Unit 2030 Capacity Plan",
       summary: "Won a high-load Rack-Assist EPS (R-EPS) award from a major European automaker with >$100M projected annual sales starting in 2027. R-EPS capacity scales from 100k (2024) → 250k (2025) → 400k+ (2027) → >1,000,000 units by 2030.",
-      caasDetail: "Post-2026 incremental impact: Scaling from ~300k units at year-end 2026E to 1,000k adds +700k units × $340 = +$238M full potential (+$170M Base credit), taking share directly inside Europe.",
+      caasDetail: "Post-2026 incremental impact: Scaling from ~300k units at year-end 2026E to 1,000k adds +700k units × $340 = +$238M full potential (+$170M Base credit: >$100M disclosed Europe award plus +$70M estimated China/follow-on R-EPS).",
       tags: ["Europe OEM", "R-EPS", "2027 SOP", "1M Capacity 2030"]
     },
     {
@@ -188,11 +188,11 @@ window.CAAS_DATA = {
       sourceType: "Official Press Release",
       sourceUrl: "https://www.nasdaq.com/press-release/china-automotive-systems-fully-redundant-ap04-eps-platform-meets-aspice-40-cl2-joint",
       sourceLabel: "Nasdaq / PRNewswire (Oct 5, 2026)",
-      impact: "pos", impactLabel: "China OEM R-EPS Win",
-      title: "Leading China OEM Mainstream R-EPS Platform Award (Alongside AP04 Audit)",
-      summary: "Inside the Oct 5, 2026 ASPICE 4.0 CL2 announcement, CAAS revealed a mainstream R-EPS platform award from a leading Chinese automaker.",
-      caasDetail: "Confirms European ISO 26262 ASIL-D certification converts into higher-value domestic electric-vehicle awards (~2.3x C-EPS pricing); already included within the Global R-EPS ramp.",
-      tags: ["China OEM", "R-EPS Award", "AP04 Platform", "Import Substitution"]
+      impact: "pos", impactLabel: "China R-EPS Rights",
+      title: "Leading China OEM Mainstream R-EPS Development Rights (Alongside AP04 Audit)",
+      summary: "Inside the Oct 5, 2026 ASPICE 4.0 CL2 announcement, CAAS disclosed passing all development testing criteria to secure development rights for a leading Chinese automaker's mainstream R-EPS platform models (volume undisclosed).",
+      caasDetail: "Confirms European ISO 26262 ASIL-D certification converts into domestic electric-vehicle R-EPS programs (~2.3x C-EPS pricing); modeled conservatively within the analyst-estimated portion of Row 2.",
+      tags: ["China OEM", "R-EPS Rights", "AP04 Platform", "Import Substitution"]
     },
     {
       id: "OEM-07", layer: "contracts", layerName: "OEM Contract & Plant", date: "Nov–Dec 2022",
@@ -249,7 +249,7 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq / PRNewswire (Oct 5, 2026)",
       impact: "pos", impactLabel: "ASPICE 4.0 CL2",
       title: "AP04 Redundant EPS Passes ASPICE 4.0 CL2 Joint European OEM + UL Audit",
-      summary: "Passed ASPICE 4.0 Capability Level 2 across 16 software and system engineering process areas in a joint European automaker and UL assessment.",
+      summary: "Passed ASPICE 4.0 Capability Level 2 across 19 core systems, software, hardware, and project process areas in a joint European automaker and UL assessment.",
       caasDetail: "Addresses Western automakers' primary software-maturity hurdle when qualifying Chinese steering Tier-1s.",
       tags: ["ASPICE 4.0 CL2", "Embedded Software", "European OEM Audit"]
     },

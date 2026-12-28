@@ -9,7 +9,7 @@
  *  3. Validates illustrative two-stage revenue bridge arithmetic (Stage 1: FY25->$900M; Stage 2: $900M->$1,384.8M, ex-Malaysia)
  *  4. Verifies constant 30.17M share count across all 12 cells of the 4x3 exit-multiple matrix
  *  5. Verifies zero hidden preset knobs, path-independent preset detection (no stateful isPreset flag), & 20,000-iteration fuzz test
- *  6. Enforces strict TTM peer alignment ($0.835B / $0.84B TTM), 32-card Explorer integrity, 64/64 glossary wiring, and zero stale Rev 3 / jargon tokens
+ *  6. Enforces strict TTM peer alignment ($0.835B / $0.84B TTM), ZF/Shibao verified data, 32-card Explorer integrity, 80/80 glossary wiring, Rev 6 UX controls, and zero stale tokens
  */
 
 import fs from "node:fs";
@@ -42,7 +42,7 @@ function check(name, fn) {
   }
 }
 
-console.log("=== CAAS Investment Repo — Cross-Platform Parity & Hygiene Suite (Rev 4) ===\n");
+console.log("=== CAAS Investment Repo — Cross-Platform Parity & Hygiene Suite (Rev 6) ===\n");
 
 // 1. Load data.js + app.js inside isolated Node vm sandbox
 const sandbox = {
@@ -387,6 +387,32 @@ check("32 Explorer cards, 80/80 universal glossary keys wired, 13 canvases, vali
       !/indefensible|not audited backlog|zero hidden|path-independent|zero double-counting|why 10\.5%|never annualize|not a \$0 VIE|Zero-trust modeling|ex-Malaysia/i.test(content),
       `Defensive meta-commentary found in ${fname}`
     );
+  }
+});
+
+// 13. Rev 6 Audit Fixes, Peer Accuracy & UX Controls
+check("Rev 6 verified fixes (Shibao, ZF FY25, Gain on Other Sales, ~2.6x 2017 ratio, ~$175M disclosed, UX controls)", () => {
+  assert.equal(DATA.peers.hkCompare.netMarginPct[2], 5.4, "Shibao 9-month net margin must be 5.4%");
+  const zfIdx = DATA.industryData.globalMarginGrowth.labels.findIndex(l => /ZF Group/i.test(l));
+  assert.ok(zfIdx >= 0, "Missing ZF Group in globalMarginGrowth");
+  assert.equal(DATA.industryData.globalMarginGrowth.ebitMarginPct[zfIdx], 4.5, "ZF FY25 adj. EBIT margin must be 4.5%");
+  assert.equal(DATA.industryData.globalMarginGrowth.revGrowthPct[zfIdx], -6.3, "ZF FY25 revenue growth must be -6.3%");
+
+  for (const tok of ["Gain on Other Sales", "explorerToggleBtn", "btn-print", "preset-btn", "loss-grid", "$175M", "2.6x", "&minus;33.3%", "Nov 11, 2026"]) {
+    assert.ok(html.includes(tok), `index.html missing Rev 6 token: ${tok}`);
+  }
+  for (const tok of ["Gain on Other Sales", "$175M", "2.6x", "−33.3%", "Nov 11, 2026"]) {
+    assert.ok(dossierMd.includes(tok), `dossier.md missing Rev 6 token: ${tok}`);
+  }
+  assert.ok(appJs.includes("explorerToggleBtn") && appJs.includes("beforeprint"), "app.js missing Rev 6 collapsible explorer / print hooks");
+
+  for (const [fname, content] of Object.entries({
+    "index.html": html,
+    "data.js": dataJs,
+    "caas-2031-complete-dossier.md": dossierMd,
+    "README.md": readmeMd
+  })) {
+    assert.ok(!/Steering HQ|boosted the quarter|2\.8x higher EBIT|fell −2\.6%|fell &minus;2\.6%/i.test(content), `Stale Rev 5 slip found in ${fname}`);
   }
 });
 
