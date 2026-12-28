@@ -782,6 +782,9 @@ function initExplorer() {
         </div>
       </article>`;
     }).join("");
+    if (typeof autoWireGlossaryTerms === "function") {
+      autoWireGlossaryTerms(listEl);
+    }
   }
 
   layerBtns.forEach(btn => {
@@ -853,7 +856,7 @@ function initCompetitorTabs() {
 }
 
 /* ==========================================================================
-   7. DETERMINISTIC 2031 VALUATION SANDBOX (ZERO HIDDEN KNOBS) & PAYOFF CHART
+   7. DETERMINISTIC 2031 VALUATION SANDBOX & PAYOFF CHART
    ========================================================================== */
 function initPayoffChart(currentBlendMoic) {
   const pCtx = document.getElementById("payoffChart");
@@ -988,7 +991,6 @@ function initSandbox() {
   }
 
   function update() {
-    // 100% path-independent and deterministic purely from the 7 visible sliders
     const revCagr = parseFloat(slCagr.value);
     const ebit2031 = parseFloat(slEbit.value);
     const etr = parseFloat(slTax.value);
@@ -1027,11 +1029,15 @@ function initSandbox() {
     const matchedKey = findMatchingPreset({ revCagr, ebit2031, etr, cashCredit, exitMult, divPayout, catProb });
     presetBtns.forEach(b => b.classList.toggle("selected", b.dataset.preset === matchedKey));
     if (matchedKey) {
-      if (presetNote) presetNote.textContent = presets[matchedKey].label;
+      if (presetNote) {
+        presetNote.textContent = presets[matchedKey].label;
+        autoWireGlossaryTerms(presetNote);
+      }
       initPayoffChart(undefined);
     } else {
       if (presetNote) {
-        presetNote.textContent = "Custom assumptions (Jan 1 2027 $900M start · 14% NCI · $0 buybacks · 0% dilution · Malaysia $0)";
+        presetNote.textContent = "Custom assumptions ($900M starting revenue · 14% NCI · $0 buybacks · 0% dilution)";
+        autoWireGlossaryTerms(presetNote);
       }
       initPayoffChart(exp.moic);
     }
@@ -1053,11 +1059,189 @@ function initSandbox() {
 }
 
 /* ==========================================================================
-   8. PLAIN-ENGLISH GLOSSARY TOOLTIPS (Hover / Focus / Tap)
+   8. AUTOMATIC PLAIN-ENGLISH GLOSSARY LINKER & TOOLTIPS (Hover / Focus / Tap)
    ========================================================================== */
+const GLOSSARY_PATTERNS = [
+  ["GB 17675-2025", "gb17675"],
+  ["ASPICE 4.0 CL2", "aspice"],
+  ["ASPICE 4.0", "aspice"],
+  ["ASPICE", "aspice"],
+  ["SOX 404(b)", "sox"],
+  ["ASC 810", "asc810"],
+  ["Section 238", "sec238"],
+  ["Sec. 238", "sec238"],
+  ["Section 301", "sec301"],
+  ["Sec. 301", "sec301"],
+  ["Sec 301", "sec301"],
+  ["Section 232", "sec232"],
+  ["Sec. 232", "sec232"],
+  ["Sec 232", "sec232"],
+  ["Section 122", "sec122"],
+  ["Sec. 122", "sec122"],
+  ["Sec 122", "sec122"],
+  ["MES/AGV/Poka-Yoke", "mes"],
+  ["ISO 26262", "asild"],
+  ["ASIL-D", "asild"],
+  ["DP-EPS", "dpeps"],
+  ["C-EPS", "ceps"],
+  ["R-EPS", "reps"],
+  ["DV/PV", "dvpv"],
+  ["Tier-1", "tier1"],
+  ["USMCA", "usmca"],
+  ["NOPAT", "nopat"],
+  ["OBBBA", "obbba"],
+  ["GILTI", "gilti"],
+  ["PCAOB", "pcaob"],
+  ["CapEx", "capex"],
+  ["IEEPA", "ieepa"],
+  ["CAGR", "cagr"],
+  ["MOIC", "moic"],
+  ["ROIC", "roic"],
+  ["ADTV", "adtv"],
+  ["COGS", "cogs"],
+  ["GAAP", "gaap"],
+  ["HNTE", "hnte"],
+  ["TCJA", "tcja"],
+  ["ICFR", "icfr"],
+  ["ADAS", "adas"],
+  ["PPAP", "ppap"],
+  ["iRCB", "ircb"],
+  ["eRCB", "ercb"],
+  ["EBIT", "ebit"],
+  ["USTR", "ustr"],
+  ["CPCA", "cpca"],
+  ["VIEs", "vie"],
+  ["ADSs", "ads"],
+  ["ECUs", "ecu"],
+  ["OEMs", "oem"],
+  ["SOPs", "sop"],
+  ["NCI", "nci"],
+  ["TTM", "ttm"],
+  ["YoY", "yoy"],
+  ["OCF", "ocf"],
+  ["FCF", "fcf"],
+  ["DSO", "dso"],
+  ["DPO", "dpo"],
+  ["NWC", "nwc"],
+  ["CIP", "cip"],
+  ["ETR", "etr"],
+  ["WHT", "wht"],
+  ["VIE", "vie"],
+  ["ADS", "ads"],
+  ["SBC", "sbc"],
+  ["FPI", "fpi"],
+  ["OTC", "otc"],
+  ["NAV", "nav"],
+  ["MoU", "mou"],
+  ["VAT", "vat"],
+  ["ROE", "roe"],
+  ["SEC", "sec"],
+  ["IRR", "irr"],
+  ["P/E", "pe"],
+  ["P/B", "pb"],
+  ["D&A", "da"],
+  ["HPS", "hps"],
+  ["RWS", "rws"],
+  ["SbW", "sbw"],
+  ["ECU", "ecu"],
+  ["ICE", "ice"],
+  ["ASP", "asp"],
+  ["BOM", "bom"],
+  ["TAM", "tam"],
+  ["OEM", "oem"],
+  ["SOP", "sop"],
+  ["RVC", "rvc"],
+  ["BIS", "bis791"],
+  ["EPS", "eps"],
+  ["LP", "lp"],
+  ["EV", "ev"]
+];
+
+const GLOSSARY_PATTERN_MAP = new Map(GLOSSARY_PATTERNS);
+const GLOSSARY_AUTO_REGEX = new RegExp(
+  "(?<![A-Za-z0-9_-])(" +
+    GLOSSARY_PATTERNS.map(([tok]) => tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") +
+    ")(?![A-Za-z0-9_])",
+  "g"
+);
+
+function autoWireGlossaryTerms(rootEl) {
+  if (!rootEl || !window.CAAS_DATA || !window.CAAS_DATA.glossary || typeof document.createTreeWalker !== "function") {
+    return;
+  }
+  const glossary = window.CAAS_DATA.glossary;
+  const skipTags = new Set(["SCRIPT", "STYLE", "CODE", "CANVAS", "INPUT", "TEXTAREA", "SELECT", "BUTTON", "A", "H1", "H2"]);
+  const textNodes = [];
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue || !node.nodeValue.trim()) continue;
+    let p = node.parentElement;
+    let skip = false;
+    while (p && p !== rootEl.parentElement) {
+      if (skipTags.has(p.tagName) || p.classList.contains("glossary-term")) {
+        skip = true;
+        break;
+      }
+      p = p.parentElement;
+    }
+    if (!skip) textNodes.push(node);
+  }
+
+  for (const tn of textNodes) {
+    const text = tn.nodeValue;
+    GLOSSARY_AUTO_REGEX.lastIndex = 0;
+    let match;
+    let lastIdx = 0;
+    let frag = null;
+
+    while ((match = GLOSSARY_AUTO_REGEX.exec(text)) !== null) {
+      const tok = match[1];
+      const key = GLOSSARY_PATTERN_MAP.get(tok);
+      if (!key || !glossary[key]) continue;
+      const before = text.slice(0, match.index);
+      const after = text.slice(match.index + tok.length);
+      // Avoid matching "EV" when referring to an electric vehicle (e.g., "EV awards", "EV mix")
+      if (tok === "EV") {
+        if (!/(\s*=|\s*\/|\s*multiple|\s*to\b)/i.test(after) && !/(Parent|Model|Consolidated|Implied|Exit)\s+$/i.test(before)) {
+          continue;
+        }
+      }
+      // Avoid matching "EPS" if an earnings-per-share figure ever appears
+      if (tok === "EPS" && /\$\d[\d.]*\s*(?:TTM\s+|FY\d+\s+|diluted\s+)?$/i.test(before.slice(-24))) {
+        continue;
+      }
+      if (!frag) frag = document.createDocumentFragment();
+      if (match.index > lastIdx) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+      }
+      const span = document.createElement("span");
+      span.className = "glossary-term";
+      span.setAttribute("tabindex", "0");
+      span.setAttribute("data-term", key);
+      span.textContent = tok;
+      frag.appendChild(span);
+      lastIdx = match.index + tok.length;
+    }
+
+    if (frag) {
+      if (lastIdx < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+      }
+      tn.parentNode.replaceChild(frag, tn);
+    }
+  }
+}
+
 function initGlossary() {
   if (!window.CAAS_DATA || !window.CAAS_DATA.glossary) return;
   const glossary = window.CAAS_DATA.glossary;
+
+  // Automatically ensure every remaining occurrence of any glossary acronym across <main> and <footer> has a pop-up
+  const mainEl = document.querySelector("main");
+  if (mainEl) autoWireGlossaryTerms(mainEl);
+  const footerEl = document.querySelector("footer");
+  if (footerEl) autoWireGlossaryTerms(footerEl);
 
   let pop = document.getElementById("glossaryPopover");
   if (!pop) {
@@ -1096,12 +1280,26 @@ function initGlossary() {
     pinned = false;
   }
 
-  document.querySelectorAll(".glossary-term[data-term]").forEach(el => {
-    el.addEventListener("mouseenter", () => { if (!pinned) show(el); });
-    el.addEventListener("focus", () => show(el));
-    el.addEventListener("mouseleave", () => { if (!pinned && currentTrigger === el) hide(); });
-    el.addEventListener("blur", () => { if (!pinned && currentTrigger === el) hide(); });
-    el.addEventListener("click", e => {
+  // Event delegation handles both static HTML and dynamically rendered Explorer cards seamlessly
+  document.addEventListener("mouseover", e => {
+    const el = e.target && e.target.closest ? e.target.closest(".glossary-term[data-term]") : null;
+    if (el && !pinned) show(el);
+  });
+  document.addEventListener("mouseout", e => {
+    const el = e.target && e.target.closest ? e.target.closest(".glossary-term[data-term]") : null;
+    if (el && !pinned && currentTrigger === el) hide();
+  });
+  document.addEventListener("focusin", e => {
+    const el = e.target && e.target.closest ? e.target.closest(".glossary-term[data-term]") : null;
+    if (el) show(el);
+  });
+  document.addEventListener("focusout", e => {
+    const el = e.target && e.target.closest ? e.target.closest(".glossary-term[data-term]") : null;
+    if (el && !pinned && currentTrigger === el) hide();
+  });
+  document.addEventListener("click", e => {
+    const el = e.target && e.target.closest ? e.target.closest(".glossary-term[data-term]") : null;
+    if (el) {
       e.preventDefault();
       if (!pop.hidden && currentTrigger === el && pinned) {
         hide();
@@ -1109,10 +1307,8 @@ function initGlossary() {
         pinned = true;
         show(el);
       }
-    });
-  });
-
-  document.addEventListener("click", e => {
+      return;
+    }
     if (!pop.hidden && !pop.contains(e.target) && !(currentTrigger && currentTrigger.contains(e.target))) {
       hide();
     }

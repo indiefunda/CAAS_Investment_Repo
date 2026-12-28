@@ -1,6 +1,6 @@
 /* ==========================================================================
    CAAS (NASDAQ: CAAS) — Structured Research Data, 32-Card Contract/Risk Index,
-   Global Steering Peers, Industry Exhibits, 64-Term Glossary & 2031 Presets
+   Global Steering Peers, Industry Exhibits, 80-Term Glossary & 2031 Presets
    All figures in USD unless explicitly noted. Market close: Dec 24, 2026 ($4.31)
    ========================================================================== */
 
@@ -74,7 +74,7 @@ window.CAAS_DATA = {
     }
   },
 
-  /* Illustrative Two-Stage Revenue Scenario (Zero 2026 Double-Counting; Malaysia SP25 Excluded as $0 Pure Upside):
+  /* Two-Stage Revenue Scenario (Malaysia SP25 Excluded as $0 Upside):
      Stage 1: FY25 $765.7M + FY26E Ramp $134.3M = $900.0M (Jan 1, 2027 Start)
      Stage 2: $900.0M + 2027-31 Incremental ($592.0M) - Risk Haircut ($107.2M) = $1,384.8M (9.0% Base CAGR) */
   pipelineBridge: {
@@ -82,13 +82,13 @@ window.CAAS_DATA = {
       "FY2025\nAudited",
       "FY2026E\nRamp",
       "Jan 1, 2027\nStart ($900M)",
-      "EU C-EPS\nRem. Ramp",
+      "Europe C-EPS\n27–31 Ramp",
       "Global R-EPS\n27–30 SOPs",
       "Brazil C-EPS\n(2028 SOP)",
-      "Post-26 CN\nEPS & RWS",
-      "Post-26 CV\niRCB/eRCB",
-      "Mexico NA &\nEarly SbW",
-      "27–31 Price\n& Slip Cut",
+      "Post-26 China\nEPS & RWS",
+      "Post-26 Trucks\niRCB/eRCB",
+      "Mexico & Early\nSteer-by-Wire",
+      "27–31 Price\n& Slippage",
       "2031 Base\nScenario"
     ],
     values:  [765.7, 134.3, 900.0, 35.0, 170.0, 40.0, 182.0, 80.0, 85.0, -107.2, 1384.8],
@@ -135,8 +135,8 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq / PRNewswire (May 21, 2025)",
       impact: "pos", impactLabel: ">$100M/yr Landmark",
       title: "First European Global OEM R-EPS Order (>$100M/yr) & 1M-Unit 2030 Capacity Plan",
-      summary: "Won high-load Rack-Assist EPS (R-EPS) award from a major European automaker with >$100M projected annual sales starting in 2027. R-EPS capacity scales from 100k (2024) → 250k (2025) → 400k+ (2027) → >1,000,000 units by 2030.",
-      caasDetail: "Post-2026 incremental impact: Scaling from ~300k YE26E to 1,000k adds +700k units × $340 = +$238M full potential (+$170M Base credit), displacing distressed German incumbents inside Europe.",
+      summary: "Won a high-load Rack-Assist EPS (R-EPS) award from a major European automaker with >$100M projected annual sales starting in 2027. R-EPS capacity scales from 100k (2024) → 250k (2025) → 400k+ (2027) → >1,000,000 units by 2030.",
+      caasDetail: "Post-2026 incremental impact: Scaling from ~300k units at year-end 2026E to 1,000k adds +700k units × $340 = +$238M full potential (+$170M Base credit), taking share directly inside Europe.",
       tags: ["Europe OEM", "R-EPS", "2027 SOP", "1M Capacity 2030"]
     },
     {
@@ -147,7 +147,7 @@ window.CAAS_DATA = {
       impact: "pos", impactLabel: "300k/yr Shipping Live",
       title: "Volume Shipments Begin to Global Automaker in Europe (~300,000 Units/Yr)",
       summary: "Began mass-production C-EPS shipments for two European models (~300,000 units/yr), passing 65 of 66 DV/PV validation tests on first pass on an automated MES/AGV/Poka-Yoke line.",
-      caasDetail: "Full run-rate = ~$42M/yr ($140 ASP); with initial shipments starting in H2 2026 (~50k units), the remaining +250k units add +$35.0M incremental revenue in 2027–2031.",
+      caasDetail: "Full run-rate equals ~$42M/yr ($140 ASP); with initial shipments starting in H2 2026 (~50k units), the remaining +250k units add +$35.0M incremental revenue in 2027–2031.",
       tags: ["Europe", "C-EPS", "300k Units/Yr", "Live Shipments"]
     },
     {
@@ -158,7 +158,7 @@ window.CAAS_DATA = {
       impact: "pos", impactLabel: "+$40M/yr Confirmed",
       title: "First South American C-EPS Contract (>300,000 Units/Yr, Early 2028 SOP)",
       summary: "Awarded first large-scale South American C-EPS platform (>300,000 units/yr; early 2028 SOP), building on >30% local share in Brazil ($68.7M FY25 sales, 20.5% segment gross margin).",
-      caasDetail: "CFO confirmed ~$40M/yr incremental revenue (~$133 ASP), 100% incremental post-2026. Note per 20-F Note 26: Brazil Henglong currently operates as an import & distribution subsidiary ($195k FY25 CapEx), selling China-built steering kits locally unless assembly lines are added.",
+      caasDetail: "Management estimated ~$40M/yr incremental revenue (~$133 ASP), 100% incremental post-2026. Per Form 20-F Note 26, Brazil Henglong currently operates as an import and distribution subsidiary ($195k FY25 CapEx), selling China-built steering kits locally unless local assembly lines are added.",
       tags: ["Brazil / South America", "C-EPS", ">300k Units/Yr", "Early 2028 SOP"]
     },
     {
@@ -167,9 +167,9 @@ window.CAAS_DATA = {
       sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001157762&type=20-F",
       sourceLabel: "FY2025 Form 20-F Note 27 & H1 2026 Call",
       impact: "pos", impactLabel: "USMCA Tariff Shield",
-      title: "$15.8M Saltillo, Mexico Plant Acquisition (Henglong Mexico — No Formal SOP Date Yet)",
-      summary: "Wholly-owned CHL Mexico / Henglong Mexico paid $15.8M ($14.0M property + $1.8M taxes) for industrial land/buildings in Derramadero, Saltillo—adjacent to Stellantis's major truck/van complex. Management has not disclosed an official start-of-production date.",
-      caasDetail: "Two-phase payoff: (1) 2028–2029 defensive margin shield protecting existing $125.1M U.S. sales from 52.5% China duties once 75% USMCA Regional Value Content is met; (2) 2029–2031 net-new NA awards (+$55M Base). Equipping lines requires ~$20M–$40M extra CapEx (absorbed in our 2.8x sales-to-capital model).",
+      title: "$15.8M Saltillo, Mexico Plant Acquisition (No Official SOP Date Yet)",
+      summary: "Wholly-owned Henglong Mexico paid $15.8M ($14.0M property + $1.8M taxes) for industrial land and buildings in Derramadero, Saltillo—adjacent to Stellantis's major truck and van complex. Management has not disclosed an official start-of-production date.",
+      caasDetail: "Two-phase payoff: (1) 2028–2029 margin shield protecting existing $125.1M U.S. sales from 52.5% China duties once 75% USMCA RVC is met; (2) 2029–2031 net-new North America awards (+$55M Base). Equipping lines requires ~$20M–$40M additional CapEx (absorbed inside our 2.8x sales-to-capital model).",
       tags: ["Saltillo Mexico", "$15.8M Shell", "No Official SOP Yet", "USMCA 75% RVC"]
     },
     {
@@ -177,11 +177,11 @@ window.CAAS_DATA = {
       sourceType: "Official Press Release",
       sourceUrl: "https://www.nasdaq.com/press-release/china-automotive-systems-signs-strategic-cooperation-mou-kyb-umw-advance-high-end",
       sourceLabel: "Nasdaq / PRNewswire (Nov 3, 2025)",
-      impact: "pos", impactLabel: "Pure Unmodeled Upside",
+      impact: "pos", impactLabel: "Unmodeled Upside",
       title: "Strategic Cooperation MoU with KYB-UMW Malaysia (SP25 Plant — Perodua & Proton)",
-      summary: "Signed MoU with KYB-UMW Malaysia to localize steering production inside its Serendah SP25 plant (operational 2026), initially targeting Perodua (~335k/yr, 41% share) and Proton (~220k+/yr, +38% YoY)—66% of Malaysia's ~820k/yr market plus ASEAN.",
-      caasDetail: "Because this is currently an MoU without disclosed definitive volume contracts, we exclude Malaysia completely ($0 in both Base and Bull revenue bridges) and treat it as pure unmodeled upside.",
-      tags: ["Malaysia SP25", "Perodua & Proton", "MoU ($0 Modeled)", "Pure Upside"]
+      summary: "Signed an MoU with KYB-UMW Malaysia to localize steering production inside its Serendah SP25 plant (opening 2026), targeting Perodua (~335k/yr, 41% share) and Proton (~220k+/yr, +38% YoY)—66% of Malaysia's ~820k/yr market plus Southeast Asia exports.",
+      caasDetail: "Currently a non-binding MoU without firm unit-volume contracts, so Malaysia is excluded from our Base and Bull forecasts ($0 modeled) and treated strictly as upside.",
+      tags: ["Malaysia SP25", "Perodua & Proton", "MoU ($0 Modeled)", "Upside Option"]
     },
     {
       id: "OEM-06", layer: "contracts", layerName: "OEM Contract & Plant", date: "Oct 5, 2026",
@@ -191,7 +191,7 @@ window.CAAS_DATA = {
       impact: "pos", impactLabel: "China OEM R-EPS Win",
       title: "Leading China OEM Mainstream R-EPS Platform Award (Alongside AP04 Audit)",
       summary: "Inside the Oct 5, 2026 ASPICE 4.0 CL2 announcement, CAAS revealed a mainstream R-EPS platform award from a leading Chinese automaker.",
-      caasDetail: "Confirms European ASIL-D certification converts directly into high-ASP domestic EV awards (~2.3x C-EPS ASP); counted strictly inside Row 2 (zero double-counting).",
+      caasDetail: "Confirms European ISO 26262 ASIL-D certification converts into higher-value domestic electric-vehicle awards (~2.3x C-EPS pricing); already included within the Global R-EPS ramp.",
       tags: ["China OEM", "R-EPS Award", "AP04 Platform", "Import Substitution"]
     },
     {
@@ -203,20 +203,20 @@ window.CAAS_DATA = {
       sourceLabel2: "BYD Expansion (Nov 29, 2022)",
       impact: "pos", impactLabel: "16.2% Customer",
       title: "BYD 20-Year Strategic Partnership (>3M Sets; First DP-EPS Supplier to BYD Tang)",
-      summary: "Expanded 20-year BYD partnership (>3M units supplied) across C-EPS, DP-EPS, and R-EPS, making CAAS the first domestic DP-EPS supplier to BYD Tang. BYD reached 16.2% of FY25 sales ($124M).",
-      caasDetail: "Alongside Chery (5.6%; Wuhu Q3 EPS units +138.6% YoY), Geely, and GAC (5.1%), BYD anchors CAAS's domestic NEV scale.",
-      tags: ["BYD 16.2%", "DP-EPS / R-EPS", "Chery (+139%)", "NEV Anchor"]
+      summary: "Expanded 20-year BYD partnership (>3M units supplied) across C-EPS, DP-EPS, and R-EPS, making CAAS the first domestic DP-EPS supplier to the BYD Tang. BYD reached 16.2% of FY25 sales ($124M).",
+      caasDetail: "Alongside Chery (5.6%; Wuhu Q3 EPS units +138.6% YoY), Geely, and GAC (5.1%), BYD anchors CAAS's domestic electric-vehicle scale.",
+      tags: ["BYD 16.2%", "DP-EPS / R-EPS", "Chery (+139%)", "Electric-Vehicle Anchor"]
     },
     {
       id: "OEM-08", layer: "contracts", layerName: "OEM Contract & Plant", date: "Jan 7, 2025",
       sourceType: "Official Press Release",
       sourceUrl: "https://www.nasdaq.com/press-release/china-automotive-systems-wins-supplier-awards-leading-oems-2025-01-07",
       sourceLabel: "Nasdaq / PRNewswire (Jan 7, 2025)",
-      impact: "pos", impactLabel: "CV +42.9% H1 26",
-      title: "Foton Motor (6.8% Sales) & Shaanxi Heavy Truck Top Supplier Awards (Jiulong CV Boom)",
-      summary: "Top quality/strategic supplier awards from Foton (#3 customer at 6.8% of FY25 sales) and Shaanxi Heavy Truck. Wholly-owned Jiulong grew +28.9% in FY25 ($92.3M) and +42.9% YoY in H1 26 ($61.7M).",
+      impact: "pos", impactLabel: "Trucks +42.9% H1 26",
+      title: "Foton Motor (6.8% Sales) & Shaanxi Heavy Truck Top Supplier Awards (Jiulong Growth)",
+      summary: "Top quality and strategic supplier awards from Foton (#3 customer at 6.8% of FY25 sales) and Shaanxi Heavy Truck. Wholly-owned Jiulong grew +28.9% in FY25 ($92.3M) and +42.9% YoY in H1 26 ($61.7M).",
       caasDetail: "Heavy-duty truck transition from pure HPS to electro-hydraulic iRCB/eRCB lifts ASP and margin at 100%-owned Jiulong.",
-      tags: ["Foton 6.8%", "Shaanxi Heavy Truck", "Jiulong 100%", "CV +42.9%"]
+      tags: ["Foton 6.8%", "Shaanxi Heavy Truck", "Jiulong 100%", "Trucks +42.9%"]
     },
 
     /* === TECH, CERTIFICATIONS & 2030 STRATEGIC PLAN (8 Cards) === */
@@ -227,8 +227,8 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq / PRNewswire (Jan 6, 2026)",
       impact: "pos", impactLabel: ">RMB 20B Group Goal",
       title: "2026–2030 Strategic Plan ('23144'): >RMB 20 Billion Group Sales Target (Incl. VAT)",
-      summary: "Hubei Henglong Enterprise Group (CAAS + non-listed affiliates) targets >RMB 20B incl. VAT (~RMB 17.7B ex-13% VAT ≈ $2.65B USD) across 3 global hubs (China, Americas, Europe) and 4 product pillars.",
-      caasDetail: "Disciplined haircut: Our standalone CAAS 2031 Base ($1,384.8M, excluding Malaysia) requires just 52.3% of Group's ex-VAT target (Bull $1,771.2M = 66.8%).",
+      summary: "Hubei Henglong Enterprise Group (CAAS plus non-listed affiliates) targets >RMB 20B including VAT (~RMB 17.7B excluding 13% VAT ≈ $2.65B) across 3 global hubs (China, Americas, Europe) and 4 product pillars.",
+      caasDetail: "Standalone CAAS 2031 Base ($1,384.8M) requires just 52.3% of the broader Group's ex-VAT target (Bull $1,771.2M = 66.8%).",
       tags: ["23144 Plan", ">RMB 20B Group", "Global 3-Hub", "Zero-Defect"]
     },
     {
@@ -238,9 +238,9 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq / PRNewswire (Oct 9, 2026)",
       impact: "pos", impactLabel: "ASIL-D Certified",
       title: "AP04 Redundant EPS Platform Achieves UL ISO 26262:2018 ASIL-D Certification",
-      summary: "Self-developed fully redundant AP04 EPS passed UL Solutions' ISO 26262:2018 ASIL-D (<10 FIT, SPFM ≥99%, LFM ≥90%), with European mass production slated for Q4 2026.",
-      caasDetail: "Non-negotiable ticket to bid on European Tier-1 OEM platforms and L2+/L3 autonomous programs.",
-      tags: ["ISO 26262 ASIL-D", "UL Solutions", "AP04 Redundant", "Q4 2026 EU SOP"]
+      summary: "Self-developed fully redundant AP04 EPS passed UL Solutions' ISO 26262:2018 ASIL-D safety audit (<10 failures per billion hours, 99%+ fault coverage), with European mass production slated for Q4 2026.",
+      caasDetail: "Required qualification to bid on European Tier-1 OEM platforms and Level 2+/Level 3 ADAS programs.",
+      tags: ["ISO 26262 ASIL-D", "UL Solutions", "AP04 Redundant", "Q4 2026 Europe SOP"]
     },
     {
       id: "TECH-03", layer: "tech", layerName: "Tech & 2030 Plan", date: "Oct 5, 2026",
@@ -249,8 +249,8 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq / PRNewswire (Oct 5, 2026)",
       impact: "pos", impactLabel: "ASPICE 4.0 CL2",
       title: "AP04 Redundant EPS Passes ASPICE 4.0 CL2 Joint European OEM + UL Audit",
-      summary: "Passed ASPICE 4.0 Capability Level 2 across 16 software/system engineering process areas in a joint European OEM and UL assessment.",
-      caasDetail: "Removes the #1 Western OEM software-maturity objection against Chinese steering Tier-1s.",
+      summary: "Passed ASPICE 4.0 Capability Level 2 across 16 software and system engineering process areas in a joint European automaker and UL assessment.",
+      caasDetail: "Addresses Western automakers' primary software-maturity hurdle when qualifying Chinese steering Tier-1s.",
       tags: ["ASPICE 4.0 CL2", "Embedded Software", "European OEM Audit"]
     },
     {
@@ -260,7 +260,7 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq / PRNewswire (Oct 21, 2025)",
       impact: "pos", impactLabel: "+$250–$350/Car ASP",
       title: "Rear-Wheel Active Steering (RWS) Launched for RMB 200k Upper Mass-Market EVs",
-      summary: "Launched dual-independent-motor RWS with dedicated automated lines at Jingzhou Henglong, bringing luxury rear-axle steering down into RMB 200,000+ China EVs.",
+      summary: "Launched dual-independent-motor RWS with dedicated automated lines at Jingzhou Henglong, bringing luxury rear-axle steering down into RMB 200,000+ China electric vehicles.",
       caasDetail: "Pure incremental content per vehicle on top of front EPS (+$49M Base at 175k post-2026 sets; +$84M Bull at 300k sets).",
       tags: ["Rear-Wheel Steering", "Dual Motor", "RMB 200k EVs", "Incremental ASP"]
     },
@@ -271,8 +271,8 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq / PRNewswire (Jul 9, 2025)",
       impact: "pos", impactLabel: "Heavy Truck L2+",
       title: "2nd-Gen iRCB L2+ Assisted-Driving Steering Enters Mass Production",
-      summary: "Entered mass production within 8 months of design lock, enabling heavy-truck lane keeping and ~RMB 36,000/yr operating/fuel savings per truck.",
-      caasDetail: "Fueled Jiulong's +42.9% YoY revenue surge in H1 2026 ($61.7M).",
+      summary: "Entered mass production within 8 months of design lock, enabling heavy-truck lane keeping and ~RMB 36,000/yr operating and fuel savings per truck.",
+      caasDetail: "Drove Jiulong's +42.9% YoY revenue surge in H1 2026 ($61.7M).",
       tags: ["iRCB L2+", "Heavy Trucks", "8-Month SOP", "Fuel Savings"]
     },
     {
@@ -282,8 +282,8 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq / PRNewswire (Dec 5, 2025)",
       impact: "pos", impactLabel: "Vertical Integration",
       title: "Hyoseong (Wuhan) 115-Platform >20 N·m High-Torque Steering Motor Mass Production",
-      summary: "51%-owned Wuhan Hyoseong began Dec 2025 mass production of >20 N·m commercial eRCB steering motors, already verified by ~10 global CV OEMs.",
-      caasDetail: "In-house motors (51%) + ECUs (85% Chuguanjie) underpin CAAS's 20.9% TTM / 21.5% H1 26 gross margin edge.",
+      summary: "51%-owned Wuhan Hyoseong began Dec 2025 mass production of >20 N·m commercial eRCB steering motors, already verified by ~10 global truck OEMs.",
+      caasDetail: "In-house motors (51%) and ECUs (85% Chuguanjie) underpin CAAS's 20.9% TTM / 21.5% H1 26 gross margin edge.",
       tags: ["Wuhan Hyoseong 51%", ">20 N·m Motor", "eRCB", "Vertical Integration"]
     },
     {
@@ -295,19 +295,19 @@ window.CAAS_DATA = {
       sourceLabel2: "5M Units Milestone (Jan 24, 2025)",
       impact: "pos", impactLabel: "5M+ Unit Scale",
       title: "Jingzhou Henglong Crosses 5M Annual Units & Wins 2nd National 'Green Factory'",
-      summary: "Flagship Jingzhou plant surpassed 5M annual steering units (alongside Nanjing Iveco R-EPS SOP) and earned CAAS's second MIIT National 'Green Factory' award (8MW rooftop solar PV).",
-      caasDetail: "Low-carbon certification directly helps clear European OEM Scope-3 supply-chain audits.",
-      tags: ["5M Units/Yr", "Green Factory", "8MW Solar PV", "EU ESG Ready"]
+      summary: "Flagship Jingzhou plant surpassed 5M annual steering units (alongside Nanjing Iveco R-EPS SOP) and earned CAAS's second National 'Green Factory' award (8-megawatt rooftop solar power).",
+      caasDetail: "Low-carbon factory certification directly helps clear European automaker supply-chain sustainability audits.",
+      tags: ["5M Units/Yr", "Green Factory", "8MW Rooftop Solar", "Europe Low-Carbon"]
     },
     {
       id: "TECH-08", layer: "tech", layerName: "Tech & 2030 Plan", date: "FY2025 20-F Note 8",
       sourceType: "Audited Form 20-F Note 8",
       sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001157762&type=20-F",
-      sourceLabel: "FY2025 Form 20-F Note 8 ($65.5M YE25 LT Inv.)",
+      sourceLabel: "FY2025 Form 20-F Note 8 ($65.5M Year-End 2025)",
       impact: "mix", impactLabel: "Discounted Recovery",
-      title: "Long-Term Investments ($61.5M H1 26): Sentient AB (40%, Sweden), Bebest & 5 PRC LP Funds",
-      summary: "Carries $61.52M book value ($2.04/sh, 47% of market cap; zero FY25 impairments; $6.54M cash returned in 18 months): $38.9M in 5 PRC venture LP funds, $19.1M Sentient AB (bought for $24.5M from Chairman-linked WiseDawn), $2.85M Bebest brake-by-wire, $2.05M Jinyu Hotel, with $2.7M unfunded LP commitments.",
-      caasDetail: "Instead of an unrealistic $0 write-off, we apply a steep haircut: 65% intrinsic recovery on $58.82M net book ($38.23M NAV) scaled by market credit—giving $13.4M Bear (22% book), $26.8M Base (44% book / $0.89/sh), and $32.5M Bull (53% book).",
+      title: "Long-Term Investments ($61.5M H1 26): Sentient AB (40%, Sweden), Bebest & 5 China LP Funds",
+      summary: "Carries $61.52M book value ($2.04/share, 47% of market cap; zero FY25 impairments; $6.54M cash returned in 18 months): $38.9M in 5 China venture LP funds, $19.1M Sentient AB (bought for $24.5M from Chairman-linked WiseDawn), $2.85M Bebest brake-by-wire, $2.05M Jinyu Hotel, with $2.7M unfunded LP commitments.",
+      caasDetail: "We apply a steep valuation haircut: 65% estimated intrinsic recovery on $58.82M net book ($38.23M NAV) scaled by each scenario's cash credit—contributing $13.4M Bear (22% of book), $26.8M Base (44% of book / $0.89/share), and $32.5M Bull (53% of book).",
       tags: ["$61.5M Book", "$6.5M Cash Back", "44% Base Credit", "Sentient & LP Funds"]
     },
 
@@ -319,20 +319,20 @@ window.CAAS_DATA = {
       sourceLabel: "Form 6-K / Nasdaq (Nov 11, 2026)",
       impact: "pos", impactLabel: "EPS Units +40.1%",
       title: "Record Q3 2026 EPS Volume (567,314 Units, +40.1% YoY) & New $5M Buyback",
-      summary: "Q3 2026 EPS shipments hit an all-time record 567,314 units (+40.1% YoY; 9M: 1,461,381, +32.7%), led by Henglong KYB (466,899, +33.1%) and Wuhu/Chery (101,040, +138.6%). CFO cited 'robust' Q3 FCF; Board authorized a $5M buyback (≤$5.50/sh through Nov 10, 2027).",
-      caasDetail: "We avoid naive Q3×4 annualization (lower-ASP Wuhu rose to 17.8% of Q3 units). Still, Q3's +40.1% surge renders August's $850M guidance stale and supports our $900.0M FY26E start on Jan 1, 2027. We model $0 buybacks given prior non-execution.",
-      tags: ["Q3 EPS +40.1%", "Wuhu +138.6%", "$5M Cap <=$5.50", "$900M FY26E"]
+      summary: "Q3 2026 EPS shipments hit an all-time record 567,314 units (+40.1% YoY; 9-month total: 1,461,381, +32.7%), led by Henglong KYB (466,899, +33.1%) and Wuhu/Chery (101,040, +138.6%). Management cited 'robust' Q3 FCF and approved a $5M buyback (≤$5.50/share through Nov 10, 2027).",
+      caasDetail: "Lower-priced Wuhu units rose to 17.8% of Q3 volume, so we avoid simple Q3×4 annualization. Still, +40.1% unit growth outpaces August's $850M guidance and supports our $900.0M FY2026E starting base on Jan 1, 2027. Given zero FY25 repurchases, our model assumes $0 buybacks.",
+      tags: ["Q3 EPS +40.1%", "Wuhu +138.6%", "$5M Cap ≤$5.50", "$900M FY26E"]
     },
     {
       id: "FIN-02", layer: "financials", layerName: "Financials & Capital", date: "Aug 13, 2026",
       sourceType: "SEC Form 6-K",
       sourceUrl: "https://www.nasdaq.com/press-release/china-automotive-systems-record-earnings-share-rose-98-first-half-2026-2026-08-13",
       sourceLabel: "H1 2026 Form 6-K (Aug 13, 2026)",
-      impact: "pos", impactLabel: "Clean 10.5% EBIT",
-      title: "H1 2026 Inflection: Revenue +20.1% ($412.5M), EBIT +100.4% (10.5%), EPS +98% ($0.97)",
-      summary: "Outperformed China's −22% domestic retail car slump with +20.1% sales growth (EPS +32.2% to 46.8% of total sales), +430 bps gross margin expansion (21.5%), doubled EBIT ($43.3M, 10.5%), and $0.97 diluted EPS—with zero tariff refunds or other-income padding ($6.9M other income sits below EBIT) during peak 62.5% U.S. tariffs.",
-      caasDetail: "NCI share dropped from 21.7% (H1 25) to 13.1% (H1 26; 14.1% TTM) as 100%-owned Henglong, Jiulong, and Wuhu led growth—lifting TTM Parent Net Income to $57.4M ($1.90 EPS) and supporting our 10.5% Base EBIT.",
-      tags: ["Rev +20.1%", "Clean 10.5% EBIT", "Zero Tariff Refund", "TTM NI $57.4M"]
+      impact: "pos", impactLabel: "10.5% EBIT Margin",
+      title: "H1 2026 Inflection: Revenue +20.1% ($412.5M), EBIT +100.4% (10.5%), Earnings +98% ($0.97/sh)",
+      summary: "Outperformed China's −22% domestic retail car slump with +20.1% sales growth (EPS +32.2% to 46.8% of total sales), +4.3 percentage points gross margin expansion (21.5%), doubled EBIT ($43.3M, 10.5%), and $0.97 diluted earnings/share—with zero tariff refunds ($6.9M other income sits below EBIT) during peak 62.5% U.S. tariffs.",
+      caasDetail: "NCI share dropped from 21.7% (H1 25) to 13.1% (H1 26; 14.1% TTM) as 100%-owned Henglong, Jiulong, and Wuhu led growth—lifting TTM parent net income to $57.4M ($1.90/share) and establishing our 10.5% Base EBIT.",
+      tags: ["Sales +20.1%", "10.5% EBIT", "Zero Tariff Refunds", "TTM Profit $57.4M"]
     },
     {
       id: "FIN-03", layer: "financials", layerName: "Financials & Capital", date: "Apr 22, 2026",
@@ -341,20 +341,20 @@ window.CAAS_DATA = {
       sourceLabel: "FY2025 Form 20-F (Apr 22, 2026)",
       impact: "pos", impactLabel: "54.8% FY25 FCF Yield",
       title: "FY2025 Audited Record: $765.7M Sales (+17.6%), $111.6M OCF & $71.3M FCF",
-      summary: "Audited FY25 sales hit $765.7M, EBIT rose +33.2% to $53.6M (7.0% despite R&D +63% to $45.1M), Parent Net Income rose +42.9% to $42.8M ($1.42 EPS), and FCF hit $71.3M ($111.6M OCF − $37.2M PP&E − $3.1M intangibles).",
-      caasDetail: "Forensic balance: FY25 OCF included +$47.1M working-capital/payables & warranty accrual tailwinds (3-yr FY23–25 cumulative FCF = $34.8M), which is why our H2 2026E cash roll-forward uses a conservative normalized +$20.0M instead of repeating H2 2025's $40.8M.",
-      tags: ["$111.6M OCF", "$71.3M FCF", "R&D +63%", "WC & D&A Audit"]
+      summary: "Audited FY25 sales hit $765.7M, EBIT rose +33.2% to $53.6M (7.0% despite research & development +63% to $45.1M), parent net income rose +42.9% to $42.8M ($1.42/share), and FCF hit $71.3M ($111.6M OCF − $37.2M equipment − $3.1M intangibles).",
+      caasDetail: "Context: FY25 OCF included +$47.1M of working-capital, payables, and warranty-accrual tailwinds (3-year FY23–25 cumulative FCF = $34.8M), so our H2 2026E cash addition uses a normalized +$20.0M rather than repeating H2 2025's $40.8M.",
+      tags: ["$111.6M OCF", "$71.3M FCF", "R&D +63%", "Working Capital"]
     },
     {
       id: "FIN-04", layer: "financials", layerName: "Financials & Capital", date: "Mar 2024",
-      sourceType: "Audited Form 20-F CF & Note 26",
+      sourceType: "Audited Form 20-F Cash Flow & Note 26",
       sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001157762&type=20-F",
-      sourceLabel: "FY2025 Form 20-F CF & Note 26",
-      impact: "pos", impactLabel: "$156.5M JV Mark",
+      sourceLabel: "FY2025 Form 20-F Cash Flow & Note 26",
+      impact: "pos", impactLabel: "$156.5M Joint-Venture Mark",
       title: "KYB Primary Injection Valued Henglong KYB at $156.5M (CAAS 60% = $93.9M)",
-      summary: "In March 2024, Japan's KYB injected $15.50M (RMB 110M) of primary capital into Henglong KYB, diluting CAAS from 66.6% to 60.0%. Recorded under ASC 810, this arm's-length JV benchmark implies $141.0M pre-money / $156.5M post-money (~8.0x Henglong KYB's FY25 net income / ~12.4x FY24 deal-date net income).",
-      caasDetail: "CAAS's 60% stake ($93.9M) equals 72% of CAAS's entire $130.0M market cap—leaving $36.2M implied for 100%-owned Henglong ($365M rev), Jiulong ($92M), Hubei Henglong ($122M), Wuhu, Brazil, Mexico, AND $120.1M June 30 parent net cash.",
-      tags: ["KYB $156.5M Mark", "8.0x JV FY25 NI", "60% = $93.9M", "Arm's-Length JV"]
+      summary: "In March 2024, Japan's KYB injected $15.50M (RMB 110M) of primary cash into Henglong KYB, diluting CAAS from 66.6% to 60.0%. Recorded under ASC 810, this arm's-length cash transaction implies $141.0M pre-money / $156.5M post-money (~8.0x Henglong KYB's FY25 net income / ~12.4x FY24 deal-date net income).",
+      caasDetail: "CAAS's 60% stake ($93.9M) equals 72% of CAAS's entire $130.0M market cap—leaving $36.2M implied for 100%-owned Henglong ($365M sales), Jiulong ($92M), Hubei Henglong ($122M), Wuhu, Brazil, Mexico, plus $120.1M June 30 parent net cash.",
+      tags: ["KYB $156.5M Mark", "8.0x FY25 Net Income", "60% = $93.9M", "Arm's-Length Valuation"]
     },
     {
       id: "FIN-05", layer: "financials", layerName: "Financials & Capital", date: "FY2025 20-F Notes 14 & 21",
@@ -363,7 +363,7 @@ window.CAAS_DATA = {
       sourceLabel: "FY2025 Form 20-F Notes 14 & 21",
       impact: "pos", impactLabel: "+$8.8M/yr FCF Boost",
       title: "$35.1M U.S. TCJA Transition Tax Fully Paid Off in 2025 ($0 Due in 2026+)",
-      summary: "Paid final $8.8M installment in 2025 on the trued-up $35.1M 2017 U.S. TCJA transition tax liability, permanently removing an annual cash outflow starting in 2026.",
+      summary: "Paid the final $8.8M installment in 2025 on the trued-up $35.1M 2017 U.S. TCJA transition tax liability, permanently removing an annual cash outflow starting in 2026.",
       caasDetail: "Frees +$8.8M/yr cash (6.8% of CAAS's market cap), helping offset 2026 U.S. OBBBA foreign-tax tightening.",
       tags: ["TCJA $35.1M Paid", "$0 Due 2026+", "+$8.8M/yr Cash"]
     },
@@ -371,14 +371,14 @@ window.CAAS_DATA = {
       id: "FIN-06", layer: "financials", layerName: "Financials & Capital", date: "Jul 2024 – Nov 2026",
       sourceType: "Official Press Releases & 20-F Note 18",
       sourceUrl: "https://www.nasdaq.com/press-release/china-automotive-systems-announces-special-cash-dividend-2024-07-19",
-      sourceLabel: "Special Div (Jul 19, 2024)",
+      sourceLabel: "Special Dividend (Jul 19, 2024)",
       sourceUrl2: "https://www.nasdaq.com/press-release/china-automotive-systems-announces-share-repurchase-program-5-million-2024-11-18",
       sourceLabel2: "2024 Buyback (Nov 18, 2024)",
       impact: "mix", impactLabel: "0 Shares in FY25",
-      title: "Capital Return Reality: $0.80 Special Div ($24.1M) Paid in 2024, Zero FY25 Buybacks",
+      title: "Capital Return History: $0.80 Special Dividend ($24.1M) in 2024, Zero FY25 Buybacks",
       summary: "Paid a $0.80/share ($24.15M) special dividend in 2024, proving cross-border cash distribution works—but repurchased only 15,000 shares ($68k) in FY24 and zero shares in FY25 under its prior $5M authorization.",
-      caasDetail: "Zero-trust modeling: Per 20-F Item 8, CAAS intends to retain all earnings for global expansion rather than pay regular dividends—and bought zero shares in FY25. Our model assumes $0 buybacks and 0% regular dividends across all scenarios; any buyback or special dividend is pure upside.",
-      tags: ["$0.80 Div 2024", "0 Shares in FY25", "$0 Buybacks / 0% Divs"]
+      caasDetail: "Model policy: Per Form 20-F Item 8, CAAS retains earnings for global expansion rather than paying regular dividends—and bought zero shares in FY25. Our model assumes $0 buybacks and 0% regular dividends across all scenarios; any future capital return is upside.",
+      tags: ["$0.80 Special Dividend", "0 Shares in FY25", "$0 Buybacks / 0% Dividends"]
     },
     {
       id: "FIN-07", layer: "financials", layerName: "Financials & Capital", date: "Nov 12, 2025",
@@ -386,10 +386,10 @@ window.CAAS_DATA = {
       sourceUrl: "https://www.nasdaq.com/press-release/china-automotive-systems-reports-778-eps-growth-third-quarter-2025-and-raises-full",
       sourceLabel: "Nasdaq / PRNewswire (Nov 12, 2025)",
       impact: "pos", impactLabel: "Beat-and-Raise History",
-      title: "Q3 2025 Turning Point: +77.8% EPS Growth & FY2025 Revenue Guidance Raised to $730M",
-      summary: "In its final full 10-Q before FPI status, CAAS grew Q3 25 EPS +77.8% and raised FY25 revenue guidance from $700M to $730M—then beat even the raised figure by +$35.7M ($765.7M actual).",
-      caasDetail: "Demonstrates management's pattern of conservative mid-year guidance followed by strong H2 seasonal beats.",
-      tags: ["Q3 25 +77.8% EPS", "Guidance Beat Pattern", "H2 Seasonality"]
+      title: "Q3 2025 Turning Point: +77.8% Earnings Growth & FY2025 Guidance Raised to $730M",
+      summary: "In its final full quarterly report before FPI status, CAAS grew Q3 25 earnings/share +77.8% and raised FY25 revenue guidance from $700M to $730M—then beat even the raised target by +$35.7M ($765.7M actual).",
+      caasDetail: "Illustrates management's pattern of conservative mid-year guidance followed by strong second-half seasonal beats.",
+      tags: ["Q3 25 +77.8% Earnings", "Guidance Beat Pattern", "H2 Seasonality"]
     },
 
     /* === TRADE, REGULATION, ACCOUNTING & GOVERNANCE RISKS (9 Cards) === */
@@ -399,32 +399,32 @@ window.CAAS_DATA = {
       sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001157762&type=20-F",
       sourceLabel: "FY2025 20-F Item 3 & July 2026 Trade Law",
       impact: "high", impactLabel: "#1 Macro Risk (52.5%–62.5%)",
-      title: "U.S. Tariff Stack on PRC Exports (62.5% Per Apr 20-F; Sec 122 Lapsed Jul 24, 2026)",
-      summary: "April 2026 20-F Item 3 disclosed a 62.5% U.S. tariff stack (2.5% MFN + 25% Sec 301 + 25% Sec 232 + 10% temporary Sec 122 after SCOTUS struck down IEEPA). Sec 122 expired by law July 24, 2026 (150-day limit); USTR backfilled non-232 goods with 10%–12.5% Sec 301 duties while Sec 232 auto parts remain at 52.5% core China duties (up to 62.5%–65% on non-232 SKUs).",
-      caasDetail: "U.S. sales ($125.1M / 16.3% of FY25) still grew +3.5% in H1 26 via OEM cost-sharing; Saltillo targets USMCA localization (subject to 75% RVC execution).",
-      tags: ["52.5%–62.5% Tariffs", "Sec 122 Lapsed Jul 24", "Sec 232 / 301", "Mexico USMCA"]
+      title: "U.S. Tariff Stack on China Exports (62.5% Per Apr 20-F; Section 122 Lapsed Jul 24, 2026)",
+      summary: "April 2026 Form 20-F Item 3 disclosed a 62.5% U.S. tariff stack (2.5% base duty + 25% Section 301 + 25% Section 232 + 10% temporary Section 122 after the U.S. Supreme Court struck down IEEPA). Section 122 expired by law July 24, 2026 (150-day limit); USTR backfilled non-Section-232 goods with 10%–12.5% Section 301 duties while Section 232 auto parts remain at 52.5% core China duties (up to 62.5%–65% on non-232 items).",
+      caasDetail: "U.S. sales ($125.1M / 16.3% of FY25) still grew +3.5% in H1 26 via automaker cost-sharing; Saltillo targets USMCA localization (subject to 75% RVC execution).",
+      tags: ["52.5%–62.5% Tariffs", "Section 122 Lapsed", "Section 232 / 301", "Mexico USMCA"]
     },
     {
-      id: "RISK-02", layer: "risks", layerName: "Tariffs & Governance Risk", date: "Eff. MY2027 / MY2030",
+      id: "RISK-02", layer: "risks", layerName: "Tariffs & Governance Risk", date: "Eff. Model Year 2027 / 2030",
       sourceType: "U.S. Federal Regulation",
       sourceUrl: "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-E/part-791",
       sourceLabel: "15 CFR Part 791 (U.S. BIS Rule)",
-      impact: "neg", impactLabel: "NA Software Constraint",
-      title: "U.S. BIS Connected Vehicle Rule (15 CFR Part 791) — VCS & ADS Software Ban",
-      summary: "Bans PRC-linked Vehicle Connectivity Systems (VCS) and Level 3+ Automated Driving Systems (ADS) software (MY2027) and VCS hardware (MY2030) in U.S. passenger cars (<10,001 lbs).",
-      caasDetail: "Mechanical/EPS actuators are NOT VCS, though L3+ ADS software lineage rules may constrain PRC-owned autonomous steering software in the U.S.",
-      tags: ["BIS 15 CFR 791", "MY2027 / MY2030", "Hardware Exempt", "ADS Software Watch"]
+      impact: "neg", impactLabel: "U.S. Software Constraint",
+      title: "U.S. BIS Connected Vehicle Rule (15 CFR Part 791) — Connected & Autonomous Software Ban",
+      summary: "Bans China-linked connected-vehicle systems and Level 3+ autonomous driving software (Model Year 2027) and connected hardware (Model Year 2030) in U.S. passenger cars (<10,001 lbs).",
+      caasDetail: "Mechanical and EPS steering hardware are exempt from the connected-vehicle rule, though Level 3+ autonomous software rules may restrict China-owned autonomous steering software in the U.S.",
+      tags: ["BIS 15 CFR 791", "Model Year 2027 / 2030", "Hardware Exempt", "Autonomous Software Watch"]
     },
     {
       id: "RISK-03", layer: "risks", layerName: "Tariffs & Governance Risk", date: "Eff. Jul 1, 2026",
-      sourceType: "PRC National Standard",
+      sourceType: "China National Standard",
       sourceUrl: "https://openstd.samr.gov.cn/",
-      sourceLabel: "SAMR Mandatory Standard GB 17675-2025",
+      sourceLabel: "China Mandatory Standard GB 17675-2025",
       impact: "pos", impactLabel: "SbW Regulatory Unlock",
       title: "China GB 17675-2025 Lifts Mechanical Steering Mandate (Unlocks Steer-by-Wire)",
-      summary: "Effective July 1, 2026, repealed China's mandatory mechanical steering shaft requirement. Early 9M 2026 China SbW installs (59,400 units; 0.46% share) were 85.1% held by foreign ZF & Nexteer.",
-      caasDetail: "Unlocks $650–$950/car TAM, though CAAS must beat Nexteer (7 SOPs), Bosch Huayu, and Bethel (603596.SH) in 2027–2029.",
-      tags: ["GB 17675-2025", "Steer-by-Wire", "ZF/Nexteer 85%", "Bethel / Huayu"]
+      summary: "Effective July 1, 2026, repealed China's mandatory mechanical steering-shaft requirement. Early 2026 China SbW installs (59,400 units across Jan–Sept; 0.46% market share) were 85.1% held by foreign ZF and Nexteer.",
+      caasDetail: "Unlocks a $650–$950/car TAM, though CAAS must compete against Nexteer (7 SOPs), Bosch Huayu, and Bethel (603596.SH) in 2027–2029.",
+      tags: ["GB 17675-2025", "Steer-by-Wire", "ZF / Nexteer 85%", "Bethel / Huayu"]
     },
     {
       id: "RISK-04", layer: "risks", layerName: "Tariffs & Governance Risk", date: "Sep 11, 2025",
@@ -432,10 +432,10 @@ window.CAAS_DATA = {
       sourceUrl: "https://www.nasdaq.com/press-release/china-automotive-systems-completes-redomiciliation-merger-2025-09-11",
       sourceLabel: "Nasdaq (Sep 11, 2025) & 20-F Item 6.C",
       impact: "neg", impactLabel: "FPI & Nasdaq Opt-Outs",
-      title: "Cayman FPI Status, Semi-Annual 6-Ks & Nasdaq Home-Country Governance Opt-Outs",
-      summary: "Cayman redomiciliation ended quarterly 10-Qs and opted CAAS out of Nasdaq Rules 5605(b), 5620, and 5635 (no mandatory shareholder votes for >20% issuances, insider deals, or equity plans; 2.2M option pool extended to 2035). Note 21 retains U.S. federal corporate tax status.",
-      caasDetail: "Also per Item 4, Brazil/Mexico/Sentient/Italy sit below PRC Hubei Henglong. Unlike a VIE shell, Cayman Sec. 238 provides statutory appraisal rights, so our Severe Tail prices a punitive $2.00/sh (−54%) delisting/lowball squeeze-out floor.",
-      tags: ["Cayman FPI", "Nasdaq 5635 Opt-Out", "Sec. 238 Appraisal", "PRC Sub Chain"]
+      title: "Cayman FPI Status, Semi-Annual Form 6-Ks & Nasdaq Home-Country Governance Opt-Outs",
+      summary: "Cayman redomiciliation moved CAAS to semi-annual reporting and opted it out of Nasdaq Rules 5605(b), 5620, and 5635 (no mandatory shareholder votes for >20% share issuances, insider deals, or equity plans; 2.2M option pool extended to 2035). Form 20-F Note 21 retains U.S. federal corporate tax status.",
+      caasDetail: "Per Item 4, Brazil, Mexico, Sentient, and Italy sit below mainland Hubei Henglong. Unlike a VIE shell, Cayman Section 238 gives dissenting investors statutory fair-value appraisal rights—anchoring our Severe Tail floor at $2.00/share (−54%).",
+      tags: ["Cayman FPI", "Nasdaq 5635 Opt-Out", "Section 238 Appraisal", "Mainland Sub Chain"]
     },
     {
       id: "RISK-05", layer: "risks", layerName: "Tariffs & Governance Risk", date: "FY2025 20-F Items 15, 16C & 16F",
@@ -443,9 +443,9 @@ window.CAAS_DATA = {
       sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001157762&type=20-F",
       sourceLabel: "FY2025 Form 20-F Items 15, 16C & 16F",
       impact: "neg", impactLabel: "No SOX 404(b) Audit",
-      title: "Auditor Switch (PwC → Grant Thornton, −47% Fees) & Non-Accelerated Filer SOX 404(b) Exemption",
-      summary: "Switched to PCAOB-registered Grant Thornton Zhitong for FY25 (unqualified opinion; zero PwC disagreements/ICFR weaknesses per Items 15–16F; fees cut −47% from $718k → $380k). As a non-accelerated filer (~$46M float < $75M), Grant Thornton is exempt from SOX 404(b) and does not audit ICFR.",
-      caasDetail: "Leaving a Big-4 firm without external ICFR attestation keeps institutional multiples discounted until multi-year continuity builds.",
+      title: "Auditor Switch (PwC → Grant Thornton, −47% Fees) & Small-Float SOX 404(b) Exemption",
+      summary: "Switched to PCAOB-registered Grant Thornton Zhitong for FY25 (clean opinion; zero PwC disagreements or ICFR weaknesses per Items 15–16F; fees cut −47% from $718k → $380k). Because CAAS's public float (~$46M) is under $75M, Grant Thornton is exempt from SOX 404(b) and does not separately audit ICFR.",
+      caasDetail: "Leaving a Big-4 auditor without external ICFR attestation keeps institutional multiples discounted until multi-year continuity builds.",
       tags: ["Grant Thornton", "Zero PwC Disputes", "−47% Audit Fee", "No SOX 404(b)"]
     },
     {
@@ -454,10 +454,10 @@ window.CAAS_DATA = {
       sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001157762&type=20-F",
       sourceLabel: "FY2025 20-F Notes 8, 21, 23 & 24",
       impact: "neg", impactLabel: "Governance & Cash Traps",
-      title: "Chairman 57.3% Control, 62% Related-Party CapEx, LP Funds & PRC Cash Repatriation Limits",
-      summary: "In FY25, 62.3% of PP&E CapEx ($23.2M/$37.2M) went to Chairman Hanlin Chen's entities (Hubei Wiselink $15.6M, Henglong Real Estate $2.2M); related-party sales/materials hit $42.9M; related-party receivables jumped +57.7% in H1 26 ($15.7M → $24.8M); and CAAS holds $38.9M in 5 LP funds + $2.05M in Jinyu Hotel. Also RMB 585.2M (~$88M) PRC capital is restricted and $316.9M PRC earnings are indefinitely reinvested ($31.7M unrecorded WHT).",
-      caasDetail: "Directly reflected in our 30% Base (65% Bear) ending-cash haircut and a steep 56% Base (78% Bear) discount on $61.5M long-term investments.",
-      tags: ["62% Related-Party CapEx", "RP Receivables +58%", "RMB 585M Restricted", "Jinyu Hotel $2M"]
+      title: "Chairman 57.3% Control, 62% Related-Party CapEx, LP Funds & China Cash Traps",
+      summary: "In FY25, 62.3% of equipment CapEx ($23.2M/$37.2M) went to Chairman Hanlin Chen's entities (Hubei Wiselink $15.6M, Henglong Real Estate $2.2M); related-party sales and materials hit $42.9M; related-party receivables jumped +57.7% in H1 26 ($15.7M → $24.8M); and CAAS holds $38.9M in 5 LP funds plus $2.05M in Jinyu Hotel. Also RMB 585.2M (~$88M) China capital is restricted and $316.9M mainland earnings are indefinitely reinvested ($31.7M unrecorded WHT).",
+      caasDetail: "Reflected directly in our 30% Base (65% Bear) ending-cash haircut and 56% Base (78% Bear) discount on $61.5M long-term investments.",
+      tags: ["62% Related-Party CapEx", "Related-Party Receivables +58%", "RMB 585M Restricted", "Jinyu Hotel $2M"]
     },
     {
       id: "RISK-07", layer: "risks", layerName: "Tariffs & Governance Risk", date: "Dec 2026 Market",
@@ -466,8 +466,8 @@ window.CAAS_DATA = {
       sourceLabel: "Nasdaq Market Activity (Dec 2026)",
       impact: "mix", impactLabel: "Institutional Lockout",
       title: "Micro-Cap Illiquidity (~12k Shares/Day ADTV) & Zero Sell-Side Coverage",
-      summary: "With a 35.2% float (~10.6M shares / ~$46M) and ~$55k/day ADTV (~12k–13k shares/day), large institutions cannot accumulate without moving the stock, and zero Wall Street analysts cover CAAS.",
-      caasDetail: "Requires strict limit orders today, but creates sharp upside torque if earnings compounding or capital returns trigger re-rating.",
+      summary: "With a 35.2% float (~10.6M shares / ~$46M) and ~$55k/day ADTV (~12k–13k shares/day), large funds cannot accumulate without moving the stock, and zero Wall Street analysts cover CAAS.",
+      caasDetail: "Requires patient limit orders today, while creating sharp re-rating potential if earnings compounding or capital returns attract institutional volume.",
       tags: ["~12k Shares/Day", "$46M Float", "Zero Sell-Side", "Limit Orders Only"]
     },
     {
@@ -477,29 +477,29 @@ window.CAAS_DATA = {
       sourceLabel: "FY2025 Form 20-F Item 3 & Note 2",
       impact: "neg", impactLabel: "Stellantis 21.6% / BYD 16.2%",
       title: "Customer Concentration (Top 5 = 55.3%: Stellantis 21.6%, BYD 16.2%) & OEM Captives",
-      summary: "Top 5 FY25 customers: Stellantis (21.6%, ~$165M), BYD (16.2%, ~$124M), Foton (6.8%), Chery (5.6%), GAC (5.1%). Stellantis + BYD alone hold 36.5% of total AR (Note 2). Also faces Bosch Huayu, Bethel, and OEM captives (BYD FinDreams).",
-      caasDetail: "Stellantis volume risk is real across NA, Brazil, and Europe—partially mitigated by CAAS's expanding gross margin (21.5% H1 26).",
-      tags: ["Stellantis 21.6%", "BYD 16.2%", "36.5% AR in Top 2", "BYD FinDreams"]
+      summary: "Top 5 FY25 customers: Stellantis (21.6%, ~$165M), BYD (16.2%, ~$124M), Foton (6.8%), Chery (5.6%), GAC (5.1%). Stellantis and BYD hold 36.5% of total receivables (Note 2). CAAS also competes against Bosch Huayu, Bethel, and automaker captives (BYD FinDreams).",
+      caasDetail: "Stellantis volume risk spans North America, Brazil, and Europe—partially offset by CAAS's rising gross margin (21.5% H1 26) and new platform wins.",
+      tags: ["Stellantis 21.6%", "BYD 16.2%", "36.5% Receivables in Top 2", "BYD FinDreams"]
     },
     {
       id: "RISK-09", layer: "risks", layerName: "Tariffs & Governance Risk", date: "FY2025 20-F Notes 2, 3, 5, 13 & 21",
-      sourceType: "Audited 20-F Forensic Notes",
+      sourceType: "Audited 20-F Notes",
       sourceUrl: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001157762&type=20-F",
       sourceLabel: "FY2025 20-F Notes 2, 3, 5, 13 & 21",
-      impact: "neg", impactLabel: "Forensic Accounting Watch",
-      title: "Warranty Reserves +39% ($49.3M), 172-Day DSO, AR Write-Offs 11x, U.S. OBBBA & HNTE Renewals",
-      summary: "Five forensic flags: (1) Warranty reserves jumped +39.4% ($35.3M → $49.3M; provisions hit 3.07% of sales, lifting FY25 OCF +$13.9M); (2) DSO hit 172 days YE25 (158 days H1 26; DPO 206 days), AR write-offs rose 11x ($4.59M), inventory write-downs hit $11.0M; (3) Jul 2025 U.S. OBBBA cuts Sec. 250 (50%→40%) & repeals 10% QBAI exemption; (4) 5 of 8 PRC 15% HNTE certificates expired Dec 31, 2025 awaiting renewal; (5) $117.1M assessed PP&E/land are bank-mortgaged.",
-      caasDetail: "Buffered directly in our model via 21% Base / 23% Bear ETR, flat 10.5% Base EBIT (zero expansion above H1 26 as D&A rises), and 2.8x sales-to-capital reinvestment.",
+      impact: "neg", impactLabel: "Accounting & Tax Watch",
+      title: "Warranty Reserves +39% ($49.3M), 172-Day DSO, Write-Offs 11x, U.S. OBBBA & HNTE Renewals",
+      summary: "Five items to monitor: (1) Warranty reserves rose +39.4% ($35.3M → $49.3M; provisions 3.07% of sales, lifting FY25 OCF +$13.9M); (2) DSO hit 172 days at year-end 2025 (158 days H1 26; DPO 206 days), receivable write-offs rose 11x ($4.59M), inventory write-downs hit $11.0M; (3) July 2025 U.S. OBBBA trims Section 250 (50%→40%) and repeals the 10% tangible-factory exemption; (4) 5 of 8 China 15% HNTE certificates expired Dec 31, 2025 awaiting renewal; (5) $117.1M of factories and land are bank-mortgaged.",
+      caasDetail: "Buffered directly in our model via 21% Base / 23% Bear ETR, 10.5% Base EBIT (balancing product-mix gains against rising D&A), and 2.8x sales-to-capital reinvestment.",
       tags: ["Warranty +39%", "172d DSO / 11x Write-Offs", "U.S. OBBBA Tax", "5 HNTE Renewals"]
     }
   ],
 
-  /* 2031 Scenario Presets — ZERO hidden knobs (all 7 sliders visible; $0 buybacks; 0% regular divs; Malaysia $0 upside) */
+  /* 2031 Scenario Presets (7 visible sliders; $0 buybacks; 0% regular dividends) */
   scenarios: {
     bear: {
       name: "Bear",
       prob: 0.25,
-      label: "Bear (25% weight) — Valuation trap (2.5x), margin squeeze (6.0% EBIT), 0% divs & 35% market credit on cash/LT inv",
+      label: "Bear (25% weight) — Valuation trap (2.5x), 6.0% EBIT, 0% dividends, and 35% market credit on cash & long-term investments",
       revCagr: 2.0,
       ebit2031: 6.0,
       etr: 23.0,
@@ -510,7 +510,7 @@ window.CAAS_DATA = {
     base: {
       name: "Base",
       prob: 0.45,
-      label: "Base (45% weight) — Jan 1 2027 $900M -> $1.38B (9.0% CAGR, ex-Malaysia); 10.5% EBIT; 7.0x exit; $0 buybacks & 0% divs",
+      label: "Base (45% weight) — $900M to $1.38B (9.0% CAGR), 10.5% EBIT, 7.0x exit multiple, $0 buybacks & 0% dividends",
       revCagr: 9.0,
       ebit2031: 10.5,
       etr: 21.0,
@@ -521,7 +521,7 @@ window.CAAS_DATA = {
     bull: {
       name: "Bull",
       prob: 0.20,
-      label: "Bull (20% weight) — Full R-EPS 1M + RWS/Mexico/SbW ($1.77B, ex-Malaysia), 12.5% EBIT & 10.0x exit (0% divs)",
+      label: "Bull (20% weight) — Full 1M R-EPS + rear-wheel steering, Mexico & Steer-by-Wire ($1.77B), 12.5% EBIT & 10.0x multiple",
       revCagr: 14.5,
       ebit2031: 12.5,
       etr: 19.0,
@@ -531,43 +531,43 @@ window.CAAS_DATA = {
     }
   },
 
-  /* 64-Term Plain-English Glossary (100% Wired in index.html) */
+  /* 80-Term Plain-English Glossary (Auto-Wired Everywhere Across Site & Explorer) */
   glossary: {
     eps: {
       title: "EPS — Electric Power Steering",
-      body: "Steering powered by an electric motor and computer control unit instead of engine hydraulics. Mandatory for EVs and driver-assistance features; reached 46.8% of CAAS H1 2026 sales."
+      body: "Steering powered by an electric motor and computer control unit instead of engine hydraulics. Mandatory for electric vehicles and driver-assistance features; reached 46.8% of CAAS H1 2026 sales."
     },
     ceps: {
-      title: "C-EPS — Column-Assist EPS",
-      body: "Entry-to-mid-tier EPS with the electric motor mounted on the steering column (~$130–$160 ASP). CAAS won 300k/yr C-EPS contracts in both Europe and South America."
+      title: "C-EPS — Column-Assist Electric Power Steering",
+      body: "Entry-to-mid-tier electric steering with the motor mounted on the steering column (~$130–$160 selling price). CAAS won 300k/yr C-EPS contracts in both Europe and South America."
     },
     dpeps: {
-      title: "DP-EPS — Dual-Pinion EPS",
-      body: "Higher-load EPS using a second dedicated pinion gear on the steering rack (~$210–$260 ASP). CAAS was the first domestic DP-EPS supplier to the BYD Tang."
+      title: "DP-EPS — Dual-Pinion Electric Power Steering",
+      body: "Higher-load electric steering using a second dedicated pinion gear on the steering rack (~$210–$260 selling price). CAAS was the first domestic DP-EPS supplier to the BYD Tang."
     },
     reps: {
-      title: "R-EPS — Rack-Assist EPS",
-      body: "Heavy-load EPS with a belt-driven motor mounted directly on the steering rack (~$320–$380 ASP). CAAS won a >$100M/yr European automaker award and is scaling capacity to >1M units by 2030."
+      title: "R-EPS — Rack-Assist Electric Power Steering",
+      body: "Heavy-load electric steering with a belt-driven motor mounted directly on the steering rack (~$320–$380 selling price). CAAS won a >$100M/yr European automaker award and is scaling capacity to 1M units by 2030."
     },
     sbw: {
       title: "SbW — Steer-by-Wire",
-      body: "Next-gen steering eliminating the physical metal shaft between wheel and tires via redundant electrical signals (~$650–$950 ASP). Authorized in China starting July 1, 2026 under GB 17675-2025."
+      body: "Next-generation steering eliminating the physical metal shaft between wheel and tires via redundant electrical signals (~$650–$950 selling price). Authorized in China starting July 1, 2026 under GB 17675-2025."
     },
     rws: {
       title: "RWS — Rear-Wheel Active Steering",
-      body: "Additional electric actuator on the rear axle for tighter turning and highway stability—pure incremental content (+$250–$350/car) on top of front EPS."
+      body: "Additional electric actuator on the rear axle for tighter turning and highway stability—pure incremental content (+$250–$350/car) on top of front steering."
     },
     hps: {
       title: "HPS — Hydraulic Power Steering",
-      body: "Traditional engine-driven hydraulic steering (~$95–$120 ASP). Still used in combustion cars and trucks, acting as CAAS's cash-cow funding base."
+      body: "Traditional engine-driven hydraulic steering (~$95–$120 selling price). Still used in gasoline cars and trucks, acting as CAAS's steady cash-generating base."
     },
     ircb: {
       title: "iRCB — Intelligent Recirculating Ball Steering",
-      body: "Electro-hydraulic assisted heavy-truck steering supporting L2+ lane-keeping while saving ~RMB 36,000/yr in operating/fuel costs per truck."
+      body: "Electro-hydraulic assisted heavy-truck steering supporting Level 2+ lane-keeping while saving ~RMB 36,000/yr in operating and fuel costs per truck."
     },
     ercb: {
       title: "eRCB — Electric Recirculating Ball Steering",
-      body: "Fully electric high-torque commercial truck/bus steering powered by >20 N·m brushless motors built by 51%-owned Wuhan Hyoseong."
+      body: "Fully electric high-torque commercial truck and bus steering powered by >20 N·m brushless motors built by 51%-owned Wuhan Hyoseong."
     },
     ecu: {
       title: "ECU — Electronic Control Unit",
@@ -587,7 +587,7 @@ window.CAAS_DATA = {
     },
     bom: {
       title: "BOM — Bill of Materials",
-      body: "Total cost of all parts and subsystems inside a finished vehicle. Smart EVs carry 2.8x–5.0x higher chassis/steering BOM than legacy gasoline sedans."
+      body: "Total cost of all parts and subsystems inside a finished vehicle. Smart electric vehicles carry 2.8x–5.0x higher chassis/steering content than legacy gasoline sedans."
     },
     tam: {
       title: "TAM — Total Addressable Market",
@@ -595,11 +595,11 @@ window.CAAS_DATA = {
     },
     asild: {
       title: "ISO 26262 ASIL-D (Functional Safety)",
-      body: "Strictest automotive functional safety certification (<10 failures per billion hours). Achieved by CAAS's redundant AP04 EPS platform via UL Solutions in Oct 2026."
+      body: "Strictest automotive functional safety certification (<10 failures per billion hours). Achieved by CAAS's redundant AP04 steering platform via UL Solutions in Oct 2026."
     },
     aspice: {
       title: "ASPICE 4.0 CL2 (Software Maturity)",
-      body: "European automaker benchmark auditing embedded software engineering quality. CAAS's AP04 passed a joint European automaker + UL audit in Oct 2026."
+      body: "European automaker benchmark auditing embedded software engineering quality. CAAS's AP04 passed a joint European automaker and UL Solutions audit in Oct 2026."
     },
     dvpv: {
       title: "DV / PV — Design & Production Validation",
@@ -607,11 +607,11 @@ window.CAAS_DATA = {
     },
     ppap: {
       title: "PPAP — Production Part Approval Process",
-      body: "Formal automaker sign-off verifying a new factory (such as CAAS's Saltillo, Mexico facility) can mass-produce safety parts at consistent zero-defect quality—typically 12–18 months."
+      body: "Formal automaker sign-off verifying a new factory (such as Saltillo, Mexico) can mass-produce safety parts at consistent zero-defect quality—typically 12–18 months."
     },
     sop: {
       title: "SOP — Start of Production",
-      body: "The milestone when a validated Tier-1 automotive component enters full commercial mass production on an automaker's vehicle platform."
+      body: "The milestone when a validated automotive component enters full commercial mass production on an automaker's vehicle platform."
     },
     oem: {
       title: "OEM — Original Equipment Manufacturer",
@@ -620,6 +620,10 @@ window.CAAS_DATA = {
     tier1: {
       title: "Tier-1 Supplier",
       body: "A systems manufacturer designing, crash-validating, and shipping complete safety-critical assemblies directly to automaker factories."
+    },
+    mou: {
+      title: "MoU — Memorandum of Understanding",
+      body: "A formal cooperation framework signaling commercial intent before binding unit-volume supply contracts are signed (such as CAAS's Malaysia SP25 agreement with KYB-UMW)."
     },
     usmca: {
       title: "USMCA — U.S.-Mexico-Canada Agreement",
@@ -631,7 +635,7 @@ window.CAAS_DATA = {
     },
     bis791: {
       title: "U.S. BIS Rule (15 CFR Part 791)",
-      body: "U.S. Commerce Dept. national-security rule banning China-linked connected-vehicle/L3+ autonomous driving software (MY2027) and connected hardware (MY2030) in U.S. cars. Mechanical/EPS hardware is exempt, though L3+ software requires compliance."
+      body: "U.S. Commerce Dept. national-security rule banning China-linked connected-vehicle and Level 3+ autonomous software (Model Year 2027) and connected hardware (Model Year 2030) in U.S. cars. Mechanical and EPS hardware are exempt."
     },
     gb17675: {
       title: "China GB 17675-2025",
@@ -639,7 +643,7 @@ window.CAAS_DATA = {
     },
     sec301: {
       title: "U.S. Section 301 Tariffs (25%+)",
-      body: "China-specific U.S. tariffs under the Trade Act of 1974 (25% on Chinese steering parts since 2018, plus July 24, 2026 10%–12.5% Sec. 301 duties on non-232 goods)."
+      body: "China-specific U.S. tariffs under the Trade Act of 1974 (25% on Chinese steering parts since 2018, plus July 24, 2026 10%–12.5% duties on non-Section-232 goods)."
     },
     sec232: {
       title: "U.S. Section 232 Auto Parts Tariffs (25%)",
@@ -647,19 +651,47 @@ window.CAAS_DATA = {
     },
     sec122: {
       title: "U.S. Section 122 Surcharge (Expired Jul 24, 2026)",
-      body: "Temporary 10% global tariff (Feb 24–Jul 24, 2026) invoked after the U.S. Supreme Court struck down IEEPA tariffs; cited in CAAS's Apr 2026 20-F (62.5% stack) before expiring at its 150-day limit."
+      body: "Temporary 10% global tariff (Feb 24–Jul 24, 2026) invoked after the U.S. Supreme Court struck down IEEPA tariffs; cited in CAAS's Apr 2026 20-F before expiring at its 150-day limit."
     },
     ieepa: {
       title: "IEEPA — U.S. Supreme Court Tariff Ruling (Feb 2026)",
-      body: "Feb 20, 2026 U.S. Supreme Court ruling striking down broad emergency IEEPA tariffs, prompting the temporary 150-day Sec. 122 surcharge and July 24 Sec. 301 backfill."
+      body: "Feb 20, 2026 U.S. Supreme Court ruling striking down broad emergency IEEPA tariffs, prompting the temporary 150-day Section 122 surcharge and July 24 Section 301 backfill."
+    },
+    ustr: {
+      title: "USTR — Office of the U.S. Trade Representative",
+      body: "The U.S. executive agency responsible for administering Section 301 China tariffs and bilateral trade policy."
+    },
+    cpca: {
+      title: "CPCA — China Passenger Car Association",
+      body: "China's primary industry body tracking monthly retail passenger-car sales to consumers (distinct from factory wholesale shipment figures)."
     },
     mes: {
       title: "MES / AGV / Poka-Yoke Automation",
-      body: "Manufacturing Execution Systems (digital shop-floor tracking), Automated Guided Vehicles (factory robots), and vision error-proofing deployed on CAAS's automated EPS lines."
+      body: "Manufacturing Execution Systems (digital shop-floor tracking), Automated Guided Vehicles (factory robots), and vision error-proofing deployed on CAAS's automated lines."
+    },
+    ttm: {
+      title: "TTM — Trailing Twelve Months",
+      body: "Combined results over the most recent twelve months (July 1, 2025 – June 30, 2026), removing first-half vs. second-half seasonal swings."
+    },
+    yoy: {
+      title: "YoY — Year-over-Year",
+      body: "Percentage change compared with the exact same period one year earlier (for example, H1 2026 compared against H1 2025)."
+    },
+    gaap: {
+      title: "U.S. GAAP — Accounting Standards",
+      body: "Generally Accepted Accounting Principles—the official U.S. accounting rules governing CAAS's audited SEC financial statements."
+    },
+    asc810: {
+      title: "ASC 810 — Consolidation Accounting",
+      body: "U.S. GAAP rule governing how parent companies record subsidiary equity changes when an outside partner (such as Japan's KYB) invests cash directly into a joint venture."
+    },
+    vat: {
+      title: "VAT — Value-Added Tax (13% in China)",
+      body: "China's 13% consumption tax on manufactured goods. Group revenue targets quoted including VAT are divided by 1.13 to compare cleanly with U.S. GAAP net sales."
     },
     ebit: {
       title: "EBIT — Operating Income",
-      body: "Core operating profit before financing, FX, other income, and taxes. CAAS reached $75.3M TTM EBIT (9.0%) and $43.3M clean H1 26 EBIT (10.5%, zero tariff refunds)."
+      body: "Core operating profit before interest, currency swings, other income, and taxes. CAAS reached $75.3M TTM EBIT (9.0%) and $43.3M H1 2026 EBIT (10.5%)."
     },
     nopat: {
       title: "Parent-Attributable NOPAT",
@@ -671,7 +703,11 @@ window.CAAS_DATA = {
     },
     da: {
       title: "D&A — Depreciation & Amortization",
-      body: "Non-cash accounting expense spreading factory machinery and tooling costs over their useful life ($14.3M FY25; $7.8M H1 26). Rising D&A from new plants is why Base holds EBIT flat at 10.5%."
+      body: "Non-cash accounting expense spreading factory machinery and tooling costs over their useful life ($14.3M FY25; $7.8M H1 2026)."
+    },
+    capex: {
+      title: "CapEx — Capital Expenditures",
+      body: "Cash spent on factories, production equipment, tooling, and intangible assets to maintain or expand manufacturing capacity ($40.3M FY25; $33.6M H1 2026 including Saltillo)."
     },
     cip: {
       title: "CIP — Construction in Progress",
@@ -679,75 +715,99 @@ window.CAAS_DATA = {
     },
     nwc: {
       title: "NWC — Net Working Capital",
-      body: "Short-term operating liquidity: Current Assets minus Current Liabilities ($249.8M at June 30, 2026—almost 2x CAAS's $130.0M entire market cap)."
+      body: "Short-term operating liquidity: Current Assets minus Current Liabilities ($249.8M at June 30, 2026—almost twice CAAS's $130.0M market cap)."
     },
     fcf: {
       title: "FCF — Free Cash Flow",
-      body: "Operating Cash Flow minus total Capital Expenditures (PP&E + intangibles). Audited FY25 FCF = $71.3M (54.8% yield), TTM FCF = $55.0M (42.3%), and 3-yr FY23–25 cumulative FCF = $34.8M."
+      body: "Operating Cash Flow minus total Capital Expenditures (equipment + intangibles). Audited FY25 FCF = $71.3M (54.8% yield), TTM FCF = $55.0M (42.3%), and 3-year FY23–25 cumulative FCF = $34.8M."
     },
     ocf: {
       title: "OCF — Operating Cash Flow",
-      body: "Actual cash collected from operations ($111.6M FY25; $110.4M TTM). Structurally H2-weighted (~44% H1 / ~56% H2)."
+      body: "Actual cash collected from operations ($111.6M FY25; $110.4M TTM). Structurally heavier in the second half (~44% H1 / ~56% H2)."
     },
     dso: {
       title: "DSO — Days Sales Outstanding",
-      body: "Average number of days to collect cash from customers after a sale (Accounts & Notes Receivable ÷ Annual Sales × 365). CAAS hit 172 days at YE25 (158 days H1 26) largely because Chinese automakers pay via 3–6 month bank acceptance bills rather than immediate wire transfers."
+      body: "Average number of days to collect cash from customers after a sale (Receivables ÷ Annual Sales × 365). CAAS hit 172 days at year-end 2025 (158 days H1 26) largely because Chinese automakers pay via 3–6 month bank acceptance bills."
     },
     dpo: {
       title: "DPO — Days Payable Outstanding",
-      body: "Average number of days a company takes to pay its own parts suppliers (Accounts & Notes Payable ÷ Annual COGS × 365). CAAS reached 206 days at YE25—matching China's auto supply-chain bank-bill norm and offsetting its long customer collection cycle."
+      body: "Average number of days a company takes to pay its own parts suppliers (Payables ÷ Annual COGS × 365). CAAS reached 206 days at year-end 2025—matching China's auto supply-chain bank-bill norm and offsetting customer collection times."
     },
     ev: {
       title: "EV — Enterprise Value",
-      body: "Market Cap minus Excess Net Cash. Consolidated unpledged net cash ($139.7M) implies −$9.6M EV; after uniform 14% NCI, +$20M H2 26E FCF, and a $36.0M operating buffer, Jan 1 2027 model EV is $25.9M (0.34x TTM EBIT)."
+      body: "Market Cap minus Excess Net Cash. Consolidated unpledged net cash ($139.7M) implies −$9.6M EV; after 14% NCI, +$20M H2 2026E FCF, and a $36.0M operating buffer, starting model EV is $25.9M (0.34x TTM EBIT)."
+    },
+    nav: {
+      title: "NAV — Net Asset Value",
+      body: "Estimated realizable value of non-operating investments after deducting unfunded commitments and applying a valuation haircut ($38.2M estimated NAV on $61.5M long-term investments)."
     },
     nci: {
-      title: "NCI — Non-Controlling Interest",
-      body: "Minority JV partners' share of subsidiary profits/equity (mainly KYB 40% of Henglong KYB and Hyoseong 49% of Wuhan Hyoseong). Uniformly set at 14.0% on BOTH earnings and opening cash (matching 14.1% TTM actual)."
+      title: "NCI — Non-Controlling Interest (Minority Share)",
+      body: "Outside joint-venture partners' ownership share of subsidiary profits and cash—principally KYB's 40% stake in Henglong KYB and Hyoseong's 49% stake in Wuhan Hyoseong. Applied uniformly at 14.0% to both earnings and opening net cash (matching 14.1% TTM actual)."
     },
     pledged: {
       title: "Pledged Cash (Excluded from Net Cash)",
-      body: "Bank cash held as collateral backing supplier acceptance notes ($57.2M at H1 26). Strictly excluded 100% from our net-cash bridge."
+      body: "Bank cash held as collateral backing supplier acceptance notes ($57.2M at June 30, 2026). Excluded 100% from our net-cash calculation."
     },
     hnte: {
       title: "HNTE — High & New Technology Enterprise (15%)",
-      body: "China's preferential 15% corporate tax rate (vs. 25% standard). Eight CAAS PRC plants qualify; 5 certificates expired Dec 31, 2025 awaiting 2026 renewal."
+      body: "China's preferential 15% corporate tax rate (vs. 25% standard). Eight CAAS China plants qualify; 5 certificates expired Dec 31, 2025 awaiting 2026 renewal."
     },
     gilti: {
       title: "U.S. Tax Status & GILTI",
-      body: "Per 20-F Note 21, CAAS remains treated as a U.S. corporation for U.S. federal income tax purposes post-Cayman merger ($0.8M GILTI minimum tax on foreign profits in FY25)."
+      body: "Per Form 20-F Note 21, CAAS remains treated as a U.S. corporation for U.S. federal income tax purposes after its Cayman merger ($0.8M GILTI minimum tax on foreign profits in FY25)."
     },
     obbba: {
       title: "U.S. OBBBA — 2025 Tax Act (One Big Beautiful Bill Act)",
-      body: "July 2025 U.S. tax law trimming the Sec. 250 GILTI deduction (50% → 40%) and repealing the 10% tangible-factory (QBAI) exemption—buffered via our conservative 21% Base / 23% Bear effective tax rate."
+      body: "July 2025 U.S. tax law trimming the Section 250 foreign-income deduction (50% → 40%) and repealing the 10% tangible-factory exemption—buffered in our 21% Base / 23% Bear effective tax rate."
     },
     tcja: {
       title: "2017 U.S. TCJA Transition Tax ($35.1M Paid Off)",
-      body: "One-time $35.1M U.S. deemed-repatriation tax paid over 8 annual installments; final $8.8M paid in 2025, freeing +$8.8M/yr cash starting 2026."
+      body: "One-time $35.1M U.S. deemed-repatriation tax paid over 8 annual installments; the final $8.8M was paid in 2025, freeing +$8.8M/yr cash starting in 2026."
     },
     fpi: {
       title: "FPI — Foreign Private Issuer",
-      body: "SEC status gained via CAAS's Sept 2025 Cayman redomiciliation: permits semi-annual 6-K reporting and Nasdaq home-country governance opt-outs (Rules 5605(b), 5620, 5635)."
+      body: "SEC status gained via CAAS's Sept 2025 Cayman redomiciliation: permits semi-annual Form 6-K reporting and Nasdaq home-country governance opt-outs (Rules 5605(b), 5620, 5635)."
+    },
+    sox: {
+      title: "SOX 404(b) — Sarbanes-Oxley Audit Rule",
+      body: "U.S. law requiring large public companies' external auditors to audit internal financial controls separately. Because CAAS's public float (~$46M) is below $75M, it is legally exempt."
     },
     icfr: {
-      title: "ICFR & SOX 404(b) — Internal Controls Audit",
-      body: "Sarbanes-Oxley Sec. 404(b) requires external auditors to test a company's internal financial controls (ICFR). Because CAAS's public float (~$46M) is below $75M, Grant Thornton is legally exempt from auditing ICFR."
+      title: "ICFR — Internal Control Over Financial Reporting",
+      body: "The internal accounting checks and safeguards designed to prevent financial misstatements. Under the SOX 404(b) small-float exemption, Grant Thornton audits financial statements but does not separately attest to ICFR."
     },
     pcaob: {
       title: "PCAOB — U.S. Audit Regulator",
-      body: "Public Company Accounting Oversight Board—the U.S. watchdog that inspects auditors of Nasdaq-listed stocks. CAAS's auditor Grant Thornton Zhitong is PCAOB-registered."
+      body: "Public Company Accounting Oversight Board—the U.S. watchdog that inspects auditors of Nasdaq-listed companies. CAAS's auditor Grant Thornton Zhitong is PCAOB-registered."
+    },
+    sec: {
+      title: "SEC — U.S. Securities & Exchange Commission",
+      body: "The U.S. federal securities regulator where CAAS files audited annual Form 20-F reports and semi-annual Form 6-K financial updates."
+    },
+    sec238: {
+      title: "Cayman Companies Act Section 238",
+      body: "Statutory right enabling dissenting minority shareholders in a Cayman take-private merger to petition the court for an independent fair-value appraisal—providing real downside protection against lowball buyouts."
+    },
+    otc: {
+      title: "OTC — Over-the-Counter Market",
+      body: "Off-exchange trading venues where delisted stocks trade with much lower liquidity and wider bid-ask spreads—priced into our 10% Severe Tail ($2.00/share)."
     },
     vie: {
-      title: "VIE — Variable Interest Entity (CAAS Has NONE!)",
-      body: "Contractual shell used by Chinese internet ADRs (like Alibaba or Tencent). CAAS has zero VIEs—shareholders hold direct legal equity in Cayman CAAS (note: overseas subs sit below PRC Hubei Henglong)."
+      title: "VIE — Variable Interest Entity (CAAS Has None)",
+      body: "Contractual shell used by Chinese internet depositary receipts (like Alibaba or Tencent). CAAS has zero VIEs—shareholders hold direct legal equity in Cayman CAAS (note: overseas operating units sit below mainland Hubei Henglong)."
+    },
+    ads: {
+      title: "ADS — American Depositary Share (CAAS Has None)",
+      body: "A U.S.-traded bank certificate representing underlying foreign stock. CAAS shareholders own direct ordinary shares on Nasdaq with no depositary bank fees."
     },
     wht: {
-      title: "PRC Dividend WHT (10%)",
-      body: "China's 10% withholding tax on mainland profits repatriated to foreign holding companies (applied if you slide the sandbox's optional dividend payout above 0%)."
+      title: "WHT — China Dividend Withholding Tax (10%)",
+      body: "China's 10% withholding tax on mainland profits remitted to foreign holding companies (applied in the sandbox if you test a dividend payout above 0%)."
     },
     etr: {
       title: "ETR — Effective Tax Rate",
-      body: "Income tax ÷ pre-tax income (18.9% FY25; 21.3% H1 26). Modeled at 21.0% Base / 23.0% Bear to buffer U.S. OBBBA and HNTE renewals."
+      body: "Income tax divided by pre-tax income (18.9% FY25; 21.3% H1 2026). Modeled at 21.0% Base and 23.0% Bear."
     },
     pb: {
       title: "P/B — Price-to-Book Ratio (0.29x / 0.34x Adj.)",
@@ -755,39 +815,43 @@ window.CAAS_DATA = {
     },
     pe: {
       title: "P/E — Price-to-Earnings Ratio",
-      body: "$4.31 ÷ $1.90 TTM H1 2026 EPS = 2.27x TTM P/E (3.04x FY2025 audited EPS of $1.42)—less than half CAAS's 2012–2016 profitable-cycle P/E of 4.5x–6.9x."
+      body: "$4.31 ÷ $1.90 TTM earnings per share = 2.27x TTM P/E (3.04x FY2025 audited earnings of $1.42)—less than half CAAS's 2012–2016 profitable-cycle P/E of 4.5x–6.9x."
     },
     roic: {
       title: "ROIC — Return on Invested Capital",
-      body: "After-tax EBIT ÷ Operating Invested Capital (keeping pledged cash in working capital). Audited FY25 Sales/IC = 2.86x (16.2% FY25 / 22.0% TTM ROIC)."
+      body: "After-tax EBIT divided by Operating Invested Capital (keeping pledged cash in working capital). Audited FY25 Sales/Invested Capital = 2.86x (16.2% FY25 / 22.0% TTM ROIC)."
+    },
+    roe: {
+      title: "ROE — Return on Equity",
+      body: "Parent net income divided by shareholders' book equity—measures how much profit a company earns per dollar of shareholder equity."
     },
     moic: {
       title: "MOIC — Multiple on Invested Capital",
-      body: "Cumulative USD proceeds (2031 share price + any net dividends) ÷ $4.31 entry price. Base (0% divs per 20-F): $32.06 ÷ $4.31 = 7.44x."
+      body: "Cumulative USD proceeds (2031 share price plus any net dividends) divided by the $4.31 entry price. Base case: $32.06 ÷ $4.31 = 7.44x."
     },
     irr: {
       title: "IRR — Internal Rate of Return",
-      body: "Annualized compound return accounting for exact timing of any cash dividends and the 2031 terminal exit price."
+      body: "Annualized compound return accounting for the exact timing of any cash dividends and the 2031 terminal exit price."
     },
     cagr: {
       title: "CAGR — Compound Annual Growth Rate",
-      body: "Smoothed annualized growth over the 5-year model horizon (Jan 1, 2027 – Dec 31, 2031): Base 9.0% takes $900.0M to $1,384.8M (excluding Malaysia)."
+      body: "Smoothed annual growth rate over the 5-year model horizon (Jan 1, 2027 – Dec 31, 2031): Base 9.0% compounds $900.0M to $1,384.8M."
     },
     adtv: {
       title: "ADTV — Average Daily Trading Volume",
-      body: "CAAS trades ~12k–13k shares/day (~$55k/day), locking out institutions and requiring patient limit orders."
+      body: "CAAS trades ~12k–13k shares/day (~$55k/day), locking out large funds and requiring patient limit orders."
     },
     lp: {
-      title: "PRC Limited Partnership (LP) Venture Funds",
-      body: "Five domestic venture funds ($38.9M YE25 carrying value; zero impairments; $6.54M cash returned FY25–H1 26), valued inside our steeply discounted Long-Term Investments recovery schedule (44% Base credit)."
+      title: "LP — Limited Partnership Venture Funds",
+      body: "Five domestic Chinese venture funds ($38.9M year-end 2025 carrying value; zero impairments; $6.54M cash returned across FY25–H1 26), valued inside our steeply discounted long-term investments NAV."
     },
     sbc: {
       title: "SBC — Stock-Based Compensation",
       body: "Zero options granted in FY24–FY25 and final 7,500 expired early 2026 (0% baseline dilution; 2.2M pool extended to 2035 is stress-tested at +1.5%/yr)."
     },
     base_irr_split: {
-      title: "Base IRR Return Breakdown (+49.4%/yr)",
-      body: "Per Form 20-F Item 8, CAAS retains 100% of earnings for global scale & expansion rather than paying regular dividends—so 100% of Base's +49.4%/yr IRR comes from share-price compounding ($4.31 → $32.06, $0 buybacks, Malaysia excluded as pure upside)."
+      title: "Base Case Annual Return (+49.4%/yr)",
+      body: "Per Form 20-F Item 8, CAAS retains earnings to fund global expansion rather than paying regular dividends—so 100% of Base's +49.4%/yr IRR comes from share-price compounding ($4.31 → $32.06)."
     }
   }
 };

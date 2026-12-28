@@ -306,8 +306,8 @@ check("Sandbox has zero hidden knobs, uses stateless findMatchingPreset(), and p
   }
 });
 
-// 12. Validate Explorer (32 cards), Glossary (64/64 wired), Canvases (13/13), Anchors & Zero Stale Rev 3 / Jargon Tokens
-check("32 Explorer cards, 64/64 glossary keys wired, 13 canvases, valid links, and zero stale Rev 3 / jargon tokens", () => {
+// 12. Validate Explorer (32 cards), Universal 80/80 Glossary Coverage, Canvases (13/13), Anchors & Reader-First Hygiene
+check("32 Explorer cards, 80/80 universal glossary keys wired, 13 canvases, valid links, and reader-first tone hygiene", () => {
   assert.equal(DATA.explorerItems.length, 32, "Expected 32 explorer cards");
   const ids = new Set();
   for (const item of DATA.explorerItems) {
@@ -317,15 +317,39 @@ check("32 Explorer cards, 64/64 glossary keys wired, 13 canvases, valid links, a
     if (item.sourceUrl2) assert.ok(/^https:\/\//.test(item.sourceUrl2), `Invalid URL2 on ${item.id}`);
   }
 
+  assert.ok(appJs.includes("function autoWireGlossaryTerms"), "app.js missing universal autoWireGlossaryTerms()");
+  assert.ok(appJs.includes('e.target.closest(".glossary-term[data-term]")'), "app.js missing event-delegated glossary popover");
+
+  const [patterns, autoRegex] = vm.runInContext("[GLOSSARY_PATTERNS, GLOSSARY_AUTO_REGEX];", sandbox);
+  const patMap = new Map(patterns);
   const gMatches = [...html.matchAll(/data-term="([^"]+)"/g)].map(x => x[1]);
-  const usedSet = new Set(gMatches);
+  const reachableSet = new Set(gMatches);
   for (const term of gMatches) assert.ok(DATA.glossary[term], `Unknown glossary term: ${term}`);
-  const definedKeys = Object.keys(DATA.glossary);
-  assert.equal(definedKeys.length, 64, `Expected 64 glossary keys, found ${definedKeys.length}`);
-  for (const reqKey of ["dso", "dpo", "ecu", "nwc", "rvc", "obbba", "cip", "ppap", "dvpv", "icfr", "pcaob", "adas", "asp", "bom", "tam", "cogs", "da", "ice"]) {
-    assert.ok(usedSet.has(reqKey), `Required plain-English glossary key missing in index.html: ${reqKey}`);
+
+  let visibleText = html
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<[^>]+>/g, " ");
+  for (const item of DATA.explorerItems) {
+    visibleText += " " + [item.title, item.summary, item.caasDetail, item.impactLabel, item.sourceLabel, ...(item.tags || [])].join(" ");
   }
-  for (const key of definedKeys) assert.ok(usedSet.has(key), `Unused glossary key: ${key}`);
+  autoRegex.lastIndex = 0;
+  let gm;
+  while ((gm = autoRegex.exec(visibleText)) !== null) {
+    const k = patMap.get(gm[1]);
+    if (k) reachableSet.add(k);
+  }
+
+  const definedKeys = Object.keys(DATA.glossary);
+  assert.equal(definedKeys.length, 80, `Expected 80 glossary keys, found ${definedKeys.length}`);
+  for (const reqKey of [
+    "nci", "ttm", "yoy", "gaap", "asc810", "vat", "capex", "nav", "sox", "sec", "sec238", "otc", "mou", "ustr", "cpca", "ads", "roe",
+    "dso", "dpo", "ecu", "nwc", "rvc", "obbba", "cip", "ppap", "dvpv", "icfr", "pcaob", "adas", "asp", "bom", "tam", "cogs", "da", "ice"
+  ]) {
+    assert.ok(reachableSet.has(reqKey), `Required glossary key unreachable on site: ${reqKey}`);
+  }
+  for (const key of definedKeys) assert.ok(reachableSet.has(key), `Unused glossary key: ${key}`);
 
   const canvases = [...html.matchAll(/<canvas[^>]+id="([^"]+)"/g)].map(x => x[1]);
   assert.equal(canvases.length, 13, `Expected 13 canvases, found ${canvases.length}`);
@@ -352,6 +376,17 @@ check("32 Explorer cards, 64/64 glossary keys wired, 13 canvases, valid links, a
     assert.ok(!/YB_DATA|Yuanbao|wdh-/.test(content), `Stale template leftover in ${fname}`);
     assert.ok(!/trading sub|\$0 BB|Modeled BB/i.test(content), `Cryptic jargon found in ${fname}`);
     assert.ok(!/26\.67|54\.30|1,416\.8|1,810\.2|6\.19x|5\.68x|88\.69|88\.7M|124\.7M|ASC 810.*Proof/i.test(content), `Stale Rev 3 token found in ${fname}`);
+  }
+  for (const [fname, content] of Object.entries({
+    "index.html": html,
+    "data.js": dataJs,
+    "caas-2031-complete-dossier.md": dossierMd,
+    "README.md": readmeMd
+  })) {
+    assert.ok(
+      !/indefensible|not audited backlog|zero hidden|path-independent|zero double-counting|why 10\.5%|never annualize|not a \$0 VIE|Zero-trust modeling|ex-Malaysia/i.test(content),
+      `Defensive meta-commentary found in ${fname}`
+    );
   }
 });
 
