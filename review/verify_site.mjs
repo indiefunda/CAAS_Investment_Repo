@@ -398,7 +398,7 @@ check("Rev 6 verified fixes (Shibao, ZF FY25, Gain on Other Sales, ~2.6x 2017 ra
   assert.equal(DATA.industryData.globalMarginGrowth.ebitMarginPct[zfIdx], 4.5, "ZF FY25 adj. EBIT margin must be 4.5%");
   assert.equal(DATA.industryData.globalMarginGrowth.revGrowthPct[zfIdx], -6.3, "ZF FY25 revenue growth must be -6.3%");
 
-  for (const tok of ["Gain on Other Sales", "explorerToggleBtn", "btn-print", "preset-btn", "loss-grid", "$175M", "2.6x", "&minus;33.3%", "Nov 11, 2026"]) {
+  for (const tok of ["Gain on Other Sales", "explorerToggleBtn", "btn-print", "preset-btn", "loss-grid", "$175M", "2.6x", "&minus;33.3%", "Nov 11, 2026", "d505b6899a85413db8e5e5674134122d"]) {
     assert.ok(html.includes(tok), `index.html missing Rev 6 token: ${tok}`);
   }
   for (const tok of ["Gain on Other Sales", "$175M", "2.6x", "−33.3%", "Nov 11, 2026"]) {
