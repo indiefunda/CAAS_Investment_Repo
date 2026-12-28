@@ -210,7 +210,7 @@ PRESETS = {
         ebit_2031_pct=10.5,   # Holds H1 26's clean 10.5% EBIT (mix/automation/MX offset D&A & price-downs)
         etr_pct=21.0,         # Buffers OBBBA & Brazil mix (FY25 18.9% / H1 26 21.3%)
         cash_credit_pct=70.0, # 10% PRC WHT + 20% discount (70% on cash; 44% effective on LT inv book)
-        exit_mult=7.0,        # Implies 9.3x 2031 GAAP P/E (well below Nexteer 13.2x & Shibao 12.0x P/E)
+        exit_mult=7.0,        # Implies 9.5x 2031 GAAP P/E (well below Nexteer 13.2x & Shibao 12.0x P/E)
         div_payout_pct=0.0,   # Per Form 20-F Item 8: retains 100% of earnings for global plants & M&A
     ),
     "bull": dict(
@@ -218,7 +218,7 @@ PRESETS = {
         ebit_2031_pct=12.5,   # +200 bps over H1 26 on full 1M R-EPS, RWS, commercial iRCB & automation
         etr_pct=19.0,         # Matches FY25 (18.9%) via 15% HNTE + 100% PRC R&D super-deduction
         cash_credit_pct=85.0, # 10% WHT + 5% friction (85% on cash; 53% effective on LT inv book)
-        exit_mult=10.0,       # Implies 11.8x 2031 GAAP P/E (still below Nexteer 13.2x & Bethel 15.7x)
+        exit_mult=10.0,       # Implies 12.1x 2031 GAAP P/E (still below Nexteer 13.2x & Bethel 15.7x)
         div_payout_pct=0.0,   # Per Form 20-F Item 8: retains earnings (any special div / M&A is upside)
     ),
 }

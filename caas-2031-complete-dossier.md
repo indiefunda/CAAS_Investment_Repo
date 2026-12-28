@@ -170,8 +170,8 @@ Management has not announced an official start-of-production date for Derramader
 | **Bull ($154.2M)** — 85% credit | $16.88 (+31.4%) | $24.55 (+41.6%) | $47.56 (+61.6%) | $62.89 (+70.9%) |
 
 ### 5.3 Base Stress Checks
-- **0.0x EV/NOPAT (Zero Business Value):** **$9.14 = 2.12x (+16.2%/yr IRR)**
-- **0.5x EV/NOPAT:** **$10.78 = 2.50x (+20.1%/yr IRR)**
+- **0.0x EV/NOPAT (Zero Business Value):** **$9.14 = 2.12x (+16.2%/yr IRR)** at 70% credit / **$4.57 = 1.06x (+1.2%/yr IRR)** at 35% trap credit
+- **0.5x EV/NOPAT (70% credit):** **$10.78 = 2.50x (+20.1%/yr IRR)** | **1.0x EV/NOPAT (35% trap credit):** **$7.84 = 1.82x (+12.7%/yr IRR)**
 - **Zero Starting Cash & `$0` Long-Term Investments:** **$28.64 = 6.65x (+46.1%/yr IRR)**
 - **Zero Long-Term Investments Only:** **$31.17 = 7.23x (+48.5%/yr IRR)**
 - **40% Market Credit (Cash + Long-Term Investments):** **$28.14 = 6.53x (+45.5%/yr IRR)**
@@ -180,7 +180,7 @@ Management has not announced an official start-of-production date for Derramader
 - **Base Weight ±10% Shift (vs. Bear):** **+44.1% / +49.1% Weighted CF IRR**
 
 ### 5.4 How Value Unlocks & Four Ways You Actually Lose Money
-- **No-Re-Rate Floor & Re-Rating Sparks:** Even if CAAS never escapes a **1.0x EV/NOPAT** valuation, Base 5-year Parent FCF (**$251.6M**) stacking onto `$104.1M` starting excess cash supports **$12.42/share (+23.6%/yr)** by 2031. Concrete catalysts for multiple expansion toward 7.0x (9.5x P/E) include an April 2027 Form 20-F crossing `$900M+` revenue and `~10%` EBIT, 2027 Europe R-EPS SOP, Saltillo qualification, or visible capital return ($5M buyback, accretive M&A, or special dividend).
+- **No-Re-Rate Floor & Chassis M&A Strategy:** Even if the market leaves CAAS stuck at **1.0x EV/NOPAT** with a harsh **35% trapped-cash credit**, Base cash and earnings alone reach **$7.84/share (+12.7%/yr)** (**$4.57 / +1.2%** even at 0.0x business value; **$12.42 / +23.6%** at 70% credit). On the Aug 13, 2026 H1 earnings call Q&A, CFO Jie Li explicitly stated management prefers deploying capital into **complementary intelligent-chassis acquisitions (braking and suspension)** to bundle with steering for autonomous driving—creating far more long-term value if executed profitably at arm's length below book than paying 10%-WHT regular dividends. Additional catalysts toward 7.0x (9.5x P/E) include an April 2027 Form 20-F crossing `$900M+` revenue and `~10%` EBIT, 2027 Europe R-EPS SOP, Saltillo qualification, a repeat special dividend (like 2024's `$0.80`), or a Hong Kong listing.
 - **Four Ways You Actually Lose Money:** (1) **Losing Stellantis (21.6% of sales)** if Saltillo misses USMCA 75% RVC qualification or key platforms switch; (2) **China price war back to FY18 margins** (gross margin reverting to 14%–15% as factory D&A rises toward FY18's −0.6% EBIT trough); (3) **Related-party cash leakage** via 57.3% Chairman control and Nasdaq 5635 opt-outs into illiquid LP funds or insider deals; (4) **Forced OTC delisting or lowball buyout** below book forcing minority holders into Cayman Section 238 appraisal (modeled at `$2.00` / −54%).
 
 ---
