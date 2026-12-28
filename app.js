@@ -1,7 +1,7 @@
 /* ==========================================================================
    CAAS (NASDAQ: CAAS) — Interactive Research Controller
    Progress bar, Chart.js exhibits, 32-card contract/risk explorer, WAI-ARIA
-   global competitor tabs, live 2031 valuation sandbox & glossary tooltips.
+   global competitor tabs, deterministic 2031 valuation sandbox & glossary.
    ========================================================================== */
 
 let payoffChartInstance = null;
@@ -9,6 +9,7 @@ const peerChartInstances = { hk: [], japan: [], korea: [], germany: [] };
 
 /* ==========================================================================
    1. 2031 CASH-FLOW VALUATION SOLVER (Exact 1:1 mirror of review/model_caas_2031.py)
+   Horizon: Jan 1, 2027 – Dec 31, 2031 | $0 modeled buybacks | Fixed 14% NCI
    ========================================================================== */
 function irrFromCfs(cfs) {
   let lo = -0.95;
@@ -32,6 +33,7 @@ function runModel(params) {
   const ebitY0Pct = params.ebitY0Pct !== undefined ? params.ebitY0Pct : m.ebitY0Pct;
   const excessCash0 = params.excessCash0 !== undefined ? params.excessCash0 : m.excessCash0;
   const salesToCap = params.salesToCap !== undefined ? params.salesToCap : m.salesToCap;
+  const nciPct = params.nci !== undefined ? params.nci : m.nciPct;
   const dilPctYr = params.dilPctYr !== undefined ? params.dilPctYr : 0.0;
 
   let rev = revY0;
@@ -40,11 +42,10 @@ function runModel(params) {
 
   const g = params.revCagr / 100.0;
   const etr = params.etr / 100.0;
-  const nci = params.nci / 100.0;
+  const nci = nciPct / 100.0;
   const divP = params.divPayout / 100.0;
   const exitMult = params.exitMult;
   const cashCredit = params.cashCredit / 100.0;
-  const bbMYr = params.buybackMYr;
 
   const divsPerSh = [];
   const yearly = [];
@@ -63,7 +64,6 @@ function runModel(params) {
     const maintReinv = rev * m.maintNetCapexPct;
     const parentReinv = (growthReinv + maintReinv) * (1.0 - nci);
 
-    // Earn 1.5% pre-tax on surplus cash; pay 4.0% pre-tax borrowing cost on cash deficits
     const interestAfterTax = (cash >= 0.0 ? cash * m.cashYield : cash * m.debtCost) * (1.0 - etr);
     const parentNi = parentNopat + interestAfterTax;
     const parentFcf = parentNi - parentReinv;
@@ -71,19 +71,14 @@ function runModel(params) {
     const grossDiv = Math.max(0.0, parentFcf) * divP;
     const netDivToSh = grossDiv * (1.0 - m.whtRate);
 
+    // $0 modeled buybacks (any actual execution under $5M / <=$5.50 cap is unmodeled upside)
     const prevShares = shares;
-    const bbSpend = Math.min(bbMYr, Math.max(0.0, cash + parentFcf - grossDiv));
-    const impliedPxYr = price0 + Math.max(0.0, (parentNopat * exitMult + Math.max(0.0, cash) * cashCredit) / shares - price0) * (yr / 5.0);
-    const repurchasePx = Math.max(price0, 0.5 * (price0 + impliedPxYr));
-    const sharesRetired = repurchasePx > 0 ? bbSpend / repurchasePx : 0.0;
-    shares = Math.max(15.0, prevShares * (1.0 + dilPctYr / 100.0) - sharesRetired);
-
-    // Mid-year average share count prevents full-year buybacks from inflating same-year per-share dividends
+    shares = prevShares * (1.0 + dilPctYr / 100.0);
     const avgShares = 0.5 * (prevShares + shares);
     const divPs = netDivToSh / avgShares;
     divsPerSh.push(divPs);
 
-    cash = cash + parentFcf - grossDiv - bbSpend;
+    cash = cash + parentFcf - grossDiv;
 
     yearly.push({
       year: 2026 + yr,
@@ -431,7 +426,7 @@ function initCoreCharts() {
     });
   }
 
-  // Part 02 Chart: Bottom-Up 2025 -> 2031 Base Revenue Bridge (Exact Zero-Teleport Waterfall)
+  // Part 02 Chart: Two-Stage Revenue Bridge (FY25 -> FY26E $900M Start -> 2031 Base $1,416.8M)
   const pbCtx = document.getElementById("pipelineBridgeChart");
   if (pbCtx) {
     const pb = d.pipelineBridge;
@@ -447,6 +442,8 @@ function initCoreCharts() {
     });
     const bgColors = pb.values.map((v, idx) => {
       if (idx === 0) return "#1E3A8A";
+      if (idx === 1) return "#60A5FA";
+      if (idx === 2) return "#4338CA";
       if (idx === pb.values.length - 1) return "#059669";
       return v < 0 ? "#DC2626" : "#2563EB";
     });
@@ -459,7 +456,7 @@ function initCoreCharts() {
           label: "Revenue Bridge ($M)",
           data: floatingData,
           backgroundColor: bgColors,
-          borderRadius: 5,
+          borderRadius: 4,
           borderSkipped: false
         }]
       },
@@ -472,14 +469,14 @@ function initCoreCharts() {
             callbacks: {
               label: ctx => {
                 const v = pb.values[ctx.dataIndex];
-                if (pb.isTotal[ctx.dataIndex]) return `Total Revenue: $${v.toFixed(1)}M`;
-                return `Contribution: ${v >= 0 ? "+" : ""}$${v.toFixed(1)}M`;
+                if (pb.isTotal[ctx.dataIndex]) return `Revenue Level: $${v.toFixed(1)}M`;
+                return `Incremental: ${v >= 0 ? "+" : ""}$${v.toFixed(1)}M`;
               }
             }
           }
         },
         scales: {
-          x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+          x: { grid: { display: false }, ticks: { font: { size: 9.5 } } },
           y: { beginAtZero: true, suggestedMax: 1650, grid: { color: "#E2E8F0" }, ticks: { callback: v => `$${v}M` } }
         }
       }
@@ -853,7 +850,7 @@ function initCompetitorTabs() {
 }
 
 /* ==========================================================================
-   7. LIVE 2031 VALUATION SANDBOX & SYNCED PAYOFF CHART
+   7. DETERMINISTIC 2031 VALUATION SANDBOX (ZERO HIDDEN KNOBS) & PAYOFF CHART
    ========================================================================== */
 function initPayoffChart(currentBlendMoic) {
   const pCtx = document.getElementById("payoffChart");
@@ -931,6 +928,7 @@ function initSandbox() {
   const slTax  = document.getElementById("slTax");
   const slCash = document.getElementById("slCash");
   const slMult = document.getElementById("slMult");
+  const slDiv  = document.getElementById("slDiv");
   const slCat  = document.getElementById("slCat");
   if (!slCagr) return;
 
@@ -939,31 +937,31 @@ function initSandbox() {
   const valTax  = document.getElementById("valTax");
   const valCash = document.getElementById("valCash");
   const valMult = document.getElementById("valMult");
+  const valDiv  = document.getElementById("valDiv");
   const valCat  = document.getElementById("valCat");
 
-  const outPrice  = document.getElementById("outPrice");
-  const outIrr    = document.getElementById("outIrr");
-  const outDivs   = document.getElementById("outDivs");
-  const outMoic   = document.getElementById("outMoic");
-  const outNopat  = document.getElementById("outNopat");
-  const outCash   = document.getElementById("outCash");
-  const outExpIrr = document.getElementById("outExpIrr");
-  const presetNote = document.getElementById("sandboxPresetNote");
+  const outPrice     = document.getElementById("outPrice");
+  const outIrr       = document.getElementById("outIrr");
+  const outDivs      = document.getElementById("outDivs");
+  const outMoic      = document.getElementById("outMoic");
+  const outNopat     = document.getElementById("outNopat");
+  const outCash      = document.getElementById("outCash");
+  const outExpLabel  = document.getElementById("outExpLabel");
+  const outExpIrr    = document.getElementById("outExpIrr");
+  const presetNote   = document.getElementById("sandboxPresetNote");
 
   const presetBtns = Array.from(document.querySelectorAll(".scen-card[data-preset]"));
   const resetBtn = document.getElementById("resetSandbox");
 
-  let activePresetKey = "base";
-
   function applyPreset(key) {
     const p = presets[key];
     if (!p) return;
-    activePresetKey = key;
     slCagr.value = p.revCagr;
     slEbit.value = p.ebit2031;
     slTax.value  = p.etr;
     slCash.value = p.cashCredit;
     slMult.value = p.exitMult;
+    slDiv.value  = p.divPayout;
     slCat.value  = 10;
 
     presetBtns.forEach(b => b.classList.toggle("selected", b.dataset.preset === key));
@@ -972,12 +970,13 @@ function initSandbox() {
   }
 
   function update(isPreset) {
-    const baseRef = presets[activePresetKey] || presets.base;
+    // 100% deterministic from visible sliders only (zero hidden preset state; $0 buybacks; 14% NCI fixed)
     const revCagr = parseFloat(slCagr.value);
     const ebit2031 = parseFloat(slEbit.value);
     const etr = parseFloat(slTax.value);
     const cashCredit = parseFloat(slCash.value);
     const exitMult = parseFloat(slMult.value);
+    const divPayout = parseFloat(slDiv.value);
     const catProb = parseFloat(slCat.value);
 
     valCagr.textContent = `${revCagr.toFixed(1)}%`;
@@ -985,18 +984,10 @@ function initSandbox() {
     valTax.textContent  = `${etr.toFixed(1)}%`;
     valCash.textContent = `${Math.round(cashCredit)}%`;
     valMult.textContent = `${exitMult.toFixed(1)}x`;
+    valDiv.textContent  = `${Math.round(divPayout)}%`;
     valCat.textContent  = `${Math.round(catProb)}%`;
 
-    const out = runModel({
-      revCagr,
-      ebit2031,
-      etr,
-      nci: baseRef.nci,
-      cashCredit,
-      exitMult,
-      divPayout: baseRef.divPayout,
-      buybackMYr: baseRef.buybackMYr
-    });
+    const out = runModel({ revCagr, ebit2031, etr, cashCredit, exitMult, divPayout });
     const exp = blendedExpectedReturn(out, catProb);
 
     outPrice.textContent = `$${out.price2031.toFixed(2)}`;
@@ -1006,13 +997,16 @@ function initSandbox() {
     outMoic.textContent  = `${out.moic.toFixed(2)}x ($${Math.round(out.moic * 10000).toLocaleString()})`;
     outNopat.textContent = `$${out.parentNopat2031.toFixed(1)}M`;
     outCash.textContent  = `$${Math.round(out.endingCash).toLocaleString()}M`;
+    if (outExpLabel) {
+      outExpLabel.textContent = `Selected Scenario + ${Math.round(catProb)}% Tail Blend`;
+    }
     outExpIrr.textContent = `${exp.irrPct >= 0 ? "+" : ""}${exp.irrPct.toFixed(1)}% (${exp.moic.toFixed(2)}x)`;
     outExpIrr.style.color = exp.irrPct >= 0 ? "var(--accent-green)" : "var(--accent-red)";
 
     if (!isPreset) {
       presetBtns.forEach(b => b.classList.remove("selected"));
       if (presetNote) {
-        presetNote.textContent = `Custom sliders (using ${baseRef.name} capital policy: ${baseRef.nci}% NCI, ${baseRef.divPayout}% FCF div, $${baseRef.buybackMYr.toFixed(1)}M/yr buyback)`;
+        presetNote.textContent = "Custom assumptions (Jan 1 2027 $900M start · 14% NCI · $0 buybacks · 0% dilution)";
       }
       initPayoffChart(exp.moic);
     } else {
@@ -1020,7 +1014,7 @@ function initSandbox() {
     }
   }
 
-  [slCagr, slEbit, slTax, slCash, slMult, slCat].forEach(sl => {
+  [slCagr, slEbit, slTax, slCash, slMult, slDiv, slCat].forEach(sl => {
     sl.addEventListener("input", () => update(false));
   });
 

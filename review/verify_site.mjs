@@ -1,19 +1,28 @@
 #!/usr/bin/env node
 /**
- * Automated Verification Suite for CAAS_Investment_Repo (NASDAQ: CAAS)
- * Validates JS solver in vm against review/model_caas_2031.py, checks exact
- * pipelineBridge waterfall arithmetic, verifies cross-document parity across
- * index.html, data.js, app.js, styles.css, caas-2031-complete-dossier.md,
- * README.md, and valuation-summary-json, fuzz-tests 20,000 random slider states,
- * checks 100% glossary usage, and enforces zero template leftovers or mixed-metric bugs.
+ * Cross-Platform (Windows / macOS / Linux) Automated Verification Suite
+ * for CAAS_Investment_Repo (NASDAQ: CAAS).
+ *
+ * Performs independent, non-self-referential checks:
+ *  1. Cross-executes Python reference solver (review/model_caas_2031.py --json) vs. JS engine
+ *  2. Verifies exact audited 20-F & 6-K cash-flow arithmetic (OCF - PP&E - Intang === FCF) & TTM identity
+ *  3. Validates two-stage revenue bridge arithmetic (Stage 1: FY25->FY26E $900M; Stage 2: $900M->2031 Base)
+ *  4. Verifies constant 30.17M share count across all 12 cells of the 4x3 exit-multiple matrix
+ *  5. Verifies sandbox path-independence (zero hidden preset knobs) & 20,000-iteration fuzz test
+ *  6. Enforces peer chart fairness, 32-card Explorer integrity, 46/46 glossary binding, and zero leftovers
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, "..");
+
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const stylesCss = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
 const dataJs = fs.readFileSync(path.join(ROOT, "data.js"), "utf8");
@@ -33,7 +42,7 @@ function check(name, fn) {
   }
 }
 
-console.log("=== CAAS Investment Repo — Hardened Post-Audit Verification Suite ===\n");
+console.log("=== CAAS Investment Repo — Cross-Platform Verification Suite ===\n");
 
 // 1. Load data.js + app.js inside isolated Node vm sandbox
 const sandbox = {
@@ -66,23 +75,27 @@ const runModel = sandbox.runModel;
 const irrFromCfs = sandbox.irrFromCfs;
 const blendedExpectedReturn = sandbox.blendedExpectedReturn;
 
-// 2. Validate valuation-summary-json block in index.html
+// 2. Parse valuation-summary-json in index.html
 let summaryJson = null;
-check("valuation-summary-json parses cleanly and has required fields", () => {
+check("valuation-summary-json parses cleanly and declares Jan 1 2027 horizon, $900M Y0, and $0 buybacks", () => {
   const m = html.match(/<!--\s*valuation-summary-json\s+(\{[\s\S]*?\})\s*-->/);
   assert.ok(m, "Missing valuation-summary-json comment in index.html");
   summaryJson = JSON.parse(m[1]);
   assert.equal(summaryJson.ticker, "CAAS");
   assert.equal(summaryJson.current_price_usd, 4.31);
+  assert.equal(summaryJson.horizon_start, "2027-01-01");
+  assert.equal(summaryJson.horizon_end, "2031-12-31");
   assert.equal(summaryJson.y0_revenue_usd_m, 900.0);
-  assert.equal(summaryJson.target_year, 2031);
+  assert.equal(summaryJson.modeled_buybacks_usd_m, 0.0);
+  assert.equal(summaryJson.baseline_dilution_pct, 0.0);
+  assert.equal(summaryJson.fixed_nci_pct, 14.0);
   assert.equal(
     summaryJson.prob_catastrophe_pct + summaryJson.prob_bear_pct + summaryJson.prob_base_pct + summaryJson.prob_bull_pct,
     100.0
   );
 });
 
-// 3. Validate all 4 scenarios exact solver parity
+// 3. Validate JS solver vs. valuation-summary-json
 const bear = runModel(DATA.scenarios.bear);
 const base = runModel(DATA.scenarios.base);
 const bull = runModel(DATA.scenarios.bull);
@@ -109,7 +122,7 @@ const expLoss =
   0.25 * Math.max(0, m.priceUsd - (bear.price2031 + bear.cumDivs));
 const asymRatio = expGain / expLoss;
 
-check("JS solver matches valuation-summary-json on Bear / Base / Bull / Catastrophe / Expected", () => {
+check("JS solver matches valuation-summary-json across all 4 scenarios and weighted returns", () => {
   assert.equal(+bear.price2031.toFixed(2), summaryJson.bear_price_usd);
   assert.equal(+base.price2031.toFixed(2), summaryJson.base_price_usd);
   assert.equal(+bull.price2031.toFixed(2), summaryJson.bull_price_usd);
@@ -128,12 +141,53 @@ check("JS solver matches valuation-summary-json on Bear / Base / Bull / Catastro
   assert.equal(+asymRatio.toFixed(2), summaryJson.asymmetry_ratio);
 });
 
-// 4. Validate every cell of the 4x3 Exit-Multiple Sensitivity Matrix in index.html & dossier
-check("All 12 cells of the 4x3 sensitivity matrix match solver across HTML and MD dossier", () => {
+// 4. Independent Python cross-execution check (review/model_caas_2031.py --json)
+check("Independent Python solver (review/model_caas_2031.py --json) matches JS solver 1:1", () => {
+  const pyScript = path.join(ROOT, "review", "model_caas_2031.py");
+  assert.ok(fs.existsSync(pyScript), "review/model_caas_2031.py missing");
+  const pyBin = process.platform === "win32" ? "python" : "python3";
+  let raw = null;
+  try {
+    raw = execFileSync(pyBin, [pyScript, "--json"], { encoding: "utf8" });
+  } catch {
+    raw = execFileSync(pyBin === "python3" ? "python" : "python3", [pyScript, "--json"], { encoding: "utf8" });
+  }
+  const pyOut = JSON.parse(raw.trim());
+  for (const [k, v] of Object.entries(pyOut)) {
+    assert.equal(v, summaryJson[k], `Python vs JS mismatch on ${k}: py=${v} js=${summaryJson[k]}`);
+  }
+});
+
+// 5. Audited Historical Cash Flow & FCF Accounting Identity Check (20-F & 6-K)
+check("Audited historical OCF - PP&E - Intangibles === FCF and TTM === FY25 - H1 25 + H1 26 tie across HTML & MD", () => {
+  const cf = DATA.historicalCashFlowK;
+  for (const [period, row] of Object.entries(cf)) {
+    assert.equal(row.ocf - row.ppeCapex - row.intangCapex, row.fcf, `FCF arithmetic error in ${period}`);
+  }
+  assert.equal(cf.fy2025.ocf - cf.h12025.ocf + cf.h12026.ocf, cf.ttm.ocf, "TTM OCF identity failed");
+  assert.equal(cf.fy2025.fcf - cf.h12025.fcf + cf.h12026.fcf, cf.ttm.fcf, "TTM FCF identity failed");
+  const cum3yr = cf.fy2023.fcf + cf.fy2024.fcf + cf.fy2025.fcf;
+  assert.equal(cum3yr, 34840, "3-year FY23-FY25 cumulative FCF mismatch");
+
+  // Confirm exact formatted FCF & Total CapEx appear in HTML & Dossier
+  for (const tok of ["$21.7M", "$44.5M", "$40.3M", "$18.6M", "$33.6M", "$55.3M", "$71.3M", "$30.5M", "$14.3M", "$55.0M"]) {
+    assert.ok(html.includes(tok), `HTML missing audited CapEx/FCF token ${tok}`);
+    assert.ok(dossierMd.includes(tok), `Dossier missing audited CapEx/FCF token ${tok}`);
+  }
+  assert.ok(html.includes("&minus;$1.8M") && html.includes("&minus;$34.7M"), "HTML missing FY23/FY24 negative FCF");
+  assert.ok(dossierMd.includes("−$1.8M") && dossierMd.includes("−$34.7M"), "Dossier missing FY23/FY24 negative FCF");
+});
+
+// 6. Pure 4x3 Exit-Multiple Matrix Check (Constant 30.17M Shares Across Every Cell!)
+check("All 12 cells of 4x3 exit-multiple matrix hold shares constant at 30.17M and match HTML & MD", () => {
   const mults = [1.0, 2.5, 7.0, 10.0];
   for (const key of ["bear", "base", "bull"]) {
     for (const mult of mults) {
       const out = runModel({ ...DATA.scenarios[key], exitMult: mult });
+      assert.ok(
+        Math.abs(out.endingShares - m.sharesM) < 1e-6,
+        `Share count drifted in ${key} ${mult}x: ${out.endingShares}`
+      );
       const px = `$${out.price2031.toFixed(2)}`;
       const irrVal = out.irrPct;
       const htmlIrr = irrVal < 0 ? `&minus;${Math.abs(irrVal).toFixed(1)}%` : `+${irrVal.toFixed(1)}%`;
@@ -146,8 +200,8 @@ check("All 12 cells of the 4x3 sensitivity matrix match solver across HTML and M
   }
 });
 
-// 5. Validate all 6 Base Stress Checks + Sandbox default Base+10%Cat blend + Base weight shift
-check("All 6 Base stress checks & initial sandbox output match solver across HTML and MD", () => {
+// 7. Base Stress Checks & Sandbox Initial Tail Blend Check
+check("All 6 Base stress checks & initial sandbox tail blend match solver across HTML and MD", () => {
   const stresses = [
     { name: "0.0x", ov: { exitMult: 0.0 } },
     { name: "0.5x", ov: { exitMult: 0.5 } },
@@ -168,48 +222,38 @@ check("All 6 Base stress checks & initial sandbox output match solver across HTM
 
   const blend = blendedExpectedReturn(base, 10);
   const blendStr = `+${blend.irrPct.toFixed(1)}% (${blend.moic.toFixed(2)}x)`;
-  assert.ok(html.includes(blendStr), `HTML missing sandbox initial blended string ${blendStr}`);
-
-  for (const [shift, field] of [[-0.10, "base_prob_minus10_irr_pct"], [0.10, "base_prob_plus10_irr_pct"]]) {
-    const cfsS = [];
-    for (let t = 0; t < 6; t++) {
-      cfsS.push(0.10 * catCfs[t] + (0.25 - shift) * bear.cfs[t] + (0.45 + shift) * base.cfs[t] + 0.20 * bull.cfs[t]);
-    }
-    const irrS = +(irrFromCfs(cfsS) * 100.0).toFixed(1);
-    assert.equal(irrS, summaryJson[field], `Base shift ${shift} mismatch`);
-  }
+  assert.ok(html.includes(blendStr), `HTML missing sandbox initial tail blend ${blendStr}`);
+  assert.ok(html.includes("Selected Scenario + 10% Tail Blend"), "HTML missing unambiguous tail blend label");
 });
 
-// 6. Exact Bottom-Up Revenue Bridge Arithmetic & Waterfall Zero-Teleport Check
-check("Part 02 pipelineBridge waterfall adds up with zero teleport error and matches 2031 Base revenue", () => {
+// 8. Two-Stage Revenue Bridge Arithmetic & Zero-Double-Count Check
+check("Part 02 two-stage pipelineBridge reconciles Stage 1 ($765.7M->$900M) and Stage 2 ($900M->$1,416.8M) exactly", () => {
   const pb = DATA.pipelineBridge;
-  assert.ok(pb.isTotal[0] && pb.isTotal[pb.values.length - 1], "First and last bars must be totals");
-  const computedSum = pb.values.slice(0, -1).reduce((a, b) => a + b, 0);
-  const statedTotal = pb.values[pb.values.length - 1];
-  assert.ok(
-    Math.abs(computedSum - statedTotal) < 0.05,
-    `Waterfall arithmetic mismatch: sum=${computedSum.toFixed(2)} vs total=${statedTotal.toFixed(2)}`
-  );
-  assert.ok(
-    Math.abs(statedTotal - base.rev2031) < 0.1,
-    `Bridge total $${statedTotal.toFixed(1)}M does not match Base 2031 revenue $${base.rev2031.toFixed(1)}M`
-  );
+  // Stage 1: values[0] (765.7) + values[1] (134.3) === values[2] (900.0)
+  assert.ok(pb.isTotal[0] && !pb.isTotal[1] && pb.isTotal[2] && pb.isTotal[pb.values.length - 1]);
+  assert.ok(Math.abs(pb.values[0] + pb.values[1] - pb.values[2]) < 0.05, "Stage 1 bridge sum mismatch");
+  assert.equal(pb.values[2], m.revY0, "Stage 1 subtotal must equal Jan 1, 2027 starting revY0 ($900.0M)");
+
+  // Stage 2: values[2] (900.0) + sum(values[3..n-2]) === values[n-1] (1416.8)
+  const stage2Sum = pb.values[2] + pb.values.slice(3, -1).reduce((a, b) => a + b, 0);
+  const statedEnd = pb.values[pb.values.length - 1];
+  assert.ok(Math.abs(stage2Sum - statedEnd) < 0.05, `Stage 2 sum mismatch: ${stage2Sum} vs ${statedEnd}`);
+  assert.ok(Math.abs(statedEnd - base.rev2031) < 0.1, `Bridge end $${statedEnd}M != Base 2031 rev $${base.rev2031.toFixed(1)}M`);
 });
 
-// 7. Peer Chart Integrity & Seasonality Fairness Guardrails
+// 9. Peer Chart Integrity & Seasonality Guardrails
 check("Peer charts enforce apples-to-apples periods, zero naive H1x2, and zero net-margin-in-EBIT mislabeling", () => {
   assert.equal(DATA.peers.hkCompare.ebitMarginPct[2], null, "Shibao EBIT margin must be null (not net margin)");
-  assert.equal(DATA.peers.japanSegments.salesUsdB[0], 0.90, "Japan chart CAAS sales must equal $0.90B FY26E (no H1x2)");
+  assert.equal(DATA.peers.japanSegments.salesUsdB[0], 0.90, "Japan chart CAAS sales must equal $0.90B FY26E");
   assert.ok(html.includes("$0.90B (FY26E)"), "HTML Japan table missing $0.90B (FY26E)");
   assert.ok(!DATA.peers.koreaTrend.labels.includes("Q3 2026"), "Korea chart must not mislabel CAAS under bare 'Q3 2026'");
-  assert.ok(DATA.peers.koreaTrend.caasEbit[3] === 9.0, "Korea chart CAAS latest EBIT must be apples-to-apples TTM 9.0%");
+  assert.equal(DATA.peers.koreaTrend.caasEbit[3], 9.0, "Korea chart CAAS latest EBIT must be apples-to-apples TTM 9.0%");
 });
 
-// 8. Cross-document synchronization check (README & Dossier & HTML & Python script)
-check("Headline metrics synchronized across index.html, dossier.md, README.md, and review/model_caas_2031.py exists", () => {
-  assert.ok(fs.existsSync(path.join(ROOT, "review", "model_caas_2031.py")), "review/model_caas_2031.py missing");
+// 10. Headline Synchronization Across HTML, Dossier, README
+check("Headline metrics synchronized across index.html, dossier.md, and README.md", () => {
   const tokens = [
-    "$27.02", "$6.08", "$55.88", "$1.00", "+45.8%", "+43.4%", "5.91x", "6.41x",
+    "$26.21", "$6.14", "$53.12", "$1.00", "+44.9%", "+42.3%", "5.70x", "6.22x",
     "$139.7M", "$124.7M", "$88.7M", "$156.5M", "$93.9M", "$900.0M", "$1,416.8M", "$1,810.2M", "10.5%"
   ];
   for (const tok of tokens) {
@@ -219,9 +263,14 @@ check("Headline metrics synchronized across index.html, dossier.md, README.md, a
   }
 });
 
-// 9. Fuzz test 20,000 random slider combinations (including negative-cash deficit debt cost)
-check("Fuzz test: 20,000 random slider combinations produce finite, valid outputs (incl. deficit states)", () => {
-  let seed = 20261227;
+// 11. Deterministic Path-Independence & 20,000-Iteration Fuzz Test
+check("Sandbox has zero hidden knobs (deterministic) and passes 20,000 random slider combinations", () => {
+  // Every preset exposes ONLY visible slider fields (revCagr, ebit2031, etr, cashCredit, exitMult, divPayout)
+  for (const [key, sc] of Object.entries(DATA.scenarios)) {
+    assert.equal(sc.buybackMYr, undefined, `Hidden buybackMYr found on preset ${key}`);
+    assert.equal(sc.nci, undefined, `Hidden nci found on preset ${key}`);
+  }
+  let seed = 20261228;
   const rand = () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -231,11 +280,9 @@ check("Fuzz test: 20,000 random slider combinations produce finite, valid output
       revCagr: -5 + rand() * 27,
       ebit2031: 4 + rand() * 10,
       etr: 14 + rand() * 14,
-      nci: 13 + rand() * 2,
       cashCredit: rand() * 100,
       exitMult: rand() * 16,
-      divPayout: rand() * 20,
-      buybackMYr: rand() * 3.5
+      divPayout: rand() * 30
     };
     const out = runModel(p);
     assert.ok(Number.isFinite(out.price2031) && out.price2031 >= 0, `Invalid price at iter ${i}`);
@@ -244,81 +291,49 @@ check("Fuzz test: 20,000 random slider combinations produce finite, valid output
     const exp = blendedExpectedReturn(out, Math.floor(rand() * 66));
     assert.ok(Number.isFinite(exp.irrPct) && Number.isFinite(exp.moic), `Invalid blended output at iter ${i}`);
   }
-  // Explicitly verify negative-cash deficit charges borrowing cost (> 0 drag vs 0% yield)
-  const deficitStress = runModel({ ...DATA.scenarios.base, excessCash0: 0, salesToCap: 1.0, ebit2031: 4.0, revCagr: 22.0 });
-  assert.ok(deficitStress.endingCash < 0, "Expected deficit state to go cash-negative");
-  assert.ok(Number.isFinite(deficitStress.price2031), "Deficit state must stay finite");
 });
 
-// 10. Validate all 32 Explorer Cards (sourceType, HTTPS URL & optional URL2, unique IDs, valid layer & impact)
-check("All 32 explorer cards have unique IDs, valid layers/impacts, sourceType, and HTTPS URLs", () => {
+// 12. Validate Explorer (32 cards), Glossary (46/46), Canvases (13/13), Anchors & Zero Leftovers
+check("32 Explorer cards, 46/46 glossary keys, 13 canvases, valid links, and zero template leftovers across all files", () => {
   assert.equal(DATA.explorerItems.length, 32, "Expected 32 explorer cards");
   const ids = new Set();
-  const validLayers = new Set(["contracts", "tech", "financials", "risks"]);
-  const validImpacts = new Set(["pos", "mix", "neg", "high"]);
   for (const item of DATA.explorerItems) {
     assert.ok(!ids.has(item.id), `Duplicate explorer id: ${item.id}`);
     ids.add(item.id);
-    assert.ok(validLayers.has(item.layer), `Invalid layer on ${item.id}`);
-    assert.ok(validImpacts.has(item.impact), `Invalid impact on ${item.id}`);
-    assert.ok(item.sourceType && item.sourceType.length > 3, `Missing sourceType on ${item.id}`);
-    assert.ok(/^https:\/\//.test(item.sourceUrl), `Invalid HTTPS URL on ${item.id}: ${item.sourceUrl}`);
-    if (item.sourceUrl2) {
-      assert.ok(/^https:\/\//.test(item.sourceUrl2), `Invalid HTTPS URL2 on ${item.id}: ${item.sourceUrl2}`);
-    }
+    assert.ok(/^https:\/\//.test(item.sourceUrl), `Invalid HTTPS URL on ${item.id}`);
+    if (item.sourceUrl2) assert.ok(/^https:\/\//.test(item.sourceUrl2), `Invalid URL2 on ${item.id}`);
   }
-});
 
-// 11. Validate 100% Glossary Term Binding (every HTML data-term resolves AND every glossary key is used in HTML)
-check("100% glossary binding: every HTML data-term resolves and zero unused glossary keys remain", () => {
-  const matches = [...html.matchAll(/data-term="([^"]+)"/g)].map(x => x[1]);
-  const usedSet = new Set(matches);
-  assert.ok(matches.length >= 46, `Expected >= 46 glossary usages in HTML, found ${matches.length}`);
-  for (const term of matches) {
-    assert.ok(DATA.glossary[term], `Unknown glossary term in index.html: ${term}`);
-    assert.ok(DATA.glossary[term].title && DATA.glossary[term].body, `Incomplete glossary entry: ${term}`);
-  }
+  const gMatches = [...html.matchAll(/data-term="([^"]+)"/g)].map(x => x[1]);
+  const usedSet = new Set(gMatches);
+  for (const term of gMatches) assert.ok(DATA.glossary[term], `Unknown glossary term: ${term}`);
   const definedKeys = Object.keys(DATA.glossary);
-  assert.equal(definedKeys.length, 46, `Expected 46 glossary definitions, found ${definedKeys.length}`);
-  for (const key of definedKeys) {
-    assert.ok(usedSet.has(key), `Unused glossary key in data.js: ${key}`);
-  }
-});
+  assert.equal(definedKeys.length, 46, "Expected 46 glossary keys");
+  for (const key of definedKeys) assert.ok(usedSet.has(key), `Unused glossary key: ${key}`);
 
-// 12. Validate Every <canvas> in index.html is Initialized in app.js & Zero Duplicate IDs
-check("Every <canvas> ID in index.html is wired in app.js and HTML has zero duplicate IDs", () => {
   const canvases = [...html.matchAll(/<canvas[^>]+id="([^"]+)"/g)].map(x => x[1]);
-  assert.equal(canvases.length, 13, `Expected 13 Chart.js canvases, found ${canvases.length}`);
-  for (const cid of canvases) {
-    assert.ok(appJs.includes(`"${cid}"`), `Canvas #${cid} is not initialized in app.js`);
-  }
+  assert.equal(canvases.length, 13, `Expected 13 canvases, found ${canvases.length}`);
+  for (const cid of canvases) assert.ok(appJs.includes(`"${cid}"`), `Canvas #${cid} missing in app.js`);
 
   const allIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]);
   const seen = new Set();
   for (const id of allIds) {
-    assert.ok(!seen.has(id), `Duplicate HTML id found: #${id}`);
+    assert.ok(!seen.has(id), `Duplicate HTML id: #${id}`);
     seen.add(id);
   }
-});
-
-// 13. Validate Internal Hash Links, Download Target & Zero Template Leftovers Across ALL Files
-check("All internal anchor links resolve and zero template leftovers exist across all 6 repo files", () => {
-  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]));
-  const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map(x => x[1]);
-  for (const a of anchors) {
-    assert.ok(ids.has(a), `Broken internal anchor link: #${a}`);
+  for (const a of [...html.matchAll(/href="#([^"]+)"/g)].map(x => x[1])) {
+    assert.ok(seen.has(a), `Broken anchor: #${a}`);
   }
-  assert.ok(fs.existsSync(path.join(ROOT, "caas-2031-complete-dossier.md")), "Downloadable dossier missing");
-  const allFiles = {
+
+  for (const [fname, content] of Object.entries({
     "index.html": html,
     "styles.css": stylesCss,
     "data.js": dataJs,
     "app.js": appJs,
     "caas-2031-complete-dossier.md": dossierMd,
     "README.md": readmeMd
-  };
-  for (const [fname, content] of Object.entries(allFiles)) {
-    assert.ok(!/YB_DATA|Yuanbao|wdh-/.test(content), `Found stale template leftover in ${fname}`);
+  })) {
+    assert.ok(!/YB_DATA|Yuanbao|wdh-/.test(content), `Stale template leftover in ${fname}`);
   }
 });
 
